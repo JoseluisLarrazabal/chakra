@@ -1,0 +1,184 @@
+{
+  "zona": "La Maica",
+  "ultimoDato": "2026-11-11",
+  "esDatoDeEjemplo": false,
+  "filas": 3,
+  "columnas": 4,
+  "chakras": [
+    {
+      "id": "c1",
+      "numero": 1,
+      "fila": 0,
+      "columna": 0,
+      "cultivo": "maiz",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c2",
+      "numero": 2,
+      "fila": 0,
+      "columna": 1,
+      "cultivo": "maiz",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c3",
+      "numero": 3,
+      "fila": 0,
+      "columna": 2,
+      "cultivo": "papa",
+      "etapaClave": "chk.etapa.brote",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c4",
+      "numero": 4,
+      "fila": 0,
+      "columna": 3,
+      "cultivo": "papa",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c5",
+      "numero": 5,
+      "fila": 1,
+      "columna": 0,
+      "cultivo": "haba",
+      "etapaClave": "chk.etapa.flor",
+      "nivel": "medio",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.medio.sin",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c6",
+      "numero": 6,
+      "fila": 1,
+      "columna": 1,
+      "cultivo": "arveja",
+      "etapaClave": "chk.etapa.flor",
+      "nivel": "alto",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.alto",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ],
+      "valor": 54
+    },
+    {
+      "id": "c7",
+      "numero": 7,
+      "fila": 1,
+      "columna": 2,
+      "cultivo": "sin_cultivo",
+      "etapaClave": "chk.etapa.descanso",
+      "nivel": "medio",
+      "motivo": "suelo",
+      "accionClave": "chk.do.suelo.medio",
+      "porQueClave": "chk.why.suelo",
+      "fuentes": []
+    },
+    {
+      "id": "c8",
+      "numero": 8,
+      "fila": 1,
+      "columna": 3,
+      "cultivo": "maiz",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c9",
+      "numero": 9,
+      "fila": 2,
+      "columna": 0,
+      "cultivo": "papa",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    },
+    {
+      "id": "c10",
+      "numero": 10,
+      "fila": 2,
+      "columna": 1,
+      "cultivo": "sin_cultivo",
+      "etapaClave": "chk.etapa.descanso",
+      "nivel": "medio",
+      "motivo": "suelo",
+      "accionClave": "chk.do.suelo.medio",
+      "porQueClave": "chk.why.suelo",
+      "fuentes": []
+    },
+    {
+      "id": "c11",
+      "numero": 11,
+      "fila": 2,
+      "columna": 2,
+      "cultivo": "maiz",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "sin_dato",
+      "motivo": "agua",
+      "accionClave": "chk.do.sin",
+      "porQueClave": "chk.why.sin",
+      "fuentes": []
+    },
+    {
+      "id": "c12",
+      "numero": 12,
+      "fila": 2,
+      "columna": 3,
+      "cultivo": "papa",
+      "etapaClave": "chk.etapa.siembra",
+      "nivel": "bajo",
+      "motivo": "agua",
+      "accionClave": "chk.do.agua.bajo",
+      "porQueClave": "chk.why.agua",
+      "fuentes": [
+        "POWER"
+      ]
+    }
+  ]
+}

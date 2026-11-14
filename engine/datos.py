@@ -17,9 +17,9 @@ GRADIENTE_C_POR_M = 0.00649
 LLUVIA_MAX_CREIBLE_MM = 100.0
 
 
-def leer_power(zona_id: str) -> list[dict]:
+def leer_power(zona_id: str, sufijo: str = "") -> list[dict]:
     """Una fila por día: `fecha` es date; el resto float, o None si la celda está vacía."""
-    with open(BASE / "data" / f"power_{zona_id}.csv", newline="", encoding="utf-8") as f:
+    with open(BASE / "data" / f"power_{zona_id}{sufijo}.csv", newline="", encoding="utf-8") as f:
         return [{k: date.fromisoformat(v) if k == "fecha" else (float(v) if v != "" else None)
                  for k, v in fila.items()} for fila in csv.DictReader(f)]
 
