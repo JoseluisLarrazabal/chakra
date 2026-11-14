@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CHAKRA Propuesta B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: hoja de especificaciones de una columna; los marcos de producto (claros) flotan sobre el fondo de la página.
+   Dirección "Parcela en terrazas": maíz morado + tinta azul, escala de riesgo por patrón (puntos, rayas, sólido). */
+:root{
+  /* página (sigue el tema del visor) */
+  --bg:#E4E9ED; --fg:#14202B; --muted:#3A4955; --line:#B5C0C9; --card:#F2F4F6;
+  /* producto (siempre claro: uso al sol) */
+  --p-ground:#F2F4F6; --p-surface:#FFFFFF; --p-ink:#14202B; --p-ink2:#3A4955;
+  --p-brand:#4A1942; --p-brand-tint:#E9DDE6; --p-line:#5F6D7A; --p-hair:#D3DAE0;
+  --p-bajo-fg:#073A55; --p-bajo-bg:#E3EEF4; --p-bajo-dot:#C4DCE9;
+  --p-medio-fg:#442800; --p-medio-bg:#FBEBCB; --p-medio-stripe:#F3D79A;
+  --p-alto-fg:#FFFFFF; --p-alto-bg:#8F1E13;
+  --p-rain:#3F5666; --p-focus:#0A5273;
+  /* tipografía */
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
+  --fs-0:1rem; --fs-1:1.125rem; --fs-2:1.25rem; --fs-3:1.5rem; --fs-4:2rem; --fs-5:2.75rem;
+  --lh:1.45;
+  /* espaciado y radios */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px;
+  --r-1:6px; --r-2:10px; --r-3:16px; --r-phone:34px;
+  --tap:44px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F161D;--fg:#E6EBF0;--muted:#A9B6C2;--line:#2E3B47;--card:#17212A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F161D;--fg:#E6EBF0;--muted:#A9B6C2;--line:#2E3B47;--card:#17212A;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:var(--fs-0);line-height:var(--lh);
+  padding-block:var(--s-6) var(--s-8);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s-8)}
+.wrap>*{min-width:0}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,var(--fs-5));font-weight:800;letter-spacing:-.01em}
+h2{font-size:var(--fs-4);font-weight:800}
+.intro{display:flex;flex-direction:column;gap:var(--s-4);max-width:70ch}
+.intro p,.sec-head p{margin:0;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.toc a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s-4);border:2px solid var(--fg);border-radius:var(--r-2);color:var(--fg);text-decoration:none;font-weight:700}
+.toc a:hover{background:var(--fg);color:var(--bg)}
+.sec-head{display:flex;flex-direction:column;gap:var(--s-2);max-width:70ch;margin-bottom:var(--s-5)}
+:focus-visible{outline:3px solid var(--p-focus);outline-offset:2px}
+.p-zone :focus-visible,.p-zone{--focus:var(--p-focus)}
+a{color:inherit}
+code,.mono{font-family:var(--mono)}
+::selection{background:var(--p-brand);color:#fff}
+
+/* ===== zona de producto (siempre clara) ===== */
+.p-zone{background:var(--p-ground);color:var(--p-ink);color-scheme:light;border-radius:var(--r-3);}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:16px;height:16px}.ic.lg{width:24px;height:24px}
+.sheet{padding:var(--s-5);display:grid;gap:var(--s-6);border:1px solid var(--line)}
+.sheet h3{font-size:var(--fs-2);font-weight:800;margin-bottom:var(--s-3)}
+.sheet section{min-width:0}
+.cols{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cols>*{min-width:0}
+.brandrow{display:flex;flex-wrap:wrap;gap:var(--s-6);align-items:center}
+.wordmark{display:flex;flex-direction:column;gap:var(--s-1)}
+.wm{display:flex;align-items:center;gap:var(--s-3)}
+.wm b{font-weight:800;letter-spacing:.09em;font-size:var(--fs-4);color:var(--p-brand);line-height:1}
+.wm-desc{font-size:var(--fs-0);color:var(--p-ink2);max-width:34ch}
+.symsizes{display:flex;align-items:flex-end;gap:var(--s-5)}
+.symsizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s-2);font-size:var(--fs-0);color:var(--p-ink2)}
+.tile{background:var(--p-surface);border:1px solid var(--p-hair);border-radius:var(--r-2);padding:var(--s-4)}
+.swatches{display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.sw{display:flex;gap:var(--s-3);align-items:stretch;background:var(--p-surface);border:1px solid var(--p-hair);border-radius:var(--r-2);padding:var(--s-2);min-width:0}
+.sw i{width:52px;border-radius:var(--r-1);flex:none;border:1px solid rgba(20,32,43,.25)}
+.sw div{display:flex;flex-direction:column;min-width:0}
+.sw b{font-weight:700}.sw small{font-size:var(--fs-0);color:var(--p-ink2)}
+.risks{display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.risk-card{background:var(--p-surface);border:1px solid var(--p-hair);border-radius:var(--r-2);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-2)}
+.pat{height:28px;border-radius:var(--r-1);border:2px solid}
+.type-row{display:grid;gap:var(--s-2);align-items:baseline;grid-template-columns:90px 1fr}
+.type-row span:first-child{font-family:var(--mono);color:var(--p-ink2)}
+.voice{margin:0;padding:0;list-style:none;display:grid;gap:var(--s-3)}
+.voice li{background:var(--p-surface);border:1px solid var(--p-hair);border-radius:var(--r-2);padding:var(--s-3) var(--s-4);font-size:var(--fs-1)}
+.voice small{display:block;color:var(--p-ink2);font-size:var(--fs-0)}
+table.ratio{border-collapse:collapse;width:100%;font-size:var(--fs-0)}
+table.ratio th,table.ratio td{padding:var(--s-2) var(--s-3);border-bottom:1px solid var(--p-hair);text-align:left;vertical-align:top}
+.scroll-x{overflow-x:auto;max-width:100%}
+[hidden]{display:none !important}
+table.ratio td.mono{overflow-wrap:anywhere}
+@media(max-width:420px){table.ratio th,table.ratio td{padding:var(--s-2)}}
+
+/* nivel de riesgo: icono + palabra + patrón */
+.lv{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 10px;border-radius:var(--r-1);border:2px solid;font-weight:700;white-space:nowrap}
+.lv-bajo{color:var(--p-bajo-fg);border-color:var(--p-bajo-fg);background-color:var(--p-bajo-bg);background-image:radial-gradient(var(--p-bajo-dot) 1.6px,transparent 1.8px);background-size:8px 8px}
+.lv-medio{color:var(--p-medio-fg);border-color:var(--p-medio-fg);background-color:var(--p-medio-bg);background-image:repeating-linear-gradient(45deg,var(--p-medio-stripe) 0 3px,transparent 3px 8px)}
+.lv-alto{color:var(--p-alto-fg);border-color:var(--p-alto-bg);background:var(--p-alto-bg)}
+.lv-sin{color:var(--p-ink2);border:2px dashed var(--p-line);background:var(--p-surface)}
+.pat.lv-bajo,.pat.lv-medio,.pat.lv-alto{display:block}
+
+/* ===== marco de teléfono ===== */
+.phones{display:flex;flex-wrap:wrap;gap:var(--s-6);justify-content:center}
+.phone{width:min(390px,100%);height:820px;border:8px solid #11171D;border-radius:var(--r-phone);background:var(--p-ground);color:var(--p-ink);display:flex;flex-direction:column;overflow:hidden;color-scheme:light;position:relative}
+@media(max-width:420px){.phone{border-width:4px;border-radius:24px}}
+.ph-head{background:var(--p-surface);border-bottom:2px solid var(--p-hair);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-2)}
+.ph-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.ph-top .wm b{font-size:var(--fs-2)}
+.lang{display:inline-flex;border:2px solid var(--p-ink);border-radius:var(--r-2);overflow:hidden}
+.lang button{min-width:var(--tap);min-height:var(--tap);border:0;background:var(--p-surface);color:var(--p-ink);font:700 var(--fs-0) var(--font);cursor:pointer}
+.lang button+button{border-left:2px solid var(--p-ink)}
+.lang button[aria-pressed="true"]{background:var(--p-brand);color:#fff}
+.ph-desc{font-size:var(--fs-0);color:var(--p-ink2);margin:0}
+.qu-note{display:none;background:var(--p-medio-bg);color:var(--p-medio-fg);border:2px solid var(--p-medio-fg);border-radius:var(--r-1);padding:var(--s-2) var(--s-3);font-weight:500}
+body[data-lang="qu"] .qu-note{display:block}
+.qu-term{border-bottom:2px dotted currentColor}
+.ph-body{flex:1;overflow-y:auto;padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-4);overscroll-behavior:contain}
+.ph-body>*{min-width:0}
+.meta{display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--fs-0);color:var(--p-ink2)}
+.meta .row{display:flex;gap:var(--s-2);align-items:flex-start}
+.ejemplo{display:inline-flex;align-items:center;font-weight:700;color:var(--p-ink);background:var(--p-surface);border:2px dashed var(--p-line);border-radius:var(--r-1);padding:0 var(--s-2);min-height:28px}
+.ph-title{font-size:var(--fs-3);font-weight:800}
+.prio{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin:0;padding:0;list-style:none}
+.prio li{display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:0 var(--s-3);background:var(--p-surface);border:1px solid var(--p-line);border-radius:999px;font-weight:500}
+.prio b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--p-ink);color:#fff;font-size:var(--fs-0)}
+.seg{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--s-2)}
+.seg legend{font-weight:700;padding:0;margin-bottom:var(--s-2)}
+.seg .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2)}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:var(--tap);padding:var(--s-2);border:2px solid var(--p-line);border-radius:var(--r-2);background:var(--p-surface);font-weight:700;cursor:pointer;line-height:1.2}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--p-brand);border-color:var(--p-brand);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--p-focus);outline-offset:2px}
+.card{background:var(--p-surface);border:2px solid var(--p-hair);border-radius:var(--r-3);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
+.card.top{border-color:var(--p-brand);border-width:3px}
+.c-head{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.badge-letter{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--r-1);background:var(--p-ink);color:#fff;font-weight:800}
+.card.top .badge-letter{background:var(--p-brand)}
+.c-tag{font-weight:700}
+.c-rank{margin-left:auto;font-weight:700;color:var(--p-brand)}
+.crops{margin:0;color:var(--p-ink2)}
+.verdict{font-size:var(--fs-2);font-weight:800;line-height:1.2}
+.inds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2)}
+.inds li{display:grid;grid-template-columns:1fr auto;gap:2px var(--s-2);align-items:center;border-top:1px solid var(--p-hair);padding-top:var(--s-2)}
+.ind{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--tap);background:none;border:0;padding:0;font:700 var(--fs-1) var(--font);color:var(--p-ink);cursor:pointer;text-align:left}
+.ind .q{color:var(--p-ink2)}
+.ind-note{grid-column:1/-1;color:var(--p-ink2)}
+.help{margin:0;background:var(--p-bajo-bg);color:var(--p-bajo-fg);border:2px solid var(--p-bajo-fg);border-radius:var(--r-2);padding:var(--s-3);font-weight:500}
+.more{display:flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);width:100%;border:2px solid var(--p-brand);border-radius:var(--r-2);background:var(--p-surface);color:var(--p-brand);font:700 var(--fs-0) var(--font);cursor:pointer}
+.more[aria-expanded="true"]{background:var(--p-brand);color:#fff}
+.more[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.det{display:flex;flex-direction:column;gap:var(--s-4)}
+.det h4{font-size:var(--fs-0);font-weight:800;margin-bottom:2px}
+.det p{margin:0}
+.det .src{color:var(--p-ink2)}
+.det .tec{background:var(--p-medio-bg);border:2px solid var(--p-medio-fg);color:var(--p-medio-fg);border-radius:var(--r-2);padding:var(--s-3)}
+.det .tec h4{display:flex;gap:6px;align-items:center}
+.ph-foot{background:var(--p-surface);border-top:2px solid var(--p-hair)}
+.reminder{margin:0;padding:var(--s-2) var(--s-3);font-size:var(--fs-0);color:var(--p-ink2);display:flex;gap:var(--s-2);align-items:flex-start}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--p-hair)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:var(--s-1);text-decoration:none;color:var(--p-ink2);font-weight:700;font-size:var(--fs-0);text-align:center;line-height:1.1;background:none;border:0;font-family:var(--font)}
+.tab[aria-current="page"]{color:#fff;background:var(--p-brand)}
+.tab[aria-disabled="true"]{opacity:1;color:var(--p-ink2);cursor:default}
+@media(max-width:380px){.tab{font-size:var(--fs-0)}}
+
+/* calendario */
+.cal{display:grid;grid-template-columns:44px 20px 20px repeat(3,minmax(0,1fr));grid-auto-rows:44px;gap:2px 4px;align-items:stretch}
+.cal>*{min-width:0}
+.cal .h{grid-row:1;grid-auto-rows:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;font-weight:700;line-height:1.1}
+.cal-wrap{display:grid;grid-template-columns:44px 20px 20px repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(12,44px);gap:2px 4px}
+.cal-wrap>*{min-width:0}
+.mo{display:flex;align-items:center;font-weight:700;border-top:1px solid var(--p-hair)}
+.colh{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:700;line-height:1.15;gap:2px;padding-bottom:var(--s-2)}
+.colh .L{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:var(--r-1);background:var(--p-ink);color:#fff}
+.colh .n{font-size:var(--fs-1);font-weight:800;color:var(--p-ink)}
+.bar{border-radius:var(--r-1);padding:4px;font-weight:700;line-height:1.1;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.bar-crop{background:var(--p-brand-tint);border:2px solid var(--p-brand);color:var(--p-ink)}
+.bar-bare{border:2px dashed var(--p-ink);color:var(--p-ink);background-color:var(--p-surface);background-image:repeating-linear-gradient(135deg,var(--p-hair) 0 3px,transparent 3px 8px)}
+.rail{border-radius:var(--r-1);border:2px solid}
+.rail-w{border-color:var(--p-rain);background-color:var(--p-surface);background-image:repeating-linear-gradient(0deg,var(--p-rain) 0 5px,transparent 5px 10px)}
+.rail-f{border-color:var(--p-rain);background-color:var(--p-surface);background-image:repeating-linear-gradient(0deg,var(--p-rain) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,var(--p-rain) 0 2px,transparent 2px 8px)}
+.legend{display:grid;gap:var(--s-2);margin:0;padding:0;list-style:none}
+.legend li{display:flex;gap:var(--s-3);align-items:center}
+.legend .sw2{width:44px;height:28px;flex:none;border-radius:var(--r-1)}
+
+/* ===== marco de escritorio ===== */
+.desk-wrap{overflow-x:auto;max-width:100%;border-radius:var(--r-3);border:8px solid #11171D;background:#11171D}
+.desk{min-width:1020px;display:grid;grid-template-columns:200px 1fr;background:var(--p-ground);color:var(--p-ink);color-scheme:light}
+.sidebar{background:var(--p-surface);border-right:2px solid var(--p-hair);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-4)}
+.sidebar nav{display:flex;flex-direction:column;gap:var(--s-1)}
+.sidebar nav a{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-3);border-radius:var(--r-2);text-decoration:none;color:var(--p-ink);font-weight:700}
+.sidebar nav a[aria-current="page"]{background:var(--p-brand);color:#fff}
+.sidebar nav a:hover:not([aria-current]){background:var(--p-ground)}
+.d-main{padding:var(--s-5);display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-content:start}
+.d-main>*{min-width:0}
+.d-head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);align-items:flex-end;justify-content:space-between}
+.d-head h3{font-size:var(--fs-4);font-weight:800}
+.panel{background:var(--p-surface);border:2px solid var(--p-hair);border-radius:var(--r-3);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
+.panel h4{font-size:var(--fs-2);font-weight:800}
+.span2{grid-column:1/-1}
+.map-svg{width:100%;height:auto;display:block;border-radius:var(--r-2);background:var(--p-ground);border:1px solid var(--p-hair)}
+.zt{width:100%;border-collapse:collapse}
+.zt th,.zt td{text-align:left;padding:var(--s-2);border-top:1px solid var(--p-hair);vertical-align:top}
+.zt th{font-weight:700;color:var(--p-ink2);border-top:0}
+.alerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-3)}
+.alert{border:2px solid var(--p-hair);border-radius:var(--r-2);padding:var(--s-3);display:grid;gap:var(--s-2)}
+.alert.sev-alto{border-color:var(--p-alto-bg);border-width:3px}
+.alert h5{margin:0;font-size:var(--fs-1);font-weight:800}
+.alert p{margin:0;color:var(--p-ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-4);border-radius:var(--r-2);border:2px solid var(--p-brand);background:var(--p-surface);color:var(--p-brand);font:700 var(--fs-0) var(--font);cursor:pointer}
+.btn.primary{background:var(--p-brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.tg{background:#D8E3EA;border-radius:var(--r-2);padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-2)}
+.tg-bar{display:flex;gap:var(--s-2);align-items:center;font-weight:800}
+.bubble{background:var(--p-surface);border-radius:4px 14px 14px 14px;padding:var(--s-3);display:flex;flex-direction:column;gap:var(--s-2)}
+.bubble p{margin:0}
+.bubble .lead{font-weight:800}
+.fc-grid{display:grid;grid-template-columns:110px repeat(14,minmax(0,1fr));gap:2px;align-items:center}
+.fc-grid>*{min-width:0}
+.fc-grid .zl{font-weight:700;padding-right:var(--s-2)}
+.fc-grid .dn{text-align:center;font-weight:700;color:var(--p-ink2)}
+.fc-cell{height:44px;display:grid;place-items:center;border-radius:4px;border:2px solid}
+.fc-cell.lv-alto{border-color:var(--p-alto-bg)}
+.fc-cell.sel{outline:3px solid var(--p-ink);outline-offset:1px}
+.sep7{box-shadow:inset 2px 0 0 var(--p-ink)}
+.charts{margin-top:var(--s-2)}
+.chart-svg{width:100%;height:auto;display:block}
+.chart-svg text{fill:var(--p-ink);font-family:var(--font)}
+
+/* tokens */
+.tok{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tok>div{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-4)}
+.tok h3{font-size:var(--fs-1);margin-bottom:var(--s-2)}
+.tok ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-family:var(--mono);font-size:var(--fs-0)}
+.tok li{display:flex;gap:var(--s-2);align-items:center;overflow-wrap:anywhere}
+.tok li i{width:16px;height:16px;border-radius:3px;flex:none;border:1px solid var(--line)}
+.idea{max-width:70ch;display:flex;flex-direction:column;gap:var(--s-3)}
+.idea p{margin:0}
+@media (prefers-reduced-motion:no-preference){.more .ic{transition:transform .18s ease-out}.seg label{transition:background .15s}}
+</style>
+</head>
+<body data-lang="es">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="sym" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="var(--p-brand)"/><rect x="4" y="15.5" width="16" height="3.2" fill="var(--p-ground)"/><rect x="4" y="10.8" width="11" height="3.2" fill="var(--p-ground)"/><rect x="4" y="6.1" width="6" height="3.2" fill="var(--p-ground)"/><circle cx="17.2" cy="7.2" r="2.6" fill="var(--p-ground)"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3c3.500 4.200 6 7.200 6 10.500a6 6 0 0 1-12 0C6 10.200 8.500 7.200 12 3z"/></symbol>
+  <symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol>
+  <symbol id="i-soil" viewBox="0 0 24 24"><path d="M3 19h18M6 15h12M9 11h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.500l3 3 5-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.500L21.500 20h-19zM12 10v4.500M12 17.200v.1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.200 3h7.600L21 8.200v7.600L15.800 21H8.200L3 15.800V8.200zM12 7.500V13M12 16.200v.1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17v.1"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 2.500L12.500 21zM10 13.500L21 3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 1-7.800A5 5 0 0 1 18 9a3.500 3.500 0 0 1 0 7H7zM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></symbol>
+ </defs>
+</svg>
+
+<div class="wrap">
+ <header class="intro">
+  <div class="tile" style="display:inline-flex;align-self:flex-start;background:var(--p-ground)"><svg width="40" height="40" aria-hidden="true"><use href="#sym"/></svg></div>
+  <h1>CHAKRA, propuesta B: parcela en terrazas</h1>
+  <p>Dirección visual para una herramienta de decisión del agricultor y del municipio. Todo el contenido es <b>dato de ejemplo</b>. Los marcos de producto van en tema claro; esta página sigue el tema de su visor.</p>
+  <nav class="toc" aria-label="Secciones"><a href="#marca">1. Marca</a><a href="#comparar">2. Comparar</a><a href="#calendario">3. Calendario</a><a href="#municipio">4. Municipio</a><a href="#tokens">5. Tokens</a></nav>
+ </header>
+
+ <!-- 1. MARCA -->
+ <section id="marca">
+  <div class="sec-head"><h2>Hoja de marca</h2><p>Wordmark, símbolo, color, riesgo, tipografía y voz.</p></div>
+  <div class="sheet p-zone">
+   <section>
+    <h3>Wordmark y símbolo</h3>
+    <div class="brandrow">
+     <div class="wordmark tile">
+      <div class="wm"><svg width="48" height="48" aria-hidden="true"><use href="#sym"/></svg><b>CHAKRA</b></div>
+      <p class="wm-desc" style="margin:0">CHAKRA · rotaciones de cultivo con datos de la NASA</p>
+      <p class="wm-desc" style="margin:0">Chakra, Quechua for a farm plot</p>
+     </div>
+     <div class="symsizes tile">
+      <figure><svg width="16" height="16" role="img" aria-label="Símbolo a 16 píxeles"><use href="#sym"/></svg>16 px</figure>
+      <figure><svg width="32" height="32" role="img" aria-label="Símbolo a 32 píxeles"><use href="#sym"/></svg>32 px</figure>
+      <figure><svg width="96" height="96" role="img" aria-label="Símbolo a 96 píxeles"><use href="#sym"/></svg>96 px</figure>
+     </div>
+    </div>
+    <p style="max-width:68ch">El símbolo es una parcela con tres terrazas (andenes) que suben y un círculo de sol o agua. Son tres barras y un punto: a 16 px siguen siendo tres escalones.</p>
+   </section>
+   <section>
+    <h3>Paleta</h3>
+    <div class="swatches" id="swatches"></div>
+   </section>
+   <section>
+    <h3>Escala de riesgo: icono + palabra + patrón</h3>
+    <div class="risks">
+     <div class="risk-card"><span class="lv lv-bajo"><svg class="ic sm"><use href="#i-check"/></svg>Bajo</span><div class="pat lv-bajo"></div><span>Puntos. Ningún aviso. Siga con su plan.</span></div>
+     <div class="risk-card"><span class="lv lv-medio"><svg class="ic sm"><use href="#i-warn"/></svg>Medio</span><div class="pat lv-medio"></div><span>Rayas. Vigile y prepárese.</span></div>
+     <div class="risk-card"><span class="lv lv-alto"><svg class="ic sm"><use href="#i-stop"/></svg>Alto</span><div class="pat lv-alto"></div><span>Sólido. Actúe ahora o consulte.</span></div>
+     <div class="risk-card"><span class="lv lv-sin"><svg class="ic sm"><use href="#i-help"/></svg>Sin dato</span><div class="pat lv-sin"></div><span>Borde punteado. No lo sabemos: pregunte a un técnico.</span></div>
+    </div>
+   </section>
+   <section>
+    <h3>Tipografía</h3>
+    <div class="cols">
+     <div class="tile">
+      <p style="margin:0 0 var(--s-3);color:var(--p-ink2)"><b>Atkinson Hyperlegible Next</b>: diseñada para baja visión; letras que no se confunden al sol. Una sola familia para todo.</p>
+      <div class="type-row"><span>800 · 32</span><span style="font-size:2rem;font-weight:800;line-height:1.1">Su mejor rotación</span></div>
+      <div class="type-row"><span>800 · 20</span><span style="font-size:1.25rem;font-weight:800">La más equilibrada</span></div>
+      <div class="type-row"><span>400 · 18</span><span style="font-size:1.125rem">Agua que pide el cultivo: 210 mm.</span></div>
+      <div class="type-row"><span>400 · 16</span><span>Mínimo en toda la interfaz. Nunca menos.</span></div>
+     </div>
+     <div class="tile">
+      <p style="margin:0 0 var(--s-3);color:var(--p-ink2)"><b>Atkinson Hyperlegible Mono</b>: solo para valores alineados y tokens.</p>
+      <p class="mono" style="margin:0;font-size:1.125rem">120 mm · 0,78 · 0,04 m³/m³</p>
+      <p class="mono" style="margin:var(--s-2) 0 0">2021–2024 · 45 mm en 3 días</p>
+     </div>
+    </div>
+   </section>
+   <section>
+    <h3>Voz: usted, frases cortas, primero qué hacer</h3>
+    <ul class="voice">
+     <li>Abra los desagües antes de que empiece la lluvia. Se esperan 45 mm en 3 días.</li>
+     <li>No tenemos dato de su suelo. Pregunte a un técnico.</li>
+     <li>El modelo siguió al satélite en 8 de cada 10 semanas. Es un dato de ejemplo.</li>
+    </ul>
+   </section>
+   <section>
+    <h3>Contraste medido (WCAG, luminancia relativa)</h3>
+    <div class="scroll-x"><table class="ratio">
+     <thead><tr><th>Par</th><th>Colores</th><th>Razón</th><th>Meta</th></tr></thead>
+     <tbody>
+      <tr><td>Texto principal sobre fondo</td><td class="mono">#14202B / #F2F4F6</td><td><b>14,98:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Texto secundario sobre tarjeta</td><td class="mono">#3A4955 / #FFFFFF</td><td><b>9,28:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Blanco sobre morado de marca (botón, pestaña)</td><td class="mono">#FFFFFF / #4A1942</td><td><b>13,92:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Blanco sobre riesgo alto</td><td class="mono">#FFFFFF / #8F1E13</td><td><b>8,89:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Riesgo medio: texto sobre la raya más oscura</td><td class="mono">#442800 / #F3D79A</td><td><b>9,68:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Riesgo bajo: texto sobre el punto más oscuro</td><td class="mono">#073A55 / #C4DCE9</td><td><b>8,46:1</b></td><td>7:1 OK</td></tr>
+      <tr><td>Borde de control sobre tarjeta (componente)</td><td class="mono">#5F6D7A / #FFFFFF</td><td><b>5,31:1</b></td><td>3:1 OK</td></tr>
+     </tbody></table></div>
+   </section>
+  </div>
+ </section>
+
+ <!-- 2. COMPARADOR -->
+ <section id="comparar">
+  <div class="sec-head"><h2>Comparador (/comparar)</h2><p>Funcional: cambie el tipo de año, toque un indicador para ver su ayuda, abra el detalle de cada tarjeta y cambie el idioma (ES / EN / QU).</p></div>
+  <div class="phones"><div class="phone p-zone" id="phone-cmp" role="region" aria-label="Pantalla Comparar"></div>
+  <div class="phone p-zone" id="phone-cal" role="region" aria-label="Pantalla Calendario"></div></div>
+ </section>
+
+ <!-- 3. CALENDARIO (ancla) -->
+ <section id="calendario" style="margin-top:calc(-1 * var(--s-8))"><div class="sec-head" style="margin-top:var(--s-7)"><h2>Calendario (/calendario)</h2><p>Segundo teléfono de arriba. Año agrícola de julio a junio: cada columna es una rotación, cada fila un mes. Cada barra lleva su nombre escrito; la tierra sin cultivo lleva rayas, borde punteado y su recuento.</p></div></section>
+
+ <!-- 4. MUNICIPIO -->
+ <section id="municipio">
+  <div class="sec-head"><h2>Panel municipal (/municipio)</h2><p>Escritorio. Funcional: cambie el horizonte del mapa y elija qué alerta ver en Telegram. En pantallas angostas el panel se desplaza dentro de su marco. Solo en español en esta propuesta.</p></div>
+  <div class="desk-wrap"><div class="desk" id="desk"></div></div>
+ </section>
+
+ <!-- 5. TOKENS -->
+ <section id="tokens">
+  <div class="sec-head"><h2>Tokens</h2><p>Variables CSS de esta dirección, leídas en vivo de la hoja de estilos.</p></div>
+  <div class="tok" id="tok"></div>
+  <div class="idea" style="margin-top:var(--s-6)">
+   <h3>La idea</h3>
+   <p><b>Parcela en terrazas.</b> El símbolo y el sistema salen del andén: bandas horizontales en escalón, rayas y puntos como textura de campo, y un morado de maíz muy oscuro como único color de marca.</p>
+   <p>El riesgo se lee por forma antes que por color: puntos, rayas o relleno sólido, siempre con icono y palabra. Los azules, ocres y rojos se eligen por luminosidad distinta, no por semáforo verde-rojo.</p>
+   <p>Se aparta de la paleta candidata (verdes agro y azules agua) porque eso es lo que usa cualquier panel agrícola. Aquí el verde no existe: el cultivo es morado y la ficha es una hoja de campo, no un tablero.</p>
+   <p>Una familia tipográfica hecha para baja visión, 16 px mínimo, objetivos de 44 px y contraste mínimo de 7,97:1 en texto de producto.</p>
+  </div>
+ </section>
+</div>
+
+<script>
+"use strict";
+/* ---------- iconos ---------- */
+const ic=(n,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const LVI={bajo:"check",medio:"warn",alto:"stop"};
+
+/* ---------- cadenas ---------- */
+const S={
+ "brand.desc":{es:"CHAKRA · rotaciones de cultivo con datos de la NASA",en:"Chakra, Quechua for a farm plot"},
+ "lang":{es:"Idioma",en:"Language"},
+ "qu.note":{es:"Quechua por validar con un hablante. Lo que no está traducido sigue en español.",en:"Quechua pending validation by a speaker. Untranslated text stays in Spanish."},
+ "nav.chacra":{es:"Mi chacra",en:"My chacra"},
+ "nav.comparar":{es:"Comparar",en:"Compare",qu:"Tinkuchiy"},
+ "nav.calendario":{es:"Calendario",en:"Calendar",qu:"Wata"},
+ "nav.confianza":{es:"Confianza",en:"Trust"},
+ "ind.agua":{es:"Agua",en:"Water",qu:"Yaku"},
+ "ind.helada":{es:"Helada",en:"Frost",qu:"Qasa"},
+ "ind.suelo":{es:"Tierra sin cultivo",en:"Bare soil",qu:"Ch'usaq allpa"},
+ "anio.seco":{es:"Año seco",en:"Dry year",qu:"Ch'aki wata"},
+ "anio.normal":{es:"Año normal",en:"Normal year"},
+ "anio.lluvioso":{es:"Año lluvioso",en:"Wet year",qu:"Paray wata"},
+ "cultivo.maiz":{es:"Maíz",en:"Maize",qu:"Sara"},
+ "cultivo.papa":{es:"Papa",en:"Potato",qu:"Papa"},
+ "cultivo.haba":{es:"Haba",en:"Broad bean",qu:"Hawas"},
+ "cultivo.arveja":{es:"Arveja",en:"Pea"},
+ "aviso.tecnico":{es:"Revise con un técnico local",en:"Check with a local technician"},
+ "t.cmp":{es:"Compare su rotación",en:"Compare your rotation"},
+ "t.cal":{es:"Año agrícola",en:"Farming year"},
+ "year.label":{es:"Tipo de año",en:"Type of year"},
+ "prio":{es:"Sus prioridades",en:"Your priorities"},
+ "prio.ingreso":{es:"Ingreso",en:"Income"},
+ "prio.suelo":{es:"Suelo",en:"Soil"},
+ "zone":{es:"Zona: La Maica",en:"Zone: La Maica"},
+ "scale":{es:"Dato de la zona (~10 km), no de su parcela.",en:"Zone data (~10 km), not your plot."},
+ "last":{es:"Último dato: 13 nov 2026",en:"Latest data: 13 Nov 2026"},
+ "ejemplo":{es:"Dato de ejemplo",en:"Sample data"},
+ "reminder":{es:"La herramienta apoya su decisión. No reemplaza su criterio ni el del técnico.",en:"This tool supports your decision. It does not replace your judgment or the technician's."},
+ "lvl.bajo":{es:"Bajo",en:"Low"},"lvl.medio":{es:"Medio",en:"Medium"},"lvl.alto":{es:"Alto",en:"High"},
+ "lvl.sin":{es:"Sin dato",en:"No data"},
+ "tag.actual":{es:"Su rotación actual",en:"Your current rotation"},
+ "tag.alt":{es:"Alternativa",en:"Alternative"},
+ "rank":{es:"Para sus prioridades: {n}.º de 3",en:"For your priorities: {n} of 3"},
+ "more.open":{es:"Ver por qué y la evidencia",en:"See why and the evidence"},
+ "more.close":{es:"Ocultar detalle",en:"Hide details"},
+ "d.why":{es:"Por qué",en:"Why"},"d.ev":{es:"Evidencia",en:"Evidence"},"d.ben":{es:"Beneficios",en:"Benefits"},"d.unk":{es:"Lo que no sabemos",en:"What we do not know"},
+ "src":{es:"Fuente",en:"Source"},
+ "src.water":{es:"cuenta del agua de CHAKRA con lluvia y clima de la NASA (dato de ejemplo)",en:"CHAKRA water count with NASA rain and climate (sample data)"},
+ "src.cal":{es:"calendario de la rotación (dato de ejemplo)",en:"rotation calendar (sample data)"},
+ "nodata.year":{es:"Sin dato de ejemplo para este tipo de año",en:"No sample data for this type of year"},
+ "help.agua":{es:"Falta de agua: lo que el cultivo pide menos lo que llueve.",en:"Water shortfall: what the crop needs minus what rains."},
+ "help.helada":{es:"Helada: noche con frío bajo cero que quema las plantas.",en:"Frost: a night below freezing that burns the plants."},
+ "help.suelo":{es:"Tierra sin cultivo: meses en que la parcela no tiene nada sembrado.",en:"Bare soil: months when nothing is planted on the plot."},
+ "mm":{es:"mm",en:"mm"},
+ "months":{es:"meses",en:"months"},
+ "cal.legend.crop":{es:"Cultivo sembrado",en:"Planted crop"},
+ "cal.legend.water":{es:"Falta de agua (sin lluvia, abr–oct)",en:"Water shortfall (no rain, Apr–Oct)"},
+ "cal.legend.frost":{es:"Helada (jun–jul)",en:"Frost (Jun–Jul)"},
+ "cal.rain":{es:"Lluvias de noviembre a marzo.",en:"Rains from November to March."},
+ "cal.bare":{es:"{n} meses",en:"{n} months"},
+ "cal.bare1":{es:"1 mes",en:"1 month"},
+ "A.crops":{es:"{cultivo.maiz} (nov–abr) → {ind.suelo}",en:"{cultivo.maiz} (Nov–Apr) → {ind.suelo}"},
+ "B.crops":{es:"{cultivo.maiz} (nov–abr) → {cultivo.haba} (may–sep)",en:"{cultivo.maiz} (Nov–Apr) → {cultivo.haba} (May–Sep)"},
+ "C.crops":{es:"{cultivo.papa} (oct–feb) → {cultivo.arveja} (mar–jun)",en:"{cultivo.papa} (Oct–Feb) → {cultivo.arveja} (Mar–Jun)"},
+ "A.verdict":{es:"Aguanta un año seco, pero deja la tierra sola medio año",en:"It holds up in a dry year, but leaves the land bare for half the year"},
+ "B.verdict":{es:"La más equilibrada para sus prioridades",en:"The most balanced for your priorities"},
+ "C.verdict":{es:"Más ingreso, más riesgo de helada",en:"More income, more frost risk"},
+ "A.water":{es:"120 mm de falta de agua en año seco",en:"120 mm water shortfall in a dry year"},
+ "B.water":{es:"210 mm de falta de agua en año seco (la haba necesita riego)",en:"210 mm water shortfall in a dry year (broad bean needs irrigation)"},
+ "C.water":{es:"160 mm de falta de agua en año seco",en:"160 mm water shortfall in a dry year"},
+ "A.frost":{es:"Sin riesgo notable de helada",en:"No notable frost risk"},
+ "B.frost":{es:"Haba en flor en junio–julio",en:"Broad bean in flower in June–July"},
+ "C.frost":{es:"Papa temprana en octubre",en:"Early potato in October"},
+ "A.soil":{es:"6 meses",en:"6 months"},"B.soil":{es:"1 mes",en:"1 month"},"C.soil":{es:"3 meses",en:"3 months"},
+ "A.why":{es:"Es la que menos falta de agua tiene en un año seco (120 mm). La tierra queda sin cultivo 6 meses.",en:"It has the smallest water shortfall in a dry year (120 mm). The soil stays bare for 6 months."},
+ "B.why":{es:"Deja la tierra sin cultivo solo 1 mes. A cambio, la falta de agua en año seco llega a 210 mm.",en:"It leaves the soil bare for only 1 month. In return, the water shortfall in a dry year reaches 210 mm."},
+ "C.why":{es:"Da dos cosechas para vender, pero la papa sembrada en octubre puede helarse.",en:"It gives two harvests to sell, but potato planted in October can freeze."},
+ "A.ev1":{es:"120 mm de falta de agua en año seco",en:"120 mm water shortfall in a dry year"},
+ "B.ev1":{es:"210 mm de falta de agua en año seco",en:"210 mm water shortfall in a dry year"},
+ "C.ev1":{es:"160 mm de falta de agua en año seco",en:"160 mm water shortfall in a dry year"},
+ "A.ev2":{es:"6 meses de tierra sin cultivo",en:"6 months of bare soil"},
+ "B.ev2":{es:"1 mes de tierra sin cultivo",en:"1 month of bare soil"},
+ "C.ev2":{es:"3 meses de tierra sin cultivo",en:"3 months of bare soil"},
+ "A.ben":{es:"Menos trabajo y menos agua",en:"Less work and less water"},
+ "B.ben":{es:"La haba abona la tierra; cubre el suelo en invierno",en:"Broad bean fertilizes the soil; it covers the ground in winter"},
+ "C.ben":{es:"Dos cosechas para vender",en:"Two harvests to sell"},
+ "A.unk":{es:"Tipo de suelo de su parcela",en:"Soil type of your plot"},
+ "B.unk":{es:"Si tiene turno de riego en invierno",en:"Whether you have an irrigation turn in winter"},
+ "C.unk":{es:"Precio de venta de este año",en:"Selling price this year"},
+ "A.tec":{es:"Erosión por viento en invierno",en:"Wind erosion in winter"},
+ "B.tec":{es:"Variedad de haba resistente a helada",en:"Frost-resistant broad bean variety"},
+ "C.tec":{es:"Fecha de siembra de papa",en:"Potato planting date"},
+ "A.nodato":{es:"No tenemos dato de su suelo. Pregunte a un técnico.",en:"We have no data on your soil. Ask a technician."}
+};
+let LANG="es", YEAR="seco", OPEN={B:true}, HELP={};
+const esc=s=>s;
+function T(k){const e=S[k];if(!e)return k;
+ if(LANG==="qu"&&e.qu)return `<span class="qu-term" title="por validar">${e.qu}</span>`;
+ return fmt(LANG==="en"?e.en:e.es);}
+function fmt(s,n){return s.replace(/\{([\w.]+)\}/g,(m,k)=>k==="n"?n:T(k));}
+function Tn(k,n){const e=S[k];return fmt(LANG==="en"?e.en:e.es,n);}
+function Tp(k){const e=S[k];return LANG==="en"?e.en:e.es;}
+
+/* ---------- datos de ejemplo ---------- */
+const CARDS=[
+ {id:"B",rank:1,top:true,water:["alto",210],frost:"medio",soil:["bajo",1]},
+ {id:"A",rank:2,cur:true,water:["bajo",120],frost:"bajo",soil:["alto",6]},
+ {id:"C",rank:3,water:["medio",160],frost:"alto",soil:["medio",3]}
+];
+const chip=(lv)=>lv==="sin"?`<span class="lv lv-sin">${ic("help","sm")}${T("lvl.sin")}</span>`:`<span class="lv lv-${lv}">${ic(LVI[lv],"sm")}${T("lvl."+lv)}</span>`;
+const brandHead=()=>`<div class="wm"><svg width="32" height="32" aria-hidden="true"><use href="#sym"/></svg><b>CHAKRA</b></div>`;
+const langSel=()=>`<div class="lang" role="group" aria-label="${Tp("lang")}">${["es","en","qu"].map(l=>`<button type="button" data-lang="${l}" aria-pressed="${LANG===l}" aria-label="${{es:"Español",en:"English",qu:"Quechua"}[l]}">${l.toUpperCase()}</button>`).join("")}</div>`;
+const meta=()=>`<div class="meta"><div class="row">${ic("map","sm")}<span><b>${T("zone")}</b>. ${T("scale")}</span></div><div class="row">${ic("cal","sm")}<span>${T("last")} <span class="ejemplo">${T("ejemplo")}</span></span></div></div>`;
+const tabs=(cur)=>`<nav class="tabs" aria-label="Navegación">
+ <span class="tab" aria-disabled="true" title="Pantalla no incluida en esta propuesta">${ic("home","lg")}${T("nav.chacra")}</span>
+ <a class="tab" href="#comparar" ${cur==="cmp"?'aria-current="page"':""}>${ic("compare","lg")}${T("nav.comparar")}</a>
+ <a class="tab" href="#calendario" data-go="phone-cal" ${cur==="cal"?'aria-current="page"':""}>${ic("cal","lg")}${T("nav.calendario")}</a>
+ <span class="tab" aria-disabled="true" title="Pantalla no incluida en esta propuesta">${ic("shield","lg")}${T("nav.confianza")}</span></nav>`;
+const head=()=>`<div class="ph-head"><div class="ph-top">${brandHead()}${langSel()}</div></div>`;
+const intro=()=>`<p class="ph-desc">${T("brand.desc")}</p><p class="qu-note" role="note">${Tp("qu.note")}</p>`;
+const outro=()=>`<p class="reminder" style="padding:0">${ic("shield","sm")}<span>${T("reminder")}</span></p>`;
+const foot=(cur)=>`<div class="ph-foot">${tabs(cur)}</div>`;
+
+function cardHTML(c){
+ const id=c.id, open=!!OPEN[id], h=HELP[id];
+ const w=YEAR==="seco"?`${chip(c.water[0])}`:chip("sin");
+ const wn=YEAR==="seco"?Tp(id+".water"):Tp("nodata.year");
+ const ind=(key,lvhtml,note)=>`<li><button type="button" class="ind" data-help="${id}:${key}" aria-expanded="${h===key}" aria-controls="help-${id}">${ic({agua:"water",helada:"frost",suelo:"soil"}[key],"lg")}<span>${T("ind."+key)}</span><span class="q">${ic("help","sm")}</span></button>${lvhtml}<span class="ind-note">${note}</span></li>`;
+ return `<article class="card${c.top?" top":""}" aria-labelledby="v-${id}">
+  <div class="c-head"><span class="badge-letter" aria-hidden="true">${id}</span><span class="c-tag">${T(c.cur?"tag.actual":"tag.alt")}</span><span class="c-rank">${Tn("rank",c.rank)}</span></div>
+  <h3 class="verdict" id="v-${id}">${Tp(id+".verdict")}</h3>
+  <p class="crops">${T(id+".crops")}</p>
+  <ul class="inds">
+   ${ind("agua",w,wn)}${ind("helada",chip(c.frost),Tp(id+".frost"))}${ind("suelo",chip(c.soil[0]),Tp(id+".soil"))}
+  </ul>
+  <p class="help" id="help-${id}" role="status" ${h?"":"hidden"}>${h?Tp("help."+h):""}</p>
+  <button type="button" class="more" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}"><span>${open?Tp("more.close"):Tp("more.open")}</span>${ic("chev","sm")}</button>
+  <div class="det" id="det-${id}" ${open?"":"hidden"}>
+   <div><h4>${Tp("d.why")}</h4><p>${Tp(id+".why")}</p></div>
+   <div><h4>${Tp("d.ev")}</h4><p>${Tp(id+".ev1")}</p><p class="src">${Tp("src")}: ${Tp("src.water")}</p><p style="margin-top:var(--s-2)">${Tp(id+".ev2")}</p><p class="src">${Tp("src")}: ${Tp("src.cal")}</p></div>
+   <div><h4>${Tp("d.ben")}</h4><p>${Tp(id+".ben")}</p></div>
+   <div><h4>${Tp("d.unk")}</h4><p>${Tp(id+".unk")}</p>${id==="A"?`<p style="margin-top:var(--s-2)"><span class="lv lv-sin">${ic("help","sm")}${T("lvl.sin")}</span> ${Tp("A.nodato")}</p>`:""}</div>
+   <div class="tec"><h4>${ic("warn","sm")}${T("aviso.tecnico")}</h4><p>${Tp(id+".tec")}</p></div>
+  </div></article>`;
+}
+function renderCmp(){
+ const el=document.getElementById("phone-cmp");
+ const keep=el.querySelector(".ph-body")?.scrollTop||0;
+ el.innerHTML=`${head()}<div class="ph-body" tabindex="0" aria-label="${Tp("t.cmp")}">
+  ${intro()}<h2 class="ph-title">${T("t.cmp")}</h2>${meta()}
+  <ul class="prio" aria-label="${Tp("prio")}"><li><b>1</b>${T("ind.agua")}</li><li><b>2</b>${T("prio.ingreso")}</li><li><b>3</b>${T("prio.suelo")}</li></ul>
+  <fieldset class="seg"><legend>${T("year.label")}</legend><div class="opts">${[["seco","anio.seco"],["normal","anio.normal"],["lluvioso","anio.lluvioso"]].map(([v,k])=>`<label><input type="radio" name="year" value="${v}" ${YEAR===v?"checked":""}><span>${T(k)}</span></label>`).join("")}</div></fieldset>
+  ${CARDS.map(cardHTML).join("")}${outro()}</div>${foot("cmp")}`;
+ el.querySelector(".ph-body").scrollTop=keep;
+}
+
+/* ---------- calendario ---------- */
+const MON={es:["Jul","Ago","Sep","Oct","Nov","Dic","Ene","Feb","Mar","Abr","May","Jun"],en:["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"]};
+function renderCal(){
+ const el=document.getElementById("phone-cal"), m=MON[LANG==="en"?"en":"es"];
+ const row=i=>i+2;
+ const cell=(col,i,span,cls,inner,aria)=>`<div class="bar ${cls}" style="grid-column:${col};grid-row:${row(i)} / span ${span}" ${aria?`role="img" aria-label="${aria}"`:""}>${inner}</div>`;
+ const rail=(col,i,span,cls,label)=>`<div class="rail ${cls}" style="grid-column:${col};grid-row:${row(i)} / span ${span}" role="img" aria-label="${label}"></div>`;
+ const crop=(col,i,span,k,range)=>cell(col,i,span,"bar-crop",`<span>${T(k)}</span>`,`${Tp(k)} ${range}`);
+ const bare=(col,i,span)=>cell(col,i,span,"bar-bare",span>1?`${ic("soil","sm")}<span>${T("ind.suelo")}</span>`:`${ic("soil","sm")}`,Tp("ind.suelo"));
+ const mo=m.map((x,i)=>`<div class="mo" style="grid-row:${row(i)};grid-column:1 / -1"></div><div class="mo" style="grid-row:${row(i)};grid-column:1;border:0">${x}</div>`).join("");
+ const colh=(col,L,name,n)=>`<div class="colh" style="grid-column:${col};grid-row:1"><span class="L">${L}</span><span>${name}</span><span class="n">${n===1?Tp("cal.bare1"):Tn("cal.bare",n)}</span></div>`;
+ const names={A:Tp("tag.actual").replace("Su rotación actual","Actual").replace("Your current rotation","Current"),B:`${T("cultivo.maiz")} + ${T("cultivo.haba")}`,C:`${T("cultivo.papa")} + ${T("cultivo.arveja")}`};
+ el.innerHTML=`${head()}<div class="ph-body" tabindex="0" aria-label="${Tp("t.cal")}">
+  ${intro()}<h2 class="ph-title">${T("t.cal")}: ${T("nav.calendario")}</h2>${meta()}
+  <p style="margin:0;color:var(--p-ink2)">${T("cal.rain")} ${Tp("ind.suelo").length?"":""}</p>
+  <div class="cal-wrap" role="group" aria-label="${Tp("t.cal")}">
+   <div style="grid-row:1;grid-column:2" class="colh" title="${Tp("cal.legend.water")}">${ic("water","sm")}</div>
+   <div style="grid-row:1;grid-column:3" class="colh" title="${Tp("cal.legend.frost")}">${ic("frost","sm")}</div>
+   ${colh(4,"A",names.A,6)}${colh(5,"B",names.B,1)}${colh(6,"C",names.C,3)}
+   ${mo}
+   ${rail(2,9,3,"rail-w",Tp("cal.legend.water"))}${rail(2,0,4,"rail-w",Tp("cal.legend.water"))}
+   ${rail(3,11,1,"rail-f",Tp("cal.legend.frost"))}${rail(3,0,1,"rail-f",Tp("cal.legend.frost"))}
+   ${crop(4,4,6,"cultivo.maiz","nov–abr")}${bare(4,10,2)}${bare(4,0,4)}
+   ${crop(5,4,6,"cultivo.maiz","nov–abr")}${crop(5,10,2,"cultivo.haba","may–sep")}${crop(5,0,3,"cultivo.haba","may–sep")}${bare(5,3,1)}
+   ${crop(6,3,5,"cultivo.papa","oct–feb")}${crop(6,8,4,"cultivo.arveja","mar–jun")}${bare(6,0,3)}
+  </div>
+  <ul class="legend">
+   <li><span class="sw2 bar-crop bar"></span>${T("cal.legend.crop")}</li>
+   <li><span class="sw2 bar-bare bar"></span>${ic("soil","sm")}${T("ind.suelo")}</li>
+   <li><span class="sw2 rail rail-w"></span>${ic("water","sm")}${Tp("cal.legend.water")}</li>
+   <li><span class="sw2 rail rail-f"></span>${ic("frost","sm")}${Tp("cal.legend.frost")}</li>
+  </ul>
+  <p style="margin:0" class="meta"><span class="ejemplo">${T("ejemplo")}</span></p>
+  ${outro()}
+ </div>${foot("cal")}`;
+}
+
+/* ---------- municipio ---------- */
+let HOR=0, TG="LM", SENT=false;
+const ZN={LM:"La Maica",D9:"Distrito 9",D13:"Distrito 13"};
+const HD={0:{LM:["alto","Anegamiento: lluvia prevista 45 mm en 3 días"],D9:["medio","Falta de agua"],D13:["bajo","Sin riesgo previsto"]},
+ 7:{LM:["bajo","Sin riesgo previsto"],D9:["medio","Falta de agua"],D13:["bajo","Sin riesgo previsto"]},
+ 14:{LM:["bajo","Sin riesgo previsto"],D9:["bajo","Sin riesgo previsto"],D13:["medio","Falta de agua"]}};
+const RAIN=[12,22,11,3,0,0,2,0,0,4,6,2,0,0];
+const LVD={LM:d=>d<=3?"alto":d<=5?"medio":"bajo",D9:d=>d<=9?"medio":"bajo",D13:d=>d<=11?"bajo":"medio"};
+const LW={bajo:"Bajo",medio:"Medio",alto:"Alto"};
+const lvs=(lv)=>`<span class="lv lv-${lv}">${ic(LVI[lv],"sm")}${LW[lv]}</span>`;
+function zoneLabel(x,y,id){const [lv]=HD[HOR][id];const w=196,h=72;
+ return `<g transform="translate(${x-w/2},${y-h/2})"><rect width="${w}" height="${h}" rx="8" fill="#fff" stroke="#14202B" stroke-width="2"/>
+ <text x="12" y="28" font-size="21" font-weight="800" fill="#14202B">${ZN[id]}</text>
+ <g transform="translate(10,38)" color="${lv==="alto"?"#8F1E13":lv==="medio"?"#442800":"#073A55"}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${LVI[lv]}"/></svg><text x="30" y="20" font-size="20" font-weight="700" fill="currentColor">Riesgo ${LW[lv].toLowerCase()}</text></g></g>`;}
+function mapSVG(){
+ const f=id=>`url(#pt-${HD[HOR][id][0]})`;
+ return `<svg class="map-svg" viewBox="0 0 560 380" role="img" aria-label="Esquema de riesgo por zona, no a escala. Tabla equivalente debajo.">
+ <defs>
+  <pattern id="pt-bajo" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#E3EEF4"/><circle cx="3" cy="3" r="1.8" fill="#9DBFD3"/><circle cx="8" cy="8" r="1.8" fill="#9DBFD3"/></pattern>
+  <pattern id="pt-medio" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FBEBCB"/><rect width="4" height="10" fill="#EBC36C"/></pattern>
+  <pattern id="pt-alto" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8F1E13"/></pattern>
+ </defs>
+ <polygon points="30,40 250,25 290,150 200,230 40,200" fill="${f("LM")}" stroke="#14202B" stroke-width="3" stroke-linejoin="round"/>
+ <polygon points="250,25 530,60 510,190 380,235 290,150" fill="${f("D9")}" stroke="#14202B" stroke-width="3" stroke-linejoin="round"/>
+ <polygon points="40,200 200,230 290,150 380,235 510,190 490,350 90,345" fill="${f("D13")}" stroke="#14202B" stroke-width="3" stroke-linejoin="round"/>
+ ${zoneLabel(135,118,"LM")}${zoneLabel(410,128,"D9")}${zoneLabel(285,282,"D13")}
+ <text x="14" y="370" font-size="20" fill="#3A4955">Esquema, no a escala. Dato de ejemplo.</text>
+ </svg>`;
+}
+function renderDesk(){
+ const H=HD[HOR];
+ const sent=SENT?`<p class="lead" role="status" style="margin:0;color:var(--p-medio-fg)">${ic("warn","sm")} Simulación: no se envió nada.</p>`:"";
+ const msg=TG==="LM"?{t:"CHAKRA · Alerta para La Maica",l:"Riesgo ALTO de anegamiento.",a:"Qué hacer: abra los desagües de su parcela antes de que empiece la lluvia.",w:"Por qué: se espera lluvia de 45 mm en 3 días."}
+  :{t:"CHAKRA · Alerta para Distrito 9",l:"Riesgo MEDIO de falta de agua.",a:"Qué hacer: pida su turno de riego esta semana.",w:"Por qué: lo que llueve no alcanza para lo que piden los cultivos."};
+ const day=Array.from({length:14},(_,i)=>i+1);
+ const rows=["LM","D9","D13"].map(z=>`<div class="zl">${ZN[z]}</div>${day.map(d=>{const lv=LVD[z](d);return `<div class="fc-cell lv-${lv}${d===7?" sep7":""}" role="img" aria-label="${ZN[z]}, día ${d}: ${LW[lv]}">${ic(LVI[lv],"sm")}</div>`}).join("")}`).join("");
+ const X=i=>110+i*38;
+ const bars=RAIN.map((v,i)=>v?`<rect x="${X(i)+8}" y="${150-v*4}" width="22" height="${v*4}" rx="3" fill="${i<3?"#8F1E13":"#3F5666"}"/>`:`<line x1="${X(i)+8}" x2="${X(i)+30}" y1="149" y2="149" stroke="#3F5666" stroke-width="3"/>`).join("");
+ document.getElementById("desk").innerHTML=`
+ <aside class="sidebar"><div class="wm"><svg width="32" height="32" aria-hidden="true"><use href="#sym"/></svg><b style="font-size:1.25rem">CHAKRA</b></div>
+  <nav aria-label="Municipio"><a href="#m-mapa" aria-current="page">${ic("map")}Mapa de riesgo</a><a href="#m-alertas">${ic("bell")}Alertas</a><a href="#m-pronostico">${ic("rain")}Pronóstico</a></nav>
+  <p class="meta" style="margin:0">GAMC · técnico municipal</p>
+  <p class="reminder" style="padding:0">${ic("shield","sm")}<span>La herramienta apoya, no reemplaza el criterio del técnico.</span></p></aside>
+ <div class="d-main">
+  <div class="d-head"><div><h3>Zonas en riesgo</h3><div class="meta" style="margin-top:var(--s-1)"><div class="row"><span>Dato de la zona (~10 km), no de la parcela. Último dato: 13 nov 2026. <span class="ejemplo">Dato de ejemplo</span></span></div></div></div>
+   <fieldset class="seg" style="min-width:300px"><legend style="position:absolute;left:-9999px">Horizonte</legend><div class="opts">${[[0,"Hoy"],[7,"En 7 días"],[14,"En 14 días"]].map(([v,l])=>`<label><input type="radio" name="hor" value="${v}" ${HOR===v?"checked":""}><span>${l}</span></label>`).join("")}</div></fieldset></div>
+  <section class="panel" id="m-mapa"><h4>Mapa de riesgo: ${HOR===0?"hoy":"en "+HOR+" días"}</h4>${mapSVG()}
+   <ul class="legend">${["alto","medio","bajo"].map(l=>`<li><span class="lv lv-${l}">${ic(LVI[l],"sm")}${LW[l]}</span><span>${{alto:"Actuar hoy",medio:"Vigilar",bajo:"Sin aviso"}[l]}</span></li>`).join("")}</ul>
+   <table class="zt"><thead><tr><th>Zona</th><th>Nivel</th><th>Motivo</th></tr></thead><tbody>${["LM","D9","D13"].map(z=>`<tr><td><b>${ZN[z]}</b></td><td>${lvs(H[z][0])}</td><td>${H[z][1]}</td></tr>`).join("")}</tbody></table></section>
+  <section class="panel" id="m-alertas"><h4>Alertas, de mayor a menor gravedad</h4>
+   <ul class="alerts">
+    <li class="alert sev-alto"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">${lvs("alto")}<span class="ejemplo">Enviada por Telegram hoy</span></div><h5>La Maica: anegamiento</h5><p>Lluvia prevista: 45 mm en 3 días.</p><button type="button" class="btn" data-tg="LM" aria-pressed="${TG==="LM"}">${ic("send","sm")}Ver mensaje</button></li>
+    <li class="alert"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">${lvs("medio")}<span class="ejemplo">Enviada por Telegram hoy</span></div><h5>Distrito 9: falta de agua</h5><p>La lluvia no alcanza para lo que piden los cultivos.</p><button type="button" class="btn" data-tg="D9" aria-pressed="${TG==="D9"}">${ic("send","sm")}Ver mensaje</button></li>
+    <li class="alert"><div>${lvs("bajo")}</div><h5>Distrito 13: sin alerta</h5><p>No hay aviso que enviar.</p></li>
+   </ul>
+   <div class="tg" aria-label="Vista previa del mensaje de Telegram"><div class="tg-bar"><svg width="32" height="32" aria-hidden="true"><use href="#sym"/></svg>CHAKRA Alertas</div>
+    <div class="bubble"><p class="lead">${msg.t}</p><p class="lead">${msg.l}</p><p>${msg.a}</p><p>${msg.w}</p><p>Dato de la zona (~10 km), no de su parcela. Dato de ejemplo.</p><p>Revise con un técnico local.</p></div>
+    <button type="button" class="btn primary" data-resend>${ic("send","sm")}Reenviar mensaje</button>${sent}</div></section>
+  <section class="panel span2" id="m-pronostico"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h4>Pronóstico de 14 días</h4><span class="ejemplo">Dato de ejemplo</span></div>
+   <p style="margin:0;color:var(--p-ink2)">Lluvia diaria prevista en La Maica (mm) y nivel de riesgo por zona. La línea marca los 7 días.</p>
+   <svg class="chart-svg charts" viewBox="0 0 642 186" role="img" aria-label="Lluvia diaria prevista en La Maica en 14 días. Los tres primeros días suman 45 milímetros.">
+    ${[0,10,20,30].map(v=>`<line x1="110" x2="642" y1="${150-v*4}" y2="${150-v*4}" stroke="#D3DAE0" stroke-width="1"/><text x="102" y="${155-v*4}" text-anchor="end" font-size="16">${v}</text>`).join("")}
+    <text x="0" y="14" font-size="16" font-weight="700">mm por día</text>
+    ${bars}
+    <path d="M${X(0)+6} 38 V32 H${X(3)-6} V38" fill="none" stroke="#8F1E13" stroke-width="2"/><text x="${X(0)+6}" y="22" font-size="16" font-weight="700" fill="#8F1E13">45 mm en 3 días</text>
+    <line x1="${X(7)}" x2="${X(7)}" y1="14" y2="150" stroke="#14202B" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="110" x2="642" y1="150" y2="150" stroke="#5F6D7A" stroke-width="2"/>
+   </svg>
+   <div class="fc-grid"><div class="zl">Día</div>${day.map(d=>`<div class="dn">${d}</div>`).join("")}${rows}</div>
+  </section>
+ </div>`;
+}
+
+/* ---------- marca: paleta y tokens ---------- */
+const SW=[["--p-brand","Morado de maíz","Marca, botón principal, pestaña activa"],["--p-ink","Tinta","Texto principal"],["--p-ink2","Tinta suave","Texto secundario"],["--p-ground","Barbecho","Fondo de pantalla"],["--p-surface","Surco","Tarjetas"],["--p-bajo-fg","Riesgo bajo","Azul profundo, puntos"],["--p-medio-fg","Riesgo medio","Ocre oscuro, rayas"],["--p-alto-bg","Riesgo alto","Rojo ladrillo, sólido"]];
+const TOKS={"Color":["--p-ground","--p-surface","--p-ink","--p-ink2","--p-brand","--p-brand-tint","--p-line","--p-hair","--p-bajo-fg","--p-bajo-bg","--p-bajo-dot","--p-medio-fg","--p-medio-bg","--p-medio-stripe","--p-alto-fg","--p-alto-bg","--p-rain","--p-focus"],
+ "Tipografía":["--font","--mono","--fs-0","--fs-1","--fs-2","--fs-3","--fs-4","--fs-5","--lh"],
+ "Espaciado":["--s-1","--s-2","--s-3","--s-4","--s-5","--s-6","--s-7","--s-8","--tap"],
+ "Radios":["--r-1","--r-2","--r-3","--r-phone"]};
+function renderStatic(){
+ const cs=getComputedStyle(document.documentElement);
+ const v=n=>cs.getPropertyValue(n).trim();
+ document.getElementById("swatches").innerHTML=SW.map(([n,t,u])=>`<div class="sw"><i style="background:var(${n})"></i><div><b>${t}</b><span class="mono">${v(n)}</span><small>${u}</small></div></div>`).join("");
+ document.getElementById("tok").innerHTML=Object.entries(TOKS).map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(n=>`<li>${/^--p-/.test(n)&&!/focus/.test(n)||n==="--p-focus"?`<i style="background:var(${n})"></i>`:""}${n}: ${v(n)}</li>`).join("")}</ul></div>`).join("")+`<div><h3>Página (tema del visor)</h3><ul>${["--bg","--fg","--muted","--line","--card"].map(n=>`<li><i style="background:var(${n})"></i>${n}: ${v(n)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- eventos ---------- */
+function renderAll(){document.body.dataset.lang=LANG;document.documentElement.lang=LANG==="qu"?"qu":LANG;renderCmp();renderCal();}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-lang]");
+ if(b){LANG=b.dataset.lang;renderAll();document.querySelector(`.lang [data-lang="${LANG}"]`)?.focus();return;}
+ const hp=e.target.closest("[data-help]");
+ if(hp){const [id,k]=hp.dataset.help.split(":");HELP[id]=HELP[id]===k?null:k;renderCmp();document.querySelector(`[data-help="${id}:${k}"]`)?.focus();return;}
+ const mo=e.target.closest("[data-more]");
+ if(mo){const id=mo.dataset.more;OPEN[id]=!OPEN[id];renderCmp();document.querySelector(`[data-more="${id}"]`)?.focus();return;}
+ const tg=e.target.closest("[data-tg]");
+ if(tg){TG=tg.dataset.tg;SENT=false;renderDesk();document.querySelector(`[data-tg="${TG}"]`)?.focus();return;}
+ if(e.target.closest("[data-resend]")){SENT=true;renderDesk();document.querySelector("[data-resend]")?.focus();return;}
+ const go=e.target.closest("[data-go]");
+ if(go){e.preventDefault();document.getElementById(go.dataset.go)?.scrollIntoView({behavior:"smooth",block:"center"});}
+});
+document.addEventListener("change",e=>{
+ if(e.target.name==="year"){YEAR=e.target.value;renderCmp();document.querySelector(`input[name=year][value=${YEAR}]`)?.focus();}
+ if(e.target.name==="hor"){HOR=+e.target.value;renderDesk();document.querySelector(`input[name=hor][value="${HOR}"]`)?.focus();}
+});
+renderAll();renderDesk();renderStatic();
+</script>
+</body>
+</html>

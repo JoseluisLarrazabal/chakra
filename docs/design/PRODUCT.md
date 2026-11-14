@@ -116,7 +116,7 @@ lluvias de noviembre a marzo. Prioridades elegidas: 1) agua, 2) ingreso, 3) suel
 | Veredicto | Aguanta un año seco, pero deja la tierra sola medio año | La más equilibrada para sus prioridades | Más ingreso, más riesgo de helada |
 | Falta de agua en año seco | 120 mm | 210 mm (la haba necesita riego) | 160 mm |
 | Riesgo de helada | Bajo | Medio: haba en flor en junio–julio | Alto: papa temprana en octubre |
-| Tierra sin cultivo | 6 meses | 2 meses | 3 meses |
+| Tierra sin cultivo | 6 meses (may–oct) | 1 mes (oct) | 3 meses (jul–sep) |
 | Beneficio | Menos trabajo y menos agua | La haba abona la tierra; cubre el suelo en invierno | Dos cosechas para vender |
 | Lo que no sabemos | Tipo de suelo de su parcela | Si tiene turno de riego en invierno | Precio de venta de este año |
 | Revisar con técnico | Erosión por viento en invierno | Variedad de haba resistente a helada | Fecha de siembra de papa |
