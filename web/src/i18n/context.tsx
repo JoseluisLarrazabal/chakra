@@ -1,15 +1,24 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { isLang, t as tr, translate, type Lang, type Params, type Resolved } from './index'
+import { idiomaInicial, t as tr, translate, type Lang, type Params, type Resolved } from './index'
 
 const STORAGE_KEY = 'chakra.lang'
 
 function readStored(): Lang {
+  let guardado: string | null = null
   try {
-    const v = localStorage.getItem(STORAGE_KEY)
-    return isLang(v) ? v : 'es'
+    guardado = localStorage.getItem(STORAGE_KEY)
   } catch {
-    return 'es'
+    /* sin almacenamiento: vale la URL o el español */
   }
+  const lang = idiomaInicial(window.location.search, guardado)
+  if (lang !== guardado) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang)
+    } catch {
+      /* el idioma vale solo para esta sesión */
+    }
+  }
+  return lang
 }
 
 interface I18n {
