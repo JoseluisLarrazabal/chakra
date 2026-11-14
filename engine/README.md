@@ -186,3 +186,33 @@ Límites: es una comparación entre dos modelos, no hay medición. El ajuste de 
 así que no se evalúa el nivel absoluto. Buena parte de la coincidencia viene de la estación de
 lluvias. La celda de la referencia mide unos 50 km. El modelo supone la rotación A sin riego en toda
 la zona. Las tres zonas dan casi lo mismo porque comparten la lluvia y la referencia.
+
+## SMAP
+
+`descargar_smap.py` baja la humedad de suelo de SMAP para las tres zonas con el servicio AppEEARS
+(extracción por puntos, sin bajar los granulos globales de 621 MB) y escribe `data/smap_<zona>.csv`
+(`fecha,valor`, m³/m³), que `validacion.py` usa en lugar de GWETROOT. Solo biblioteca estándar.
+Desde `engine/`:
+
+```
+python descargar_smap.py enviar   # envía la tarea (2022-06-27 a 2025-07-06) y guarda su id en data/.smap_tarea
+python descargar_smap.py estado   # pending, processing, done o error; puede tardar de minutos a horas
+python descargar_smap.py bajar    # con la tarea en done: escribe los CSV e imprime días con dato y rango
+```
+
+Necesita cuenta de NASA Earthdata y una línea en `~/.netrc` (fuera del repo, permisos 600):
+
+```
+machine urs.earthdata.nasa.gov login USUARIO password CLAVE
+```
+
+- **Producto:** `SPL3SMP_E.006` (SMAP Enhanced L3 Radiometer Global Daily 9 km EASE-Grid Soil
+  Moisture), capa `Soil_Moisture_Retrieval_Data_AM_soil_moisture` (pasada de la mañana). Cita:
+  O'Neill, P. et al., NSIDC DAAC, https://doi.org/10.5067/M20OXIZHY3RJ. API:
+  https://appeears.earthdatacloud.nasa.gov/api/
+- Se descartan los valores de relleno (-9999). **No se filtra por la bandera de calidad**
+  (`Soil_Moisture_Retrieval_Data_AM_retrieval_qual_flag`): la documentación de AppEEARS no explica
+  cómo leerla.
+
+Límites: SMAP mide los primeros 5 cm del suelo y el modelo calcula la zona de raíces. La celda es de
+unos 9 km (el radiómetro mide a unos 36 km nativos). Hay días sin pasada, y quedan sin fila.
