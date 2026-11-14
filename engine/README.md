@@ -99,3 +99,40 @@ temperatura. Las funciones no mutan las filas de entrada.
 Límites: en noches de helada el fondo del valle puede enfriarse más de lo que dice el gradiente
 (inversión térmica), así que la helada puede salir subestimada. Humedad, viento, radiación y
 lluvia no se corrigen: son iguales en las tres zonas.
+
+## Comparador
+
+`python comparador.py` simula, para cada zona, las tres rotaciones de `rotaciones.json` con el
+balance 2001-2025 (`leer_serie`) y escribe `web/src/data/estrategias_<zona>.json` con la forma de
+`RespuestaEstrategias` (`web/src/types.ts`). El motor manda códigos y números; los textos son
+claves i18n (lista completa en `CLAVES_I18N`).
+
+**Todo lo de esta sección son reglas de la herramienta, sin fuente, por revisar con un técnico.**
+Las fechas del maíz y la papa (15-nov) salen de la ventana de `cultivos.json`; las del segundo
+cultivo (haba 20-may, arveja 1-abr) son un supuesto del equipo.
+
+- **Simulación:** una corrida continua por rotación con todas las siembras que caben completas en
+  la serie. Cada ciclo pertenece al año agrícola (julio-junio) de su siembra. Cuentan los años
+  agrícolas con todos los ciclos de la rotación completos y clasificados por `clasificar_anios`.
+- **Agua** (por tipo de año): `faltaAguaMm` = media de la falta anual (suma de los ciclos),
+  redondeada a la decena. `nivel` por (suma de falta)/(suma de ETc): < 0.20 bajo, 0.20-0.40 medio,
+  > 0.40 alto.
+- **Meses con cultivo:** un mes es del cultivo si este ocupa al menos 15 días de él (año de 365
+  días). Los demás son `sin_cultivo`. Los tramos son rachas contiguas, leídas en círculo desde el
+  primer cultivo de la rotación.
+- **Suelo:** meses sin cultivo; 0-1 bajo, 2-3 medio, 4 o más alto.
+- **Helada:** día de helada = `T2M_MIN` ≤ 0 °C (helada meteorológica a 2 m, no el umbral de daño de
+  cada cultivo). Fracción de años con al menos un día de helada en cada mes con cultivo;
+  `riesgosMes.helada` = meses con fracción ≥ 0.20; nivel con la fracción máxima: < 0.10 bajo,
+  0.10-0.50 medio, > 0.50 alto. Se usa la temperatura **sin corregir por altitud** (la de la celda,
+  3126 m): el gradiente no vale en noches de helada (el aire frío se acumula en el fondo del valle) y
+  con la corrección las zonas bajas darían 0.1 días de helada al año, una falsa tranquilidad. Es una
+  estimación prudente y no distingue entre zonas.
+- **Falta de agua por mes** (`riesgosMes.faltaAguaSeco`): meses con cultivo cuya falta mensual media
+  en los años secos es ≥ 20 mm (solo días dentro de un ciclo; el mes es el calendario).
+- **Posición:** puntaje = 2·n(agua en año seco) + n(suelo) + n(helada), con bajo 0, medio 1, alto 2.
+  Menor puntaje es mejor; empate: menor falta de agua en año seco, luego la letra. No hay datos de
+  ingreso, así que `prioridades` es `["agua", "suelo"]`.
+- **Textos:** el veredicto y el porqué son `mejor` en la posición 1; si no, el indicador de nivel más
+  alto entre agua (año seco), helada y suelo, o `pareja` si los tres son bajos. El beneficio es
+  `leguminosa` con haba o arveja, `cubierto` con 0-1 meses sin cultivo y `simple` en otro caso.

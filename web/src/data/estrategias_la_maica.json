@@ -1,0 +1,261 @@
+{
+  "zona": "La Maica",
+  "ultimoDato": "2025-12-31",
+  "esDatoDeEjemplo": false,
+  "prioridades": [
+    "agua",
+    "suelo"
+  ],
+  "estrategias": [
+    {
+      "id": "A",
+      "letra": "A",
+      "esActual": true,
+      "posicion": 1,
+      "cultivos": [
+        {
+          "cultivo": "maiz",
+          "mesDesde": 11,
+          "mesHasta": 4
+        },
+        {
+          "cultivo": "sin_cultivo",
+          "mesDesde": 5,
+          "mesHasta": 10
+        }
+      ],
+      "riesgosMes": {
+        "helada": [],
+        "faltaAguaSeco": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "agua": {
+        "seco": {
+          "nivel": "alto",
+          "faltaAguaMm": 320
+        },
+        "normal": {
+          "nivel": "medio",
+          "faltaAguaMm": 230
+        },
+        "lluvioso": {
+          "nivel": "bajo",
+          "faltaAguaMm": 120
+        }
+      },
+      "helada": {
+        "nivel": "bajo",
+        "notaClave": "est.fr.bajo"
+      },
+      "suelo": {
+        "nivel": "alto",
+        "mesesSinCultivo": 6
+      },
+      "evidencia": [
+        {
+          "textoClave": "ev.agua",
+          "valor": 320,
+          "fuentes": [
+            "POWER"
+          ],
+          "fuenteDetalleClave": "est.src.balance"
+        },
+        {
+          "textoClave": "ev.suelo",
+          "valor": 6,
+          "fuentes": [],
+          "fuenteDetalleClave": "est.src.calendario"
+        }
+      ],
+      "textos": {
+        "veredicto": "est.v.mejor",
+        "porQue": "est.pq.mejor",
+        "beneficio": "est.ben.simple",
+        "noSabemos": "est.ns.general",
+        "tecnico": "est.tec.general"
+      },
+      "sinDatoClave": "est.nd.suelo"
+    },
+    {
+      "id": "B",
+      "letra": "B",
+      "esActual": false,
+      "posicion": 2,
+      "cultivos": [
+        {
+          "cultivo": "maiz",
+          "mesDesde": 11,
+          "mesHasta": 4
+        },
+        {
+          "cultivo": "sin_cultivo",
+          "mesDesde": 5,
+          "mesHasta": 5
+        },
+        {
+          "cultivo": "haba",
+          "mesDesde": 6,
+          "mesHasta": 8
+        },
+        {
+          "cultivo": "sin_cultivo",
+          "mesDesde": 9,
+          "mesHasta": 10
+        }
+      ],
+      "riesgosMes": {
+        "helada": [
+          6,
+          7,
+          8
+        ],
+        "faltaAguaSeco": [
+          12,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "agua": {
+        "seco": {
+          "nivel": "alto",
+          "faltaAguaMm": 620
+        },
+        "normal": {
+          "nivel": "alto",
+          "faltaAguaMm": 540
+        },
+        "lluvioso": {
+          "nivel": "alto",
+          "faltaAguaMm": 410
+        }
+      },
+      "helada": {
+        "nivel": "alto",
+        "notaClave": "est.fr.alto"
+      },
+      "suelo": {
+        "nivel": "medio",
+        "mesesSinCultivo": 3
+      },
+      "evidencia": [
+        {
+          "textoClave": "ev.agua",
+          "valor": 620,
+          "fuentes": [
+            "POWER"
+          ],
+          "fuenteDetalleClave": "est.src.balance"
+        },
+        {
+          "textoClave": "ev.suelo",
+          "valor": 3,
+          "fuentes": [],
+          "fuenteDetalleClave": "est.src.calendario"
+        }
+      ],
+      "textos": {
+        "veredicto": "est.v.agua",
+        "porQue": "est.pq.agua",
+        "beneficio": "est.ben.leguminosa",
+        "noSabemos": "est.ns.general",
+        "tecnico": "est.tec.general"
+      },
+      "sinDatoClave": "est.nd.suelo"
+    },
+    {
+      "id": "C",
+      "letra": "C",
+      "esActual": false,
+      "posicion": 3,
+      "cultivos": [
+        {
+          "cultivo": "papa",
+          "mesDesde": 11,
+          "mesHasta": 3
+        },
+        {
+          "cultivo": "arveja",
+          "mesDesde": 4,
+          "mesHasta": 6
+        },
+        {
+          "cultivo": "sin_cultivo",
+          "mesDesde": 7,
+          "mesHasta": 10
+        }
+      ],
+      "riesgosMes": {
+        "helada": [
+          5,
+          6
+        ],
+        "faltaAguaSeco": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "agua": {
+        "seco": {
+          "nivel": "alto",
+          "faltaAguaMm": 490
+        },
+        "normal": {
+          "nivel": "alto",
+          "faltaAguaMm": 410
+        },
+        "lluvioso": {
+          "nivel": "alto",
+          "faltaAguaMm": 320
+        }
+      },
+      "helada": {
+        "nivel": "alto",
+        "notaClave": "est.fr.alto"
+      },
+      "suelo": {
+        "nivel": "alto",
+        "mesesSinCultivo": 4
+      },
+      "evidencia": [
+        {
+          "textoClave": "ev.agua",
+          "valor": 490,
+          "fuentes": [
+            "POWER"
+          ],
+          "fuenteDetalleClave": "est.src.balance"
+        },
+        {
+          "textoClave": "ev.suelo",
+          "valor": 4,
+          "fuentes": [],
+          "fuenteDetalleClave": "est.src.calendario"
+        }
+      ],
+      "textos": {
+        "veredicto": "est.v.agua",
+        "porQue": "est.pq.agua",
+        "beneficio": "est.ben.leguminosa",
+        "noSabemos": "est.ns.general",
+        "tecnico": "est.tec.general"
+      },
+      "sinDatoClave": "est.nd.suelo"
+    }
+  ]
+}
