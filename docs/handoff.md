@@ -7,10 +7,66 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
+### Estado al 14-nov, 17:00 (manda sobre el resto de esta sección)
+
+- **Equipo en el repo:** Pedro ya es colaborador (`PedroRolonGh2003`) y mergeó los PR 4 a 9:
+  `engine/zonas.json`, `engine/descargar_power.py` con los CSV de POWER 2001–2025,
+  `engine/cultivos.json`, [reglas-rotacion.md](reglas-rotacion.md), revisión del inglés y nombre
+  único de la portada. NAS-32 cerrado.
+- **Contrato congelado (NAS-8, 14-nov 17:00):** `web/src/types.ts` tal como está en `main`
+  (`RespuestaEstrategias`, `RespuestaConfianza`, `RespuestaChakras`). Un cambio va en un PR
+  aparte que aprueba la otra persona. Acuerdos de uso: `zona` lleva el nombre visible de
+  `zonas.json`; el motor escribe JSON generado en `web/src/data/`; los textos que el motor elige
+  son claves con prefijo `est.` (lista en `CLAVES_I18N` de `engine/comparador.py`).
+- **Motor (`engine/`, Python con biblioteca estándar; 32 pruebas en `main`):**
+  - `et0.py` y `balance.py` (NAS-33, PR 11): ET0 Penman-Monteith FAO-56 y balance diario de la
+    zona de raíces. Las pruebas reproducen los ejemplos 2, 3, 5, 8, 10 a 12, 18, 28, 36 y 37 de
+    FAO-56, leídos de la fuente. Límites en `engine/README.md`.
+  - `anios.py` (NAS-34, PR 10): años agrícolas en terciles de lluvia.
+  - `datos.py` (NAS-44, PR 13): `leer_serie(zona_id)` es la entrada del motor. Corrige la
+    temperatura por altitud y pone en 0 la lluvia diaria mayor a 100 mm.
+  - En curso: `comparador.py` (NAS-35), rama `nas-35-comparador` en un worktree de
+    `.claude/worktrees/`. Escribe `web/src/data/estrategias_<zona>.json`.
+  - Entorno local: `engine/.venv` (no versionado). Pruebas:
+    `engine/.venv/bin/python -m pytest -q engine`.
+- **Hallazgos en los datos de POWER (14-nov):**
+  - Las tres zonas caen en la misma celda (3126,04 m). Sin corregir, sus series son idénticas.
+  - 704,44 mm de lluvia el 2020-06-04 y 108,69 mm el 2020-06-05. El valor está en la API, no es
+    un fallo de la descarga. Con ese dato el año agrícola 2019 salía lluvioso; limpio, sale seco.
+  - Con la corrección por altitud, La Maica pasa de 13,9 a 0,1 días de helada por año (mínima de
+    0 °C o menos). El gradiente no vale en noches de helada. **Decisión del chairman:** el
+    indicador de helada usa la temperatura de la celda sin corregir, como estimación prudente, y
+    la app lo declara. No distingue zonas. Mejora posible: temperatura de superficie nocturna de
+    MODIS a 1 km; no está hecha ni verificada.
+- **Vercel resuelto (NAS-31):** el proyecto `chakra` es de la cuenta del CTO (Hobby, sesión de
+  la CLI en esta máquina). Servía la raíz del repo privado en público
+  (`/docs/handoff.md` daba 200). El 14-nov se puso `web` como directorio raíz y el preset de
+  Vite con `vercel api /v9/projects/chakra -X PATCH`. **URL pública: https://chakra-wheat.vercel.app**
+  (200, título CHAKRA; `/docs/handoff.md` y `/AGENTS.md` dan 404). Los commits de Pedro no
+  despliegan (Hobby bloquea a otro autor en repo privado); salen con el siguiente merge del CTO.
+  Para revertir: el mismo PATCH con `rootDirectory` vacío.
+- **Cascarón Expo (NAS-30, PR 12):** `app/` con Expo SDK 58, `react-native-webview` 14.0.1 y
+  `react-native-safe-area-context`. `tsc`, `expo-doctor` y `expo export` pasan. `app/.env.local`
+  (no versionado) apunta a la URL pública. **Falta probarlo en un teléfono con Expo Go.**
+- **Aviso al equipo:** actualización de estado en el proyecto de Linear (14-nov) con todo lo
+  anterior y lo que se le pide a Pedro (NAS-47 Earthdata, nota de IA en NAS-29).
+- **Siguiente paso, en este orden:**
+  1. Cerrar NAS-35: revisar el diff, `/code-review` low, PR y merge.
+  2. NAS-37: las pantallas leen `web/src/data/`, con selector de zona y las claves `est.*` en
+     los diccionarios. Verificación en navegador con `docs/verificacion/shot.cjs`.
+  3. NAS-36: estado de hoy por chakra. Hace falta bajar POWER de 2026 (el CSV llega al
+     2025-12-31).
+  4. Domingo: SMAP o GWETROOT (NAS-38, NAS-39), APK con EAS (NAS-40; el CTO corre
+     `npx eas-cli login`), pulido (NAS-41), ensayo y envío.
+- **No verificado:** el cascarón en un teléfono; que Expo Go de la tienda soporte el SDK 58;
+  ningún técnico agrónomo revisó los números; textura del suelo (se usa suelo franco de la
+  tabla 19 de FAO-56); fechas de siembra de haba y arveja (supuesto del equipo); Codex.
+
+### Antes del 14-nov, 17:00
+
 - **Repo remoto desde el 2026-11-14 (~16:00):** `git@github.com:JoseluisLarrazabal/chakra.git`,
   privado (ya existía vacío en la cuenta del CTO). Ramas `main` y `ui-ux-design` subidas; PR 1
-  mergeado a `main` el 14-nov: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Trabajo nuevo: rama por tarea desde `main`. Pedro Rolo todavía
-  no tiene acceso: falta su usuario de GitHub.
+  mergeado a `main` el 14-nov: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Trabajo nuevo: rama por tarea desde `main`.
 - **Backlog en Linear desde el 2026-11-14 (~16:50):** proyecto «CHAKRA · Entrega»
   (https://linear.app/nasa-space-apps-challenge/project/chakra-entrega-7d0e917aced6), hitos H1 a
   H4, 20 tareas del CTO y 15 de Pedro (en Linear figura como Pedro Fenalti). Mapa de issues en
@@ -26,21 +82,8 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
   espera.
 - **Aprobado por el CTO el 14-nov:** la portada 3D («me parece increíble»). Pidió un estilo más
   minimalista, a iterar **al final, cuando las funciones estén hechas** (NAS-41).
-- **Hallazgo sin resolver, Vercel:** el repo tiene conectado un proyecto de Vercel `chakra` del
-  equipo `jencarlosmoral2-1127s-projects`, que despliega cada push (2 de producción y varios de
-  vista previa el 14-nov). No lo configuró esta sesión. Las URL por despliegue piden sesión de
-  Vercel (comprobado con `curl`: 302). No se conoce el dominio de producción: si es público,
-  sirve la raíz del repo (documentos), no la app. No hay secretos en el repo (búsqueda hecha
-  antes de subir). Decide el CTO: poner `web` como directorio raíz, o desconectarlo (NAS-31).
 - **Hito activo:** M3 Pantallas. Hechas: `/comparar`, `/calendario`, `/confianza` y la portada `/`
   («Mis chakras», campo 3D). Faltan: `/municipio`, plantillas del bot, plantilla del pitch.
-- **Siguiente paso, en este orden** (hito H1 de Linear, límite sábado 18:30):
-  1. CTO: resolver Vercel (NAS-31) y dar acceso a Pedro al repo (NAS-32, falta su usuario de
-     GitHub).
-  2. Congelar el contrato JSON (NAS-8) y crear `engine/` con el motor FAO-56 (NAS-33). El código
-     lo escriben subagentes Sonnet; rama por tarea desde `main`.
-  3. Cascarón Expo con `WebView` (NAS-30). Primero comprobar que `react-native-webview` viene en
-     la versión de Expo Go instalada.
 - **M3, tanda del 14-nov por la tarde (commit de cierre de sesión):**
   - `/calendario` (`web/src/pages/Calendario.tsx`, `web/src/lib/calendario.ts`): meses en
     vertical de julio a junio, una tarjeta por rotación, barras de cultivo y dos franjas (falta
@@ -174,6 +217,13 @@ oficiales de juzgamiento y de entrega, publicadas el 13-nov.
 | Repo remoto | Repo privado `chakra` en GitHub, con PR hacia `main` | Autorizado por el CTO el 14-nov («adelante con el repo»). Deja sin efecto «todo local». Para revertir: `git remote remove origin`; el repo en GitHub lo borra el CTO. |
 | Reparto | Tareas pesadas al CTO, ligeras a Pedro Rolo | Pedido del CTO el 14-nov. Detalle en [backlog.md](backlog.md). |
 | Enlace público | Landing al terminar el APK | Definido por el CTO el 14-nov. La app web publicada (tarea P4) cumple el requisito de enlace sin login. No se desplegó nada todavía. Seguimiento: NAS-28. |
+| Corrección por altitud | La temperatura de POWER se corrige con el gradiente de la atmósfera estándar según la altitud de cada zona | Aprobado por el CTO el 14-nov (~16:50), a pregunta del chairman. Sin esto las tres zonas dan lo mismo. Límite: no vale en noches de helada. |
+| Helada | El indicador usa la temperatura de la celda sin corregir | Decisión del chairman el 14-nov. Evita decir «riesgo bajo» donde sí hiela. Se declara en la app. |
+| Lluvia no creíble | La lluvia diaria de POWER mayor a 100 mm se trata como 0 | Decisión del chairman el 14-nov. Afecta a dos días de junio de 2020. |
+| Vercel | El proyecto `chakra` es nuestro y se usa para publicar `web/` | Respuesta del CTO el 14-nov («Es nuestro: usarlo»). Ejecutado desde la CLI. |
+| APK | EAS Build con la cuenta de Expo del CTO | Respuesta del CTO el 14-nov. Él corre `npx eas-cli login` cuando toque NAS-40. |
+| Uso de IA en metadatos | Nota en el README y en la descripción de `web/package.json` | Aprobado por el CTO el 14-nov. Lo hace Pedro en NAS-29. No se firman commits. |
+| Reglas del comparador | Umbrales de agua, helada, suelo y puntaje definidos por el equipo | Decisión del chairman el 14-nov. Son reglas de la herramienta, sin fuente, por revisar con un técnico. Detalle en `engine/README.md`. |
 
 ## Decisión vigente (2026-11-03, tarde)
 
