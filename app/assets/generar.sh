@@ -4,9 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 BRAND='#4a1942'; GROUND='#f7f5f0'
-# Dibujo (barras + círculo) centrado y al 60 % del lienzo, sin el rectángulo redondeado.
+# Dibujo (barras + círculo) centrado y dentro de la zona segura (esquina más lejana a 10,66 u del centro = 0,279 × 38,2), sin el rectángulo redondeado.
 glyph() { # $1 = color, $2 = tamaño
-  printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.27 -1.52 26.33 26.33"><g fill="%s"><rect x="4" y="15.5" width="16" height="3.2"/><rect x="4" y="10.8" width="11" height="3.2"/><rect x="4" y="6.1" width="6" height="3.2"/><circle cx="17.2" cy="7.2" r="2.6"/></g></svg>' "$1" \
+  printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7.1 -7.45 38.2 38.2"><g fill="%s"><rect x="4" y="15.5" width="16" height="3.2"/><rect x="4" y="10.8" width="11" height="3.2"/><rect x="4" y="6.1" width="6" height="3.2"/><circle cx="17.2" cy="7.2" r="2.6"/></g></svg>' "$1" \
     | rsvg-convert -w "$2" -h "$2"
 }
 glyph "$GROUND" 512 > android-icon-foreground.png
