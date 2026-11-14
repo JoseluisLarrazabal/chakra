@@ -6,6 +6,12 @@ Verificado con navegador Playwright el 2026-11-14. Todo lo marcado "no verificad
 
 Fuente: https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/?tab=resources (título del reto: "Field Shift: Adapting Farms with NASA Data"; dificultad Intermediate/Advanced; temas Arts & Multimedia, Earth Science, Software). La página dice que "más recursos pueden añadirse antes del hackathon". Aviso de la página: NASA no avala sitios no gubernamentales de EE. UU.
 
+**Segunda lectura, 2026-11-14 ~12:20 hora local:** la página sigue con 24 recursos en «NASA Data
+& Resources» y 2 en «Space Agency Partner Resources», los mismos nombres y URLs que las tablas de
+abajo. No hay recursos nuevos. La página enlaza además «Space Apps Connect»
+(https://github.com/nasa/spaceapps), que no es un dataset. No se abrió el contenido de cada
+recurso: solo se transcribió la lista. Conviene volver a mirar antes de entregar.
+
 ### NASA Data & Resources
 | Recurso | URL | Descripción (resumen fiel) |
 |---|---|---|
