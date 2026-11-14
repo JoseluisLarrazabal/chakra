@@ -27,6 +27,15 @@ def test_filas_por_zona_descarta_relleno_y_vacios():
     assert s.filas_por_zona(MUESTRA) == {"a": [("2022-06-27", 0.21)], "b": [("2022-06-27", 0.18)]}
 
 
+def test_fila_truncada_se_trata_como_vacia():
+    csv_corto = f"ID,Date,{s.CAPA}\na,2022-06-27,0.2\na,2022-06-28"
+    assert s.filas_por_zona(csv_corto) == {"a": [("2022-06-27", 0.2)]}
+
+
+def test_zonas_sin_datos():
+    assert s.zonas_sin_datos({"a": [("2022-06-27", 0.2)], "b": []}, ["a", "b", "c"]) == ["b", "c"]
+
+
 def test_csv_sin_la_capa():
     with pytest.raises(ValueError):
         s.filas_por_zona("ID,Date,otra\na,2022-06-27,1\n")

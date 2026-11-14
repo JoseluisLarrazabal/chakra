@@ -8,7 +8,6 @@ import csv
 import json
 import netrc
 import sys
-import tempfile
 import urllib.error
 import urllib.request
 from datetime import date
@@ -61,13 +60,17 @@ def filas_por_zona(texto_csv: str) -> dict[str, list[tuple[str, float]]]:
         raise ValueError(f"el CSV no trae ID, Date y la capa {CAPA}: {campos}")
     salida: dict[str, list[tuple[str, float]]] = {}
     for r in lector:
-        if not r[col].strip():
+        if not (r[col] or "").strip():  # None si la última línea llegó truncada
             continue
         v = float(r[col])
         if v == RELLENO:
             continue
         salida.setdefault(r["ID"], []).append((date.fromisoformat(r["Date"][:10]).isoformat(), v))
     return salida
+
+
+def zonas_sin_datos(filas: dict[str, list], zonas: list[str]) -> list[str]:
+    return [z for z in zonas if not filas.get(z)]
 
 
 def escribir(filas: dict[str, list[tuple[str, float]]], carpeta: Path) -> None:
@@ -136,11 +139,17 @@ def bajar() -> None:
     if len(ids) != 1:
         sys.exit(f"Se esperaba un CSV de resultados y hay {len(ids)}.")
     r = _pedir(f"/bundle/{tid}/{ids[0]}", token)
-    # La URL firmada de S3 no lleva el token: se pide sin la cabecera Authorization.
-    with tempfile.TemporaryDirectory() as tmp, urllib.request.urlopen(r.headers["Location"], timeout=120) as d:
-        ruta = Path(tmp) / "resultados.csv"
-        ruta.write_bytes(d.read())
-        filas = filas_por_zona(ruta.read_text(encoding="utf-8-sig"))
+    destino = r.headers.get("Location")
+    if destino:  # la URL firmada de S3 no lleva el token: se pide sin la cabecera Authorization
+        with urllib.request.urlopen(destino, timeout=120) as d:
+            datos = d.read()
+    else:  # respuesta 200 con el CSV en el cuerpo
+        datos = r.read()
+    filas = filas_por_zona(datos.decode("utf-8-sig"))
+    zonas = [z["id"] for z in json.loads((BASE / "zonas.json").read_text(encoding="utf-8"))]
+    faltan = zonas_sin_datos(filas, zonas)
+    if faltan:
+        sys.exit(f"Sin datos de SMAP para: {', '.join(faltan)}. No se escribió ningún CSV.")
     escribir(filas, BASE / "data")
     for zona, lista in sorted(filas.items()):
         vals = [v for _, v in lista]
