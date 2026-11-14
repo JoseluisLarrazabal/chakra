@@ -39,7 +39,7 @@ valles de Cochabamba.
 - **Qué tan segura:** alta para la regla. Media para el número de años: el manual de la FAO
   se escribió para África oriental y del sur.
 - **Familias de los cultivos de la app:** papa, solanáceas; maíz, gramíneas; haba y arveja,
-  leguminosas (la tabla 6 del mismo manual las agrupa así). Haba tras arveja también repite
+  leguminosas (el mismo manual las agrupa así en su lista de familias). Haba tras arveja también repite
   familia.
 
 ## 3. La tierra sin cultivo pierde suelo y agua
