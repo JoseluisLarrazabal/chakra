@@ -29,6 +29,14 @@ export function aciertosDeCada10(serie: Punto[]): number | null {
   return Math.floor((10 * ok) / serie.length)
 }
 
+/** Índices de las semanas que llevan rótulo en el eje X: como mucho `max`, repartidos de punta a punta. */
+export function indicesRotulos(n: number, max: number): number[] {
+  if (n < 1) return []
+  const k = Math.min(max, n)
+  if (k === 1) return [0]
+  return Array.from({ length: k }, (_, j) => Math.round((j * (n - 1)) / (k - 1)))
+}
+
 /** Correlación de Pearson entre modelo y satélite. null con menos de 2 puntos o si una línea no varía. */
 export function correlacion(serie: Punto[]): number | null {
   const n = serie.length

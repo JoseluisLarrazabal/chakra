@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import data from '@/fixtures/confianza.json'
-import { aciertosDeCada10, correlacion, errorTipico, percentil } from './confianza'
+import { aciertosDeCada10, correlacion, errorTipico, indicesRotulos, percentil } from './confianza'
 import type { RespuestaConfianza } from '@/types'
 import { t } from '@/i18n'
 
@@ -21,6 +21,17 @@ describe('resumen del fixture de confianza', () => {
     const m = Array.from({ length: 26 }, (_, i) => i)
     const s = m.map((x, i) => ({ fecha: String(i), modelo: x, satelite: i === 0 ? 9 : x }))
     expect(aciertosDeCada10(s)).toBe(9)
+  })
+  it('rótulos del eje: pocos, de punta a punta, para 156 y 26 semanas', () => {
+    for (const n of [156, 26]) {
+      const r = indicesRotulos(n, 4)
+      expect(r.length).toBeLessThanOrEqual(5)
+      expect(r[0]).toBe(0)
+      expect(r.at(-1)).toBe(n - 1)
+    }
+    expect(indicesRotulos(156, 4)).toEqual([0, 52, 103, 155])
+    expect(indicesRotulos(0, 4)).toEqual([])
+    expect(indicesRotulos(1, 4)).toEqual([0])
   })
   it('percentil: valor ordenado en floor(p·(n-1)), sin mutar la entrada', () => {
     const v = [9, 1, 5, 3, 7, 2]

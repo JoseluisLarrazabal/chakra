@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarConfianza } from '@/data'
-import { aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
+import { aciertosDeCada10, correlacion, errorTipico, indicesRotulos } from '@/lib/confianza'
 import type { FuenteNasa, RespuestaConfianza } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { SourceChip } from '@/components/SourceChip'
@@ -38,10 +38,11 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
   const x = (i: number) => M.l + (i / (serie.length - 1)) * pw
   const y = (v: number) => M.t + ph - (v / tope) * ph
   const linea = (k: 'modelo' | 'satelite') => serie.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(' ')
-  const mes = (f: string) => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'es', { month: 'short', timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
-  // un rótulo por cambio de mes; en pantallas angostas, uno de cada dos
-  const paso = pw < 360 ? 2 : 1
-  const meses = serie.map((p, i) => ({ i, m: new Date(p.fecha).getUTCMonth() })).filter((p, j, a) => j === 0 || p.m !== a[j - 1].m).filter((_, j) => j % paso === 0)
+  // más de un año: mes y año corto; si no, solo el mes
+  const largo = serie.length > 52
+  const rotulo = (f: string) => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'es', { month: 'short', ...(largo && { year: '2-digit' }), timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
+  // pocos rótulos repartidos para que no se toquen a 320 px; los de las puntas se alinean hacia adentro
+  const rotulos = indicesRotulos(serie.length, pw < 360 ? 4 : 5)
 
   return (
     <div ref={ref} className="w-full">
@@ -52,8 +53,8 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
             <text x={M.l - 8} y={y(v) + 5} textAnchor="end" fontSize={16} className="fill-ink-2">{v}</text>
           </g>
         ))}
-        {meses.map(({ i, m }) => (
-          <text key={i} x={x(i)} y={ALTO - 8} textAnchor="middle" fontSize={16} className="fill-ink-2">{mes(`2000-${String(m + 1).padStart(2, '0')}-15`)}</text>
+        {rotulos.map((i, j) => (
+          <text key={i} x={x(i)} y={ALTO - 8} textAnchor={j === 0 ? 'start' : j === rotulos.length - 1 ? 'end' : 'middle'} fontSize={16} className="fill-ink-2">{rotulo(serie[i].fecha)}</text>
         ))}
         <path d={linea('satelite')} fill="none" stroke="var(--rain)" strokeWidth={3} strokeDasharray="9 6" strokeLinejoin="round" />
         <path d={linea('modelo')} fill="none" stroke="var(--brand)" strokeWidth={3} strokeLinejoin="round" />
