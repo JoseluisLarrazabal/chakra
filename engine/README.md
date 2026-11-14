@@ -136,3 +136,30 @@ cultivo (haba 20-may, arveja 1-abr) son un supuesto del equipo.
 - **Textos:** el veredicto y el porqué son `mejor` en la posición 1; si no, el indicador de nivel más
   alto entre agua (año seco), helada y suelo, o `pareja` si los tres son bajos. El beneficio es
   `leguminosa` con haba o arveja, `cubierto` con 0-1 meses sin cultivo y `simple` en otro caso.
+
+## Estado de hoy por chakra
+
+`python chakras.py` escribe `web/src/data/chakras_<zona>.json` (`RespuestaChakras`) con 12 chakras
+(3 × 4) de `chakras_demo.json`: **son de demostración, no de un agricultor real; el clima sí es
+real**. `python chakras.py --descargar` antes baja POWER del 2026-01-01 a hoy a
+`data/power_<zona>_2026.csv` (necesita red); sin la bandera usa los CSV ya bajados.
+
+Reglas de la herramienta, sin fuente, por revisar con un técnico (salvo AFA, FAO-56 ec. 83):
+
+- **Serie reciente** (`leer_serie_reciente`): histórico + 2026, cortada en el último día con
+  temperaturas, humedad, viento y lluvia. Un día con solo la radiación faltante toma la del día
+  anterior con dato (límite: subestima o sobrestima la ET0 ese día). Cualquier otro hueco: `ValueError`.
+  Luego las mismas correcciones que `leer_serie`.
+- **Simulación:** una corrida de `simular` desde 2025-07-01 con la única siembra de la chakra, con
+  `permitir_incompletos=True` (ciclo en curso). «Hoy» es el último dato. Un ciclo ya terminado o con
+  siembra posterior a hoy cuenta como sin cultivo.
+- **Etapa:** la de FAO-56 del día del ciclo (inicial `siembra`, desarrollo `brote`, media `flor`,
+  final `madura`); sin cultivo, `descanso`.
+- **Agua:** AFA = p × ADT. `alto` si el agotamiento de hoy > AFA (`valor` = agotamiento en mm,
+  entero); `medio` si agotamiento + 7 × ETc de hoy > AFA; `bajo` en otro caso.
+- **Sin cultivo:** `medio` de septiembre a diciembre, `bajo` el resto. Sin fuentes satelitales.
+- **Sin dato:** cultivo sin fecha de siembra.
+
+Límites: el motor no sabe si el agricultor ya regó (cuenta solo la lluvia). No emite el motivo
+`helada`: haría falta un pronóstico. Los últimos días de POWER vienen vacíos, así que «hoy» va
+unos días atrás de la fecha real.

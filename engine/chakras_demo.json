@@ -1,0 +1,17 @@
+{
+  "nota": "Chakras de demostración, no de un agricultor real; el clima sí es real. Las mismas 12 para las tres zonas. Las fechas de siembra las eligió el equipo, sin fuente.",
+  "chakras": [
+    { "fila": 0, "columna": 0, "cultivo": "maiz", "siembra": "2026-10-20" },
+    { "fila": 0, "columna": 1, "cultivo": "maiz", "siembra": "2026-11-05" },
+    { "fila": 0, "columna": 2, "cultivo": "papa", "siembra": "2026-10-15" },
+    { "fila": 0, "columna": 3, "cultivo": "papa", "siembra": "2026-11-10" },
+    { "fila": 1, "columna": 0, "cultivo": "haba", "siembra": "2026-08-20" },
+    { "fila": 1, "columna": 1, "cultivo": "arveja", "siembra": "2026-09-10" },
+    { "fila": 1, "columna": 2, "cultivo": "sin_cultivo", "siembra": null },
+    { "fila": 1, "columna": 3, "cultivo": "maiz", "siembra": "2026-10-30" },
+    { "fila": 2, "columna": 0, "cultivo": "papa", "siembra": "2026-10-25" },
+    { "fila": 2, "columna": 1, "cultivo": "sin_cultivo", "siembra": null },
+    { "fila": 2, "columna": 2, "cultivo": "maiz", "siembra": null },
+    { "fila": 2, "columna": 3, "cultivo": "papa", "siembra": "2026-11-01" }
+  ]
+}

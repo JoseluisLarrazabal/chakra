@@ -59,18 +59,19 @@ def _ciclos(siembras: list[dict]) -> list[dict]:
 
 
 def simular(filas: list[dict], siembras: list[dict], lat_grados: float, altitud_m: float,
-            adt_mm_por_m: float = ADT_FRANCO_MM_POR_M) -> list[dict]:
+            adt_mm_por_m: float = ADT_FRANCO_MM_POR_M, permitir_incompletos: bool = False) -> list[dict]:
     """Un dict por día de `filas`. Agotamiento 0 el primer día; sin riego; escorrentía 0.
 
     Lo que pasa de capacidad de campo se pierde (Dr no baja de 0). Días sin cultivo:
     FAO-56 cap. 11 dice que para suelo desnudo Kc = Kc ini; se usa el Kc inicial de
     cultivos.json (tabla 12), no el de la fig. 29-30 del cap. 6, con ADT y p del cultivo
     siguiente (o del anterior si no hay siguiente). El Ks evita secar más allá de ADT.
+    `permitir_incompletos`: acepta un ciclo que sigue en curso al final de la serie.
     """
     ciclos = _ciclos(siembras)
     if not ciclos:
         raise ValueError("sin siembras")
-    if ciclos[0]["siembra"] < filas[0]["fecha"] or ciclos[-1]["fin"] > filas[-1]["fecha"]:
+    if ciclos[0]["siembra"] < filas[0]["fecha"] or (ciclos[-1]["fin"] > filas[-1]["fecha"] and not permitir_incompletos):
         raise ValueError("hay ciclos fuera del rango de fechas de la serie")
     dr, salida, total = 0.0, [], None
     for fila in filas:
