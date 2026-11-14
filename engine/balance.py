@@ -72,7 +72,7 @@ def simular(filas: list[dict], siembras: list[dict], lat_grados: float, altitud_
         raise ValueError("sin siembras")
     if ciclos[0]["siembra"] < filas[0]["fecha"] or ciclos[-1]["fin"] > filas[-1]["fecha"]:
         raise ValueError("hay ciclos fuera del rango de fechas de la serie")
-    dr, salida = 0.0, []
+    dr, salida, total = 0.0, [], None
     for fila in filas:
         f = fila["fecha"]
         if any(fila[k] is None for k in CLAVES):
@@ -85,7 +85,10 @@ def simular(filas: list[dict], siembras: list[dict], lat_grados: float, altitud_
         ea = et0_mod.ea_desde_hr_media(tmax, tmin, fila["RH2M"])
         e0 = et0_mod.et0(tmax, tmin, ea, fila["WS2M"], fila["ALLSKY_SFC_SW_DWN"],
                          lat_grados, altitud_m, f.timetuple().tm_yday)
-        total = adt(ref["cultivo"], adt_mm_por_m)
+        nuevo = adt(ref["cultivo"], adt_mm_por_m)
+        if total is not None:
+            dr *= nuevo / total  # al cambiar de ADT se conserva la fracción agotada (humedad uniforme)
+        total = nuevo
         k = ks(dr, total, ref["cultivo"]["p_agotamiento"])
         etc = kc * e0
         etc_aj = k * etc

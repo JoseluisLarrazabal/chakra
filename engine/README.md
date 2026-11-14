@@ -77,6 +77,7 @@ Datos de POWER: `ALLSKY_SFC_SW_DWN` se usa como Rs, `WS2M` como u2 y `RH2M` como
   con ADT y `p` de ese cultivo (o del anterior si no hay siguiente). No se aplica el método del
   capítulo 6 (figs. 29-30, según el intervalo entre lluvias), ni el Kc dual del capítulo 11.
   El Ks evita secar el suelo más allá del punto de marchitez.
+- Al cambiar de cultivo cambia la ADT y se conserva la fracción de agua agotada (humedad uniforme).
 - Estado inicial: agotamiento 0 el primer día de la serie.
 - Sin corrección de temperatura por altitud: las series de POWER son de una celda de 3126 m y
   las zonas están más abajo (otro issue).

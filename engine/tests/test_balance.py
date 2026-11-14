@@ -88,3 +88,18 @@ def test_dato_faltante():
     filas[10] = {**filas[10], "RH2M": None}
     with pytest.raises(ValueError, match=str(filas[10]["fecha"])):
         balance.simular(filas, [{"cultivo": maiz, "siembra": date(2001, 2, 1)}], -17.42, 2554)
+
+
+def test_cambio_de_cultivo_conserva_fraccion_agotada():
+    cultivos = leer_cultivos()
+    maiz, papa = cultivos["maiz"], cultivos["papa"]
+    filas = [{**f, "PRECTOTCORR": 0.0} for f in leer_power("la_maica")[:600]]
+    s1 = filas[0]["fecha"] + timedelta(days=100)
+    s2 = s1 + timedelta(days=maiz["etapas_dias"]["total"])  # papa empieza justo al terminar el maíz
+    siembras = [{"cultivo": maiz, "siembra": s1}, {"cultivo": papa, "siembra": s2}]
+    res = balance.simular(filas, siembras, -17.42, 2554)
+    i = next(n for n, d in enumerate(res) if d["cultivo"] == "papa")
+    assert balance.adt(maiz) != balance.adt(papa)
+    antes = res[i - 1]["agotamiento"] / balance.adt(maiz)
+    despues = res[i]["agotamiento"] / balance.adt(papa)
+    assert antes > 0.3 and despues == approx(antes, abs=0.03)  # un día de ETc mueve la fracción poco
