@@ -37,13 +37,11 @@ def clasificar_anios(filas) -> dict[int, str]:
 
 
 if __name__ == "__main__":
-    import csv
     import sys
 
-    with open(f"data/power_{sys.argv[1]}.csv", newline="") as fh:
-        filas = [{"fecha": date.fromisoformat(r["fecha"]),
-                  "PRECTOTCORR": float(r["PRECTOTCORR"]) if r["PRECTOTCORR"] else None}
-                 for r in csv.DictReader(fh)]
+    from datos import leer_serie
+
+    filas = leer_serie(sys.argv[1])
     tipos = clasificar_anios(filas)
     for a, mm in lluvia_por_anio(filas).items():
         print(a, f"{mm:.1f}", tipos[a])

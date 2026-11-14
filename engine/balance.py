@@ -8,7 +8,7 @@ import sys
 from datetime import date, timedelta
 
 import et0 as et0_mod
-from datos import leer_cultivos, leer_power, leer_zonas
+from datos import leer_cultivos, leer_serie, leer_zonas
 
 # Agua disponible, mm de agua por m de suelo: textura «Loam», punto medio de 0.13-0.18 m³/m³
 # (θFC−θWP, FAO-56 tabla 19, https://www.fao.org/4/x0490e/x0490e0c.htm) = 0.155 -> 155 mm/m.
@@ -120,7 +120,7 @@ if __name__ == "__main__":
     zona_id, cultivo_id = sys.argv[1], sys.argv[2]
     zona, cultivo = leer_zonas()[zona_id], leer_cultivos()[cultivo_id]
     mes = cultivo["siembra"]["mes"] or int(sys.argv[3])  # sin mes en cultivos.json: tercer argumento
-    filas = leer_power(zona_id)
+    filas = leer_serie(zona_id)
     largo = timedelta(days=cultivo["etapas_dias"]["total"] - 1)
     fechas = (date(a, mes, 15) for a in range(filas[0]["fecha"].year, filas[-1]["fecha"].year + 1))
     siembras = [{"cultivo": cultivo, "siembra": s} for s in fechas
