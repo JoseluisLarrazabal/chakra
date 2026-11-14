@@ -17,14 +17,14 @@ export function DataStamp({ zona, ultimoDato, esEjemplo = true }: { zona: string
         <Icon name="map" size="sm" className="mt-1" />
         <span>
           {zonas.length > 1 ? (
-            <label className="inline-flex flex-wrap items-center gap-2 font-bold text-ink">
+            <label className="mr-2 inline-flex flex-wrap items-center gap-2 font-bold text-ink">
               {t('zone.pick')}
               <select value={zonaId} onChange={(e) => setZonaId(e.target.value)} className="min-h-11 max-w-full rounded-r-1 border-2 border-line bg-surface px-3 text-base font-bold text-ink">
                 {zonas.map((z) => <option key={z.id} value={z.id}>{z.nombre}</option>)}
               </select>
             </label>
-          ) : <b className="text-ink">{t('zone', { zona })}</b>}
-          . <Tr k="scale" />
+          ) : <><b className="text-ink">{t('zone', { zona })}</b>.</>}{' '}
+          <Tr k="scale" />
         </span>
       </div>
       <div className="flex items-start gap-2">
