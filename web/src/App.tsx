@@ -1,0 +1,24 @@
+import { useRoute, type Route } from './router'
+import { AppShell } from './components/AppShell'
+import { EmptyState } from './components/states'
+import { Tr } from './i18n/Tr'
+import { Comparar } from './pages/Comparar'
+import { Styleguide } from './pages/Styleguide'
+
+const EMPTY_TITLE: Record<Exclude<Route, '/comparar' | '/styleguide'>, string> = {
+  '/': 't.chacra',
+  '/calendario': 't.cal',
+  '/confianza': 't.confianza',
+  '/municipio': 't.municipio',
+}
+
+export default function App() {
+  const route = useRoute()
+  return (
+    <AppShell>
+      {route === '/comparar' ? <Comparar />
+        : route === '/styleguide' ? <Styleguide />
+        : <EmptyState titulo={<Tr k={EMPTY_TITLE[route]} />} />}
+    </AppShell>
+  )
+}

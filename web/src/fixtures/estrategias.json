@@ -1,0 +1,81 @@
+{
+  "zona": "La Maica",
+  "ultimoDato": "2026-11-13",
+  "esDatoDeEjemplo": true,
+  "prioridades": ["agua", "ingreso", "suelo"],
+  "estrategias": [
+    {
+      "id": "A",
+      "letra": "A",
+      "esActual": true,
+      "posicion": 2,
+      "cultivos": [
+        { "cultivo": "maiz", "mesDesde": 11, "mesHasta": 4 },
+        { "cultivo": "sin_cultivo", "mesDesde": 5, "mesHasta": 10 }
+      ],
+      "agua": { "seco": { "nivel": "bajo", "faltaAguaMm": 120 }, "normal": { "nivel": "bajo", "faltaAguaMm": 60 }, "lluvioso": { "nivel": "bajo", "faltaAguaMm": 20 } },
+      "helada": { "nivel": "bajo", "notaClave": "A.frost" },
+      "suelo": { "nivel": "alto", "mesesSinCultivo": 6 },
+      "evidencia": [
+        { "textoClave": "ev.agua", "valor": 120, "fuentes": ["IMERG", "POWER"], "fuenteDetalleClave": "src.water" },
+        { "textoClave": "ev.suelo", "valor": 6, "fuentes": [], "fuenteDetalleClave": "src.cal" }
+      ],
+      "textos": {
+        "veredicto": "A.verdict",
+        "porQue": "A.why",
+        "beneficio": "A.ben",
+        "noSabemos": "A.unk",
+        "tecnico": "A.tec"
+      },
+      "sinDatoClave": "A.nodato"
+    },
+    {
+      "id": "B",
+      "letra": "B",
+      "esActual": false,
+      "posicion": 1,
+      "cultivos": [
+        { "cultivo": "maiz", "mesDesde": 11, "mesHasta": 4 },
+        { "cultivo": "haba", "mesDesde": 5, "mesHasta": 9 }
+      ],
+      "agua": { "seco": { "nivel": "alto", "faltaAguaMm": 210 }, "normal": { "nivel": "medio", "faltaAguaMm": 130 }, "lluvioso": { "nivel": "bajo", "faltaAguaMm": 70 } },
+      "helada": { "nivel": "medio", "notaClave": "B.frost" },
+      "suelo": { "nivel": "bajo", "mesesSinCultivo": 1 },
+      "evidencia": [
+        { "textoClave": "ev.agua", "valor": 210, "fuentes": ["IMERG", "POWER"], "fuenteDetalleClave": "src.water" },
+        { "textoClave": "ev.suelo", "valor": 1, "fuentes": [], "fuenteDetalleClave": "src.cal" }
+      ],
+      "textos": {
+        "veredicto": "B.verdict",
+        "porQue": "B.why",
+        "beneficio": "B.ben",
+        "noSabemos": "B.unk",
+        "tecnico": "B.tec"
+      }
+    },
+    {
+      "id": "C",
+      "letra": "C",
+      "esActual": false,
+      "posicion": 3,
+      "cultivos": [
+        { "cultivo": "papa", "mesDesde": 10, "mesHasta": 2 },
+        { "cultivo": "arveja", "mesDesde": 3, "mesHasta": 6 }
+      ],
+      "agua": { "seco": { "nivel": "medio", "faltaAguaMm": 160 }, "normal": { "nivel": "bajo", "faltaAguaMm": 90 }, "lluvioso": { "nivel": "bajo", "faltaAguaMm": 40 } },
+      "helada": { "nivel": "alto", "notaClave": "C.frost" },
+      "suelo": { "nivel": "medio", "mesesSinCultivo": 3 },
+      "evidencia": [
+        { "textoClave": "ev.agua", "valor": 160, "fuentes": ["IMERG", "POWER"], "fuenteDetalleClave": "src.water" },
+        { "textoClave": "ev.suelo", "valor": 3, "fuentes": [], "fuenteDetalleClave": "src.cal" }
+      ],
+      "textos": {
+        "veredicto": "C.verdict",
+        "porQue": "C.why",
+        "beneficio": "C.ben",
+        "noSabemos": "C.unk",
+        "tecnico": "C.tec"
+      }
+    }
+  ]
+}
