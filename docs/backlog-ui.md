@@ -11,28 +11,28 @@ Estado al 2026-11-14.
 | # | Issue | Etiquetas | Estado |
 |---|---|---|---|
 | 1 | Escribir `docs/design/PRODUCT.md`: marca, usuarios, voz, arquitectura, reglas | diseño, contenido | Hecho |
-| 2 | Leer Resources oficiales del reto y guías de juzgamiento y entrega 2026 | contenido | En curso |
-| 3 | Referencias de interfaz con capturas (`docs/design/referencias.md`) | diseño | En curso |
+| 2 | Leer Resources oficiales del reto y guías de juzgamiento y entrega 2026 | contenido | Hecho |
+| 3 | Referencias de interfaz con capturas (`docs/design/referencias.md`) | diseño | Hecho |
 | 4 | Acordar con Dev 2 el contrato JSON de la tarjeta de estrategia | web | Pendiente |
 
 ## M1 Bake-off
 
 | # | Issue | Etiquetas | Estado |
 |---|---|---|---|
-| 5 | Propuesta A (taste-skill, `minimalist-ui`) | diseño | En curso |
-| 6 | Propuesta B (impeccable, `shape` → `new-work`) | diseño | En curso |
-| 7 | Revisar a 375 y 1440 px, contraste y tres idiomas; publicar 2 Artifacts privados | diseño | Pendiente |
-| 8 | Decisión del CTO: A, B o híbrido | diseño | Pendiente |
+| 5 | Propuesta A (taste-skill, `minimalist-ui`) | diseño | Hecho |
+| 6 | Propuesta B (impeccable, `shape` → `new-work`) | diseño | Hecho |
+| 7 | Revisar a 375 y 1440 px, contraste y tres idiomas; publicar 2 Artifacts privados | diseño | Hecho |
+| 8 | Decisión del CTO: A, B o híbrido | diseño | Hecho: B con fondo cálido de A |
 
 ## M2 Design system
 
 | # | Issue | Etiquetas | Estado |
 |---|---|---|---|
-| 9 | `docs/design/DESIGN.md` con tokens, tipografía, componentes, dataviz y anti-patrones | diseño | Pendiente |
-| 10 | Andamiaje `web/`: Vite + React + TypeScript + Tailwind + shadcn, `tokens.css` | web | Pendiente |
-| 11 | Idiomas: `t()` y diccionarios ES, EN, QU; sin texto fijo en JSX | web, contenido | Pendiente |
-| 12 | Componentes base (lista cerrada en el plan, sección 3) | web | Pendiente |
-| 13 | Ruta `/styleguide` con todos los componentes | web | Pendiente |
+| 9 | `docs/design/DESIGN.md` con tokens, tipografía, componentes, dataviz y anti-patrones | diseño | En curso |
+| 10 | Andamiaje `web/`: Vite + React + TypeScript + Tailwind + shadcn, `tokens.css` | web | En curso |
+| 11 | Idiomas: `t()` y diccionarios ES, EN, QU; sin texto fijo en JSX | web, contenido | En curso |
+| 12 | Componentes base (lista cerrada en el plan, sección 3) | web | En curso |
+| 13 | Ruta `/styleguide` con todos los componentes | web | En curso |
 
 ## M3 Pantallas (en este orden)
 

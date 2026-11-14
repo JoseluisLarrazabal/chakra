@@ -7,11 +7,21 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-- **Hito activo:** M1 Bake-off. Dos propuestas visuales en `docs/design/propuestas/`
-  (`propuesta-a.html` taste-skill, `propuesta-b.html` impeccable), en elaboración.
-- **Hecho:** repo git local (rama `ui-ux-design`), `docs/design/PRODUCT.md`, backlog local.
-- **Siguiente paso:** revisar las dos propuestas (375 y 1440 px, contraste, 3 idiomas), publicarlas
-  como Artifacts privados y que el CTO elija A, B o híbrido. Después: `DESIGN.md` + andamiaje `web/`.
+- **Hito activo:** M2 Design system. **El CTO eligió el 2026-11-14: B con el fondo cálido de A**
+  (base «Parcela en terrazas»; de A solo el papel `#F7F5F0` en lugar del gris frío). En curso:
+  `docs/design/DESIGN.md` + andamiaje `web/`.
+- M1 Bake-off, cerrado:
+  - A «Papel de campo» (taste-skill, `minimalist-ui`): `docs/design/propuestas/propuesta-a.html` ·
+    https://claude.ai/artifact/S9SsHTWGAgs2oQnJX21e1k (privado)
+  - B «Parcela en terrazas» (impeccable): `docs/design/propuestas/propuesta-b.html` ·
+    https://claude.ai/artifact/NiS6UTSWCAvtwpmEC7vU9y (privado)
+  - Ambas revisadas con Playwright a 1440 y 375 px: sin scroll horizontal, texto ≥16 px,
+    desplegables y selector ES/EN/QU probados con clic. Contraste: el que reportó cada propuesta
+    (≥7:1), no remedido por el revisor. Sin `/council` ni auditoría `impeccable audit` todavía.
+- **Hecho:** repo git local (rama `ui-ux-design`), `docs/design/PRODUCT.md`, backlog local,
+  requisitos oficiales leídos, referencias de interfaz.
+- **Siguiente paso:** con la dirección elegida, un subagente escribe `docs/design/DESIGN.md` y el
+  andamiaje `web/` (Vite + React + Tailwind + shadcn, `tokens.css`, i18n, `/styleguide`).
 - **Plazo:** presentaciones el domingo 15-nov a las 15:00.
 - **No verificado:** el quechua de la interfaz (falta un hablante); referencias de interfaz de
   WaPOR, Crop Monitor, OneSoil y Figma Community (en curso).
