@@ -1,0 +1,11 @@
+{
+  "nota": "Las fechas del maíz y de la papa (15-nov) salen de la ventana de siembra de cultivos.json. Las del segundo cultivo (haba 20-may, arveja 1-abr) son un supuesto del equipo (se siembra tras la cosecha anterior), sin fuente, por revisar con un técnico.",
+  "rotaciones": [
+    { "id": "A", "letra": "A", "esActual": true,
+      "siembras": [{ "cultivo": "maiz", "mes": 11, "dia": 15 }] },
+    { "id": "B", "letra": "B", "esActual": false,
+      "siembras": [{ "cultivo": "maiz", "mes": 11, "dia": 15 }, { "cultivo": "haba", "mes": 5, "dia": 20 }] },
+    { "id": "C", "letra": "C", "esActual": false,
+      "siembras": [{ "cultivo": "papa", "mes": 11, "dia": 15 }, { "cultivo": "arveja", "mes": 4, "dia": 1 }] }
+  ]
+}
