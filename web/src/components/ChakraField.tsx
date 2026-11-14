@@ -21,7 +21,7 @@ export function ChakraField({ chakras, filas, columnas, seleccionId, onSelect, r
     <div className="chk-wrap">
       <div className="chk-stage" style={{ '--cols': columnas, '--rows': filas } as CSSProperties}>
         <div className="chk-plane">
-          {porFilas(chakras).map((c) => {
+          {porFilas(chakras).map((c, i) => {
             const nombre = t('chk.btn', {
               nombre: t('chk.nombre', { n: c.numero }),
               cultivo: t(`cultivo.${c.cultivo}`).toLowerCase(),
@@ -30,7 +30,7 @@ export function ChakraField({ chakras, filas, columnas, seleccionId, onSelect, r
             })
             return (
               <div key={c.id} className="chk-cell" data-nivel={c.nivel} data-sel={c.id === seleccionId} data-dim={resaltar !== null && c.nivel !== resaltar}
-                style={{ gridRow: c.fila + 1, gridColumn: c.columna + 1 }}>
+                style={{ gridRow: c.fila + 1, gridColumn: c.columna + 1, '--i': i } as CSSProperties}>
                 <span className="chk-face chk-f-b" aria-hidden="true" />
                 <span className="chk-face chk-f-l" aria-hidden="true" />
                 <button type="button" className="chk-top" aria-label={nombre} aria-pressed={c.id === seleccionId} onClick={() => onSelect(c.id)} />
