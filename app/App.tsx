@@ -4,14 +4,12 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import WebView from 'react-native-webview/lib/WebView.android'; // shortcut: los tipos de la raíz de la librería no compilan; solo Android.
 
 const TEXTS = {
-  noUrlTitle: 'Falta la dirección de la app web',
-  noUrlBody: 'Crea el archivo app/.env.local con EXPO_PUBLIC_WEB_URL=http://TU-IP:5173 y reinicia Expo. Los pasos están en app/README.md.',
   errorTitle: 'No se pudo abrir CHAKRA',
   errorBody: 'Revisa tu conexión a internet y que el servidor de la app esté encendido.',
   retry: 'Reintentar',
 };
 
-const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
+const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? 'https://chakra-wheat.vercel.app';
 
 export default function App() {
   return (
@@ -41,15 +39,6 @@ function Screen() {
     setLoading(true);
     web.current?.reload();
   }, []);
-
-  if (!WEB_URL) {
-    return (
-      <SafeAreaView style={styles.center}>
-        <Text style={styles.title}>{TEXTS.noUrlTitle}</Text>
-        <Text style={styles.body}>{TEXTS.noUrlBody}</Text>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.fill}>
