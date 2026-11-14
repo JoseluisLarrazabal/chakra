@@ -15,6 +15,15 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
   (https://linear.app/nasa-space-apps-challenge/project/chakra-entrega-7d0e917aced6), hitos H1 a
   H4, 20 tareas del CTO y 15 de Pedro (en Linear figura como Pedro Fenalti). Mapa de issues en
   [backlog.md](backlog.md). El proyecto anterior «CHAKRA · UI/UX» quedó con todo cerrado o movido.
+- **Modo hackathon (CTO, 14-nov ~17:00):** «speedrun»: se entrega todo lo que se pueda en el
+  menor tiempo hasta el domingo por la tarde-noche. Flujo acordado en
+  [flujo-de-trabajo.md](flujo-de-trabajo.md) (también como documento del proyecto en Linear) y
+  `AGENTS.md` en la raíz para los agentes: un issue = una rama `nas-<n>-…` = un PR chico, squash
+  y merge propio si pasan `tsc`, pruebas y build. **Gate aligerado para Claude en este
+  proyecto:** por PR, las comprobaciones más `/code-review` en nivel low; `/ponytail-review`,
+  `web-design-guidelines` y la verificación en navegador se corren una vez por hito, no por PR.
+  `/security-review` solo si aparece un secreto, un endpoint o entrada de usuario. Codex: no se
+  espera.
 - **Aprobado por el CTO el 14-nov:** la portada 3D («me parece increíble»). Pidió un estilo más
   minimalista, a iterar **al final, cuando las funciones estén hechas** (NAS-41).
 - **Hallazgo sin resolver, Vercel:** el repo tiene conectado un proyecto de Vercel `chakra` del
