@@ -89,6 +89,10 @@ Selector de tipo de año (seco / normal / lluvioso) sobre las tres tarjetas.
 - Recordatorio fijo: la herramienta apoya, no reemplaza el criterio del agricultor ni del técnico.
 - Ayuda de una frase al tocar un término (helada, cuenta del agua).
 - Iconos SVG de un solo set. Sin emojis.
+- «NASA» solo como texto y como fuente de datos. Nunca su logo, bandera ni identificadores de
+  misión (regla oficial del evento).
+- Cada número muestra de qué dato NASA sale (SMAP, IMERG, POWER): el criterio Relevance lo premia.
+- Sin fotos ni imágenes de personas menores de 18 años.
 
 ## Punto de partida visual (lookup `ui-ux-pro-max`, 2026-11-14)
 

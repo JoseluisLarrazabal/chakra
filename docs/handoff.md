@@ -13,8 +13,29 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 - **Siguiente paso:** revisar las dos propuestas (375 y 1440 px, contraste, 3 idiomas), publicarlas
   como Artifacts privados y que el CTO elija A, B o híbrido. Después: `DESIGN.md` + andamiaje `web/`.
 - **Plazo:** presentaciones el domingo 15-nov a las 15:00.
-- **No verificado:** Resources oficiales del reto, guía de juzgamiento y de entrega 2026
-  (en lectura, van a `docs/design/referencias.md`); el quechua de la interfaz (falta un hablante).
+- **No verificado:** el quechua de la interfaz (falta un hablante); referencias de interfaz de
+  WaPOR, Crop Monitor, OneSoil y Figma Community (en curso).
+
+### Requisitos oficiales de entrega (leídos el 2026-11-14)
+
+Detalle y citas en [design/referencias.md](design/referencias.md), secciones 1–3. Fuente: guías
+oficiales de juzgamiento y de entrega, publicadas el 13-nov.
+
+- **Cierre:** domingo 15-nov 23:59 hora local, pulsando «Submit for Judging». Presentación local a las 15:00.
+- **Todo en inglés:** formulario y materiales enlazados. La app enlazada tiene que poder usarse en inglés.
+- **Demo:** video de 30 s o menos, o hasta 7 slides en inglés. Pasarse deja fuera del juzgamiento global.
+- **Final Project:** enlace público sin login. **Choca con «todo local»:** antes del cierre hace
+  falta un despliegue o repo público. Decisión pendiente del CTO (cuándo y dónde).
+- **Uso de IA:** permitido como herramienta, no para idear la solución. Hay que declararlo: código
+  y datos con reconocimiento en texto y metadatos; imágenes y video generados por IA con marca de
+  agua visible. **Pendiente del CTO:** cómo se declara el código y el símbolo de marca hechos con IA.
+- **Marca NASA:** prohibido usar o modificar logos, banderas o identificadores de misión. En la
+  interfaz, «NASA» solo como texto y fuente de datos.
+- Sin imágenes de menores de 18 años. Al menos un dato NASA para optar a premio global.
+- **Criterios (1 a 5 cada uno):** Impact, Creativity, Validity, Relevance, Presentation. Validity
+  incluye usabilidad; Relevance pide que el dato NASA sea central, no un añadido.
+- Resources del reto: SMAP, IMERG, POWER, SRTM, ECOSTRESS, Landsat, MODIS/VIIRS, GLDAS, FAO GAEZ,
+  y de ESA Sentinel-2 y ERA5. Varios de la lista son solo de EE. UU. y no aplican.
 
 ### Decisiones del CTO del 2026-11-14
 
