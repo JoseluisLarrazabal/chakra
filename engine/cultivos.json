@@ -1,0 +1,78 @@
+{
+  "fuentes": {
+    "fao56_tabla_11": "Allen, Pereira, Raes y Smith (1998). Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, capítulo 6, tabla 11 «Lengths of crop development stages». https://www.fao.org/4/x0490e/x0490e0b.htm (leído el 14-nov-2026). Edición en español: https://www.fao.org/4/x0490s/x0490s00.htm. Página: sin verificar, la edición HTML no tiene paginación.",
+    "fao56_tabla_12": "FAO-56, capítulo 6, tabla 12 «Single (time-averaged) crop coefficients, Kc, and mean maximum plant heights», para clima subhúmedo (HR mínima 45 %, viento 2 m/s). https://www.fao.org/4/x0490e/x0490e0b.htm (leído el 14-nov-2026). Página: sin verificar.",
+    "fao56_tabla_22": "FAO-56, capítulo 8, tabla 22 «Ranges of maximum effective rooting depth (Zr), and soil water depletion fraction for no stress (p)», p para ETc de 5 mm/día. https://www.fao.org/4/x0490e/x0490e0e.htm (leído el 14-nov-2026). Página: sin verificar.",
+    "fao_calendario": "FAO Crop Calendar, Bolivia, zona «Interandinos valleys», actualizado el 19/03/2025. https://cropcalendar.apps.fao.org/#/home?id=BO (API https://api-cropcalendar.apps.fao.org/api/v1/countries/BO/cropCalendar, leída el 14-nov-2026)."
+  },
+  "cultivos": [
+    {
+      "id": "maiz",
+      "nombre": "Maíz",
+      "nombre_fao56": "Maize, Field (grain) (field corn)",
+      "etapas_dias": { "inicial": 30, "desarrollo": 50, "media": 60, "final": 40, "total": 180 },
+      "etapas_fila": "Maize (grain), siembra en abril, East Africa (alt.)",
+      "etapas_fuente": "fao56_tabla_11",
+      "kc": { "inicial": 0.3, "media": 1.2, "final": 0.35 },
+      "kc_nota": "Kc inicial: valor del grupo «Cereals». Kc final: FAO-56 da 0.60-0.35; 0.60 es cosecha con grano húmedo y 0.35 con grano seco en campo (nota 11).",
+      "altura_max_m": 2,
+      "kc_fuente": "fao56_tabla_12",
+      "raiz_m": { "min": 1.0, "max": 1.7 },
+      "p_agotamiento": 0.55,
+      "raiz_fuente": "fao56_tabla_22",
+      "siembra": { "mes": 11, "ventana": "10-nov a 20-dic", "nota": "Siembra temprana. Hay una siembra tardía del 1-ene al 10-feb. Ciclo local: 140-180 días.", "fuente": "fao_calendario" },
+      "por_revisar": "La tabla 11 no tiene una fila andina. Se tomó la fila de altura de África oriental (180 días), que cae dentro del ciclo local de 140-180 días. Lo confirma un técnico."
+    },
+    {
+      "id": "papa",
+      "nombre": "Papa",
+      "nombre_fao56": "Potato",
+      "etapas_dias": { "inicial": 25, "desarrollo": 30, "media": 45, "final": 30, "total": 130 },
+      "etapas_fila": "Potato, siembra en noviembre, (Semi) Arid Climate (la tabla da 30/45 y 115/130 para enero/noviembre)",
+      "etapas_fuente": "fao56_tabla_11",
+      "kc": { "inicial": 0.5, "media": 1.15, "final": 0.75 },
+      "kc_nota": "Kc inicial: valor del grupo «Roots and Tubers». Kc final: cerca de 0.40 en papa de ciclo largo con quema de follaje (nota 4).",
+      "altura_max_m": 0.6,
+      "kc_fuente": "fao56_tabla_12",
+      "raiz_m": { "min": 0.4, "max": 0.6 },
+      "p_agotamiento": 0.35,
+      "raiz_fuente": "fao56_tabla_22",
+      "siembra": { "mes": 11, "ventana": "1-nov a 31-dic", "nota": "Siembra grande a secano. Con riego hay siembra temprana del 1-jul al 30-ago y una tercera del 1-mar al 31-may.", "fuente": "fao_calendario" },
+      "por_revisar": "El ciclo local es de 160-180 días según el calendario de la FAO; la fila elegida de la tabla 11 suma 130. Lo confirma un técnico."
+    },
+    {
+      "id": "haba",
+      "nombre": "Haba",
+      "nombre_fao56": "Fababean (broad bean)",
+      "etapas_dias": { "inicial": 20, "desarrollo": 30, "media": 35, "final": 15, "total": 100 },
+      "etapas_fila": "Faba bean, broad bean, siembra en marzo/abril, Mediterranean",
+      "etapas_fuente": "fao56_tabla_11",
+      "kc": { "inicial": 0.5, "media": 1.15, "final": 0.3 },
+      "kc_nota": "Kc final de la fila «Dry/Seed». Para cosecha en verde («Fresh») el Kc final es 1.10.",
+      "altura_max_m": 0.8,
+      "kc_fuente": "fao56_tabla_12",
+      "raiz_m": { "min": 0.5, "max": 0.7 },
+      "p_agotamiento": 0.45,
+      "raiz_fuente": "fao56_tabla_22",
+      "siembra": { "mes": null, "ventana": null, "nota": "El calendario de la FAO para Bolivia no incluye haba.", "fuente": "sin fuente" },
+      "por_revisar": "Mes de siembra sin fuente. Las otras filas de la tabla 11 son 15/25/35/15 = 90 días (mayo, Europa) y la de invierno 90/45/40/60 = 235 días (noviembre, Europa)."
+    },
+    {
+      "id": "arveja",
+      "nombre": "Arveja",
+      "nombre_fao56": "Peas",
+      "etapas_dias": { "inicial": 20, "desarrollo": 30, "media": 35, "final": 15, "total": 100 },
+      "etapas_fila": "Peas, siembra en marzo/abril, Mediterranean",
+      "etapas_fuente": "fao56_tabla_11",
+      "kc": { "inicial": 0.4, "media": 1.15, "final": 0.3 },
+      "kc_nota": "Fila «Dry/Seed»; su Kc inicial está vacío en la tabla y se tomó el del grupo «Legumes» (0.4). Para cosecha en verde («Fresh») la tabla da Kc inicial 0.5 y Kc final 1.10.",
+      "altura_max_m": 0.5,
+      "kc_fuente": "fao56_tabla_12",
+      "raiz_m": { "min": 0.6, "max": 1.0 },
+      "p_agotamiento": 0.4,
+      "raiz_fuente": "fao56_tabla_22",
+      "siembra": { "mes": null, "ventana": null, "nota": "El calendario de la FAO para Bolivia no incluye arveja.", "fuente": "sin fuente" },
+      "por_revisar": "Mes de siembra sin fuente. Para cosecha en verde p es 0.35. Las otras filas de la tabla 11 son 15/25/35/15 = 90 días (mayo, Europa) y 35/25/30/20 = 110 días (abril, Idaho)."
+    }
+  ]
+}
