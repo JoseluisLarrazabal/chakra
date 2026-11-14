@@ -5,7 +5,7 @@ import { RiskBadge } from './RiskBadge'
 export function GapNotice({ textoClave, sinDatoClave }: { textoClave: string; sinDatoClave?: string }) {
   return (
     <div>
-      <h4 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.unk" /></h4>
+      <h3 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.unk" /></h3>
       <p className="m-0"><Tr k={textoClave} /></p>
       {sinDatoClave && (
         <p className="m-0 mt-2 flex flex-wrap items-center gap-2">

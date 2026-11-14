@@ -3,11 +3,11 @@ import { Button } from '@/components/ui/button'
 import { Icon } from './Icon'
 import { Tr } from '@/i18n/Tr'
 
-export function EmptyState({ titulo, descripcionClave = 'state.empty.desc' }: { titulo: ReactNode; descripcionClave?: string }) {
+export function EmptyState({ titulo, descripcionClave = 'state.empty.desc', as: H = 'h2' }: { titulo: ReactNode; descripcionClave?: string; as?: 'h1' | 'h2' }) {
   return (
     <div className="flex flex-col items-start gap-2 rounded-r-3 border-2 border-dashed border-line bg-surface p-5">
       <Icon name="soil" size="lg" className="text-ink-2" />
-      <h2 className="text-fs-3 font-extrabold">{titulo}</h2>
+      <H className="text-fs-3 font-extrabold">{titulo}</H>
       <p className="m-0 text-ink-2"><Tr k={descripcionClave} /></p>
     </div>
   )

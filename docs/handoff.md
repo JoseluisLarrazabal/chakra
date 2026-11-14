@@ -7,9 +7,34 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-- **Hito activo:** M2 Design system. **El CTO eligió el 2026-11-14: B con el fondo cálido de A**
-  (base «Parcela en terrazas»; de A solo el papel `#F7F5F0` en lugar del gris frío). En curso:
-  `docs/design/DESIGN.md` + andamiaje `web/`.
+- **Hito activo:** M3 Pantallas. Siguiente: `/calendario`, luego `/confianza`, `/municipio`,
+  `/` (Mi chacra), plantillas del bot y plantilla del pitch.
+- **M2 Design system, cerrado el 2026-11-14 (15:30):** dirección elegida por el CTO: B con el
+  fondo cálido de A (base «Parcela en terrazas»; de A solo el papel `#F7F5F0`).
+  - `docs/design/DESIGN.md` (commit `dda54a0`): tokens, escala de riesgo, componentes, reglas de
+    datos, anti-patrones. Contraste recalculado por el chairman con un script WCAG: los 16 pares
+    coinciden, ninguno baja de 7:1.
+  - `web/` (commit `e3c447b`): Vite 8 + React 19 + TypeScript + Tailwind 4. Tokens en
+    `web/src/styles/tokens.css`, enrutador por hash (`web/src/router.ts`), `t()` propio con
+    `web/src/i18n/{es,en,qu}.json`, componentes base, `/comparar` con el fixture
+    `web/src/fixtures/estrategias.json` y `/styleguide`. Contrato propuesto: `web/src/types.ts`.
+  - **shadcn quedó casi nominal:** solo `Button` (con `cva`, `clsx`, `tailwind-merge`). El CLI no
+    es dependencia; `components.json` conserva los valores por defecto de `init` (ver
+    `web/README.md`). Se añaden componentes cuando una pantalla los pida.
+  - **Verificar:** dentro de `web/`: `npx tsc -b`, `npm test` (9 pruebas), `npm run lint`
+    (2 avisos conocidos de `only-export-components`), `npm run build`.
+  - **Verificado en navegador:** 375 y 1440 px con Playwright y clics reales (tres idiomas,
+    selector de año, ayuda, desplegable). Tras los fixes, Chrome sin interfaz en 320, 375 y
+    1440 px × 4 rutas × 3 idiomas: sin desborde horizontal, recordatorio una sola vez, el foco no
+    salta al cambiar idioma.
+  - **Gate corrido:** revisión del chairman, `/code-review` (nivel low), `/ponytail-review`,
+    `web-design-guidelines`. Hallazgos aplicados por subagentes. `impeccable audit`: **no corrió
+    completo** (lectura manual del agente, sin su detector). Codex: no verificado.
+  - **Corregido en revisión, para que no vuelva:** la tarjeta citaba SMAP para la falta de agua y
+    POWER para los meses sin cultivo. Regla: la falta de agua cita IMERG + POWER; SMAP solo
+    aparece en `/confianza`; lo que sale del calendario no cita fuente satelital.
+  - **Pendiente menor:** fuentes Atkinson desde Google Fonts (sin red cae a la fuente del
+    sistema); no hay prueba del caso «frase quechua con clave anidada solo en español».
 - M1 Bake-off, cerrado:
   - A «Papel de campo» (taste-skill, `minimalist-ui`): `docs/design/propuestas/propuesta-a.html` ·
     https://claude.ai/artifact/S9SsHTWGAgs2oQnJX21e1k (privado)
@@ -20,8 +45,10 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
     (≥7:1), no remedido por el revisor. Sin `/council` ni auditoría `impeccable audit` todavía.
 - **Hecho:** repo git local (rama `ui-ux-design`), `docs/design/PRODUCT.md`, backlog local,
   requisitos oficiales leídos, referencias de interfaz.
-- **Siguiente paso:** con la dirección elegida, un subagente escribe `docs/design/DESIGN.md` y el
-  andamiaje `web/` (Vite + React + Tailwind + shadcn, `tokens.css`, i18n, `/styleguide`).
+- **Siguiente paso:** un subagente Sonnet construye `/calendario` con los componentes y tokens
+  existentes; gate y commit local por pantalla.
+- **Linear sin actualizar:** el MCP de Linear y el de Playwright quedaron caídos tras un corte de
+  red el 14-nov (~13:00 a 15:10). Falta pasar NAS-13 a NAS-18 a Done. Se reconectan con `/mcp`.
 - **Plazo:** presentaciones el domingo 15-nov a las 15:00.
 - **No verificado:** el quechua de la interfaz (falta un hablante); referencias de interfaz de
   WaPOR, Crop Monitor, OneSoil y Figma Community (en curso).

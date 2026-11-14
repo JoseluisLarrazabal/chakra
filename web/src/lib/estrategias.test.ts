@@ -48,7 +48,7 @@ describe('fixture', () => {
     for (const tipo of ['seco', 'normal', 'lluvioso']) expect(es).toHaveProperty(`water.note.${tipo}`)
   })
   it('ev.suelo tiene variante singular', () => {
-    expect(t('es', 'ev.suelo.1')).toBe('1 mes de tierra sin cultivo')
-    expect(t('en', 'ev.suelo.1')).toBe('1 month of bare soil')
+    expect(t('es', 'ev.suelo.1')).toBe('1 mes de tierra sin cultivo')
+    expect(t('en', 'ev.suelo.1')).toBe('1 month of bare soil')
   })
 })

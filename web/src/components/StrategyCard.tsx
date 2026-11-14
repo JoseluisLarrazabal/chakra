@@ -37,7 +37,6 @@ export function StrategyCard({ estrategia: e, anio, total, defaultOpen = false }
     { k: 'helada', nivel: e.helada.nivel, nota: t(e.helada.notaClave) },
     { k: 'suelo', nivel: e.suelo.nivel, nota: notaSuelo },
   ]
-  const helpId = `${uid}-help`
   const detId = `${uid}-det`
 
   return (
@@ -47,12 +46,12 @@ export function StrategyCard({ estrategia: e, anio, total, defaultOpen = false }
         <span className="font-bold"><Tr k={e.esActual ? 'tag.actual' : 'tag.alt'} /></span>
         <span className="ml-auto font-bold text-brand">{t('rank', { n: e.posicion, total })}</span>
       </div>
-      <h3 id={`${uid}-v`} className="text-fs-2 font-extrabold leading-tight"><Tr k={e.textos.veredicto} /></h3>
+      <h2 id={`${uid}-v`} className="text-fs-2 font-extrabold leading-tight"><Tr k={e.textos.veredicto} /></h2>
       <CropLine e={e} />
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {rows.map((r) => (
           <li key={r.k} className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-0.5 border-t border-hair pt-2">
-            <button type="button" aria-expanded={help === r.k} aria-controls={helpId} aria-label={t('help.toggle', { indicador: t(`ind.${r.k}`) })}
+            <button type="button" aria-expanded={help === r.k} aria-controls={`${uid}-help-${r.k}`} aria-label={t('help.toggle', { indicador: t(`ind.${r.k}`) })}
               onClick={() => setHelp(help === r.k ? null : r.k)}
               className="inline-flex min-h-tap cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-fs-1 font-bold text-ink">
               <Icon name={IND_ICON[r.k]} size="lg" />
@@ -61,21 +60,19 @@ export function StrategyCard({ estrategia: e, anio, total, defaultOpen = false }
             </button>
             <RiskBadge nivel={r.nivel} />
             <span className="col-span-2 text-ink-2">{r.nota}</span>
+            <p id={`${uid}-help-${r.k}`} hidden={help !== r.k} className="col-span-2 m-0 rounded-r-2 border-2 border-bajo-fg bg-bajo-bg p-3 font-medium text-bajo-fg">{t(`help.${r.k}`)}</p>
           </li>
         ))}
       </ul>
-      <p id={helpId} role="status" hidden={!help} className="m-0 rounded-r-2 border-2 border-bajo-fg bg-bajo-bg p-3 font-medium text-bajo-fg">
-        {help ? t(`help.${help}`) : ''}
-      </p>
       <button type="button" aria-expanded={open} aria-controls={detId} onClick={() => setOpen(!open)}
         className={`flex min-h-tap w-full cursor-pointer items-center justify-center gap-2 rounded-r-2 border-2 border-brand font-bold ${open ? 'bg-brand text-white' : 'bg-surface text-brand'}`}>
         <span><Tr k={open ? 'more.close' : 'more.open'} /></span>
         <Icon name="chev" size="sm" className={`chev ${open ? 'rotate-180' : ''}`} />
       </button>
       <div id={detId} hidden={!open} className="flex flex-col gap-4">
-        <div><h4 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.why" /></h4><p className="m-0"><Tr k={e.textos.porQue} /></p></div>
+        <div><h3 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.why" /></h3><p className="m-0"><Tr k={e.textos.porQue} /></p></div>
         <div>
-          <h4 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.ev" /></h4>
+          <h3 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.ev" /></h3>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {e.evidencia.map((ev) => (
               <li key={ev.textoClave}>
@@ -85,7 +82,7 @@ export function StrategyCard({ estrategia: e, anio, total, defaultOpen = false }
             ))}
           </ul>
         </div>
-        <div><h4 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.ben" /></h4><p className="m-0"><Tr k={e.textos.beneficio} /></p></div>
+        <div><h3 className="mb-0.5 text-fs-0 font-extrabold"><Tr k="d.ben" /></h3><p className="m-0"><Tr k={e.textos.beneficio} /></p></div>
         <GapNotice textoClave={e.textos.noSabemos} sinDatoClave={e.sinDatoClave} />
         <TechReviewCallout textoClave={e.textos.tecnico} />
       </div>

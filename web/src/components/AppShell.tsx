@@ -38,6 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [route, t])
   useEffect(() => {
     if (first.current) { first.current = false; return }
+    window.scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
   }, [route])
 
@@ -86,8 +87,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav aria-label={t('nav.label')} className={`sticky bottom-0 grid grid-cols-4 border-t-2 border-hair bg-surface pb-[env(safe-area-inset-bottom)] ${desk ? 'lg:hidden' : ''}`}>
           {TABS.map((tab) => (
             <a key={tab.r} href={href(tab.r)} aria-current={route === tab.r ? 'page' : undefined}
-              className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 p-1 text-center font-bold leading-tight no-underline ${route === tab.r ? 'bg-brand text-white' : 'text-ink-2'}`}>
-              <Icon name={tab.icon} size="lg" /><span className="max-w-full break-words"><Tr k={tab.k} /></span>
+              className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-0 py-1 text-center font-bold leading-tight no-underline ${route === tab.r ? 'bg-brand text-white' : 'text-ink-2'}`}>
+              <Icon name={tab.icon} size="lg" /><span className="max-w-full tracking-tighter"><Tr k={tab.k} /></span>
             </a>
           ))}
         </nav>

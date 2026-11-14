@@ -18,7 +18,7 @@ export default function App() {
     <AppShell>
       {route === '/comparar' ? <Comparar />
         : route === '/styleguide' ? <Styleguide />
-        : <EmptyState titulo={<Tr k={EMPTY_TITLE[route]} />} />}
+        : <EmptyState as="h1" titulo={<Tr k={EMPTY_TITLE[route]} />} />}
     </AppShell>
   )
 }
