@@ -1,0 +1,26 @@
+[
+  {
+    "id": "la_maica",
+    "nombre": "La Maica",
+    "lat": -17.4204,
+    "lon": -66.2057,
+    "altitud_m": 2554,
+    "fuente": "Lat/lon: OpenStreetMap, nodo 3684542833 «Sindicato Agrario Maica Central» (https://www.openstreetmap.org/node/3684542833), 14-nov-2026. Altitud: NASA SRTM 30 m vía api.opentopodata.org/v1/srtm30m, 14-nov-2026."
+  },
+  {
+    "id": "distrito_9",
+    "nombre": "Distrito 9",
+    "lat": -17.4395,
+    "lon": -66.1796,
+    "altitud_m": 2564,
+    "fuente": "Lat/lon: OpenStreetMap, nodo 3751004373 «Sindicato Agrario Tamborada - B» (https://www.openstreetmap.org/node/3751004373), 14-nov-2026. Altitud: NASA SRTM 30 m vía api.opentopodata.org/v1/srtm30m, 14-nov-2026. OpenStreetMap no tiene el límite del Distrito 9: el punto es un sindicato agrario de la comuna Itocta, no el centroide del distrito."
+  },
+  {
+    "id": "distrito_13",
+    "nombre": "Distrito 13",
+    "lat": -17.3384,
+    "lon": -66.1615,
+    "altitud_m": 2884,
+    "fuente": "Lat/lon: OpenStreetMap, nodo 8439965060 «Tirani» (https://www.openstreetmap.org/node/8439965060), 14-nov-2026. Altitud: NASA SRTM 30 m vía api.opentopodata.org/v1/srtm30m, 14-nov-2026. OpenStreetMap no tiene el límite del Distrito 13: el punto es la comunidad agraria de Tirani (afiliada al Distrito 13 según https://www.distrito13.org/), no el centroide del distrito."
+  }
+]
