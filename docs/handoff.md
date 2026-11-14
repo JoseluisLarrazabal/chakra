@@ -7,7 +7,42 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-### Estado al 14-nov, 17:00 (manda sobre el resto de esta sección)
+### Estado al 14-nov, 18:15 (manda sobre todo lo que sigue)
+
+- **H2 «Datos reales» cerrado en `main`** (PR 15, 16 y 17). Portada, comparador y calendario
+  muestran datos del motor en https://chakra-wheat.vercel.app . Comprobado: 57 pruebas del motor,
+  59 de la web, `tsc` y build; navegador sin cabeza a 320 y 375 px en español e inglés (sin
+  desbordes, sin claves crudas, sin errores de consola) y clic real en los 12 bloques 3D.
+- **Comparador (NAS-35):** `engine/comparador.py` + `engine/rotaciones.json` escriben
+  `web/src/data/estrategias_<zona>.json`. Reglas y umbrales en `engine/README.md` («Comparador»):
+  son de la herramienta, sin fuente. **Resultado que hay que saber explicar:** la rotación
+  actual (maíz) queda primera en las tres zonas; B (maíz + haba) y C (papa + arveja) dan falta
+  de agua alta en los tres tipos de año y helada alta, porque el segundo cultivo crece en la
+  época seca. Las fechas de siembra de haba y arveja son un supuesto del equipo: NAS-57 (Pedro)
+  pide fuente o cambiarlas.
+- **Estado de hoy (NAS-36):** `engine/chakras.py` baja POWER de 2026 con `--descargar`
+  (`engine/data/power_<zona>_2026.csv`, último día con dato 2026-11-11) y escribe
+  `web/src/data/chakras_<zona>.json` para 12 chakras de demostración
+  (`engine/chakras_demo.json`). No emite helada (falta pronóstico) y no sabe si se regó.
+  **Para refrescar antes de la demo:** `cd engine && .venv/bin/python chakras.py --descargar`,
+  correr pytest, commit de los CSV y JSON que cambien.
+- **Web (NAS-37):** `web/src/data/` carga los JSON generados y cae a `web/src/fixtures/` si
+  falta alguno. Selector de zona en el sello de datos; por defecto La Maica. Claves `est.*` y
+  `chk.*` nuevas en `es.json` y `en.json`; el quechua cae al español.
+- **En curso, NAS-39 (validación):** ramas `nas-39-validacion` (motor: `engine/validacion.py`,
+  `confianza_<zona>.json`) y `nas-39-confianza-web` (categorías por terciles en
+  `web/src/lib/confianza.ts`, textos). Decisiones del chairman: referencia GWETROOT de POWER
+  (comparación entre dos modelos, se declara); la referencia se ajusta a la escala del modelo;
+  periodo = tres últimos años agrícolas; se reporta también la correlación de anomalías para no
+  inflar el resultado con la estacionalidad. SMAP entra si aparece
+  `engine/data/smap_<zona>.csv`; hace falta una cuenta de Earthdata (NAS-47, sin hacer).
+- **Siguiente paso:** cerrar NAS-39 (revisar, PR, merge, verificar `/confianza` en navegador);
+  el CTO prueba el cascarón en su teléfono (NAS-30) y corre `npx eas-cli login` para el APK
+  (NAS-40); pulido minimalista (NAS-41) solo después.
+- **Pendiente menor para NAS-41:** los botones de tipo de año miden 40 px de alto en inglés a
+  375 px; el punto suelto después del selector de zona.
+
+### Estado al 14-nov, 17:00
 
 - **Equipo en el repo:** Pedro ya es colaborador (`PedroRolonGh2003`) y mergeó los PR 4 a 9:
   `engine/zonas.json`, `engine/descargar_power.py` con los CSV de POWER 2001–2025,
