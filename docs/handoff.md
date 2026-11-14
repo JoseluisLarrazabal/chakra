@@ -7,17 +7,24 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-- **Sesión cerrada el 2026-11-14 a las 15:35 por cupo de tokens.** Todo commiteado en la rama
-  local `ui-ux-design`; sin agentes ni servidores vivos. Una sesión nueva arranca desde aquí.
+- **Repo remoto desde el 2026-11-14 (~16:00):** `git@github.com:JoseluisLarrazabal/chakra.git`,
+  privado (ya existía vacío en la cuenta del CTO). Ramas `main` y `ui-ux-design` subidas; PR 1
+  abierto hacia `main`: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Pedro Rolo todavía
+  no tiene acceso: falta su usuario de GitHub.
+- **Backlog completo para dos personas:** [backlog.md](backlog.md) (versión 2: hitos H1 a H4
+  con hora, tareas C1 a C11 del CTO y P1 a P12 de Pedro Rolo, orden de corte). **Sin cargar en
+  Linear:** el conector no está conectado en la sesión; se reconecta con `/mcp`.
 - **Hito activo:** M3 Pantallas. Hechas: `/comparar`, `/calendario`, `/confianza` y la portada `/`
   («Mis chakras», campo 3D). Faltan: `/municipio`, plantillas del bot, plantilla del pitch.
 - **Siguiente paso, en este orden:**
-  1. **Cargar el backlog en Linear para trabajar con el socio** (pedido del CTO al cierre). El MCP
-     de Linear quedó caído por un corte de red: reconectar con `/mcp`, comprobar con `whoami` que
-     el workspace es «Nasa Space Apps Challenge» (no Quivo-Tech) y entonces:
+  1. **Cargar el backlog en Linear** (pedido del CTO dos veces el 14-nov). Reconectar con
+     `/mcp`, comprobar con `whoami` que el workspace es «Nasa Space Apps Challenge» (no
+     Quivo-Tech) y entonces:
      - pasar a Done NAS-13 a NAS-17 (M2) y NAS-18, NAS-19, NAS-20 y NAS-22 (pantallas hechas);
-     - crear los issues nuevos de la lista «Backlog por cargar» de abajo, con responsable si el
-       CTO lo indica (hoy ningún issue tiene responsable).
+     - crear el proyecto de entrega con los hitos H1 a H4 y un issue por tarea de
+       [backlog.md](backlog.md): las C al CTO, las P a Pedro Rolo (está en el workspace);
+     - mover a ese proyecto los issues abiertos que sigan vigentes (NAS-8, NAS-24, NAS-26 a
+       NAS-29) en lugar de duplicarlos.
   2. Gate pendiente de la tanda M3 (ver «No verificado» abajo); hallazgos a un subagente Sonnet.
   3. `/municipio` (mapa de riesgo por zona con MapLibre o SVG, alertas, pronóstico 7 a 14 días).
      Se puede reutilizar `ChakraField` con un bloque por zona.
@@ -142,7 +149,10 @@ oficiales de juzgamiento y de entrega, publicadas el 13-nov.
 | Uso de IA | Declararlo en el campo «Use of SI» y en el README; el símbolo de marca se redibuja a mano o lleva marca de agua | Aprobado por el CTO el 14-nov («apruebo todo», sobre la recomendación de Claude). Seguimiento: NAS-29. |
 | Datos de la lista oficial fuera del plan | FAO GAEZ: solo como fuente citada en las tarjetas, sin procesar rásters. GLDAS: segundo plan B si falla SMAP, detrás de GWETROOT de POWER. ERA5: no se usa, salvo que sobre tiempo | Aprobado por el CTO el 14-nov sobre la recomendación de Claude. Motivo: el plan de datos es del 3-nov y los Resources salieron el 13-nov. GAEZ es de FAO y no cuenta como dato NASA; GLDAS es un modelo, no una observación; ERA5 repite a POWER. SoilGrids y Open-Meteo siguen: la lista no tiene suelo ni pronóstico para Bolivia; se declaran en «Other References». Características de los tres datasets: de conocimiento general, no verificadas en sus sitios. |
 | Interfaz 3D y semáforo | La portada `/` muestra las chakras en un campo 3D «como butacas de cine»; la acción requerida va en verde, amarillo y rojo | Pedido del CTO el 14-nov (~15:20). Ejecutado con tres condiciones de Claude, dichas una vez: (1) CSS 3D isométrico sobre botones reales, sin WebGL ni librerías, para no perder accesibilidad ni teléfonos modestos; (2) cada bloque es una chakra del agricultor con su cultivo, porque el dato es de la zona (~10 km) y pintar parcelas con datos distintos sería falso; la pantalla lo dice; (3) el semáforo nunca va solo: verde y rojo tienen casi la misma luminosidad (1,16:1), así que cada nivel suma altura, patrón, icono y palabra. Cambia la escala de riesgo (bajo pasa de azul a verde) en `DESIGN.md` secciones 2, 3 y 8. Sin bake-off ni `/council` por tiempo. Costo: desplaza plantillas del bot y plantilla del pitch. Para revertir: `git revert` del commit de la portada y restaurar los tokens `--bajo-*` y `--medio-*` de `dda54a0`. `/calendario` y `/confianza` siguen en 2D. |
-| Enlace público | Pendiente | El CTO aprobó que hace falta, pero no dónde ni cuándo se publica. No se desplegó nada. Seguimiento: NAS-28. |
+| APK con Expo | La entrega es un APK; se trabaja con Expo Go desde el celular | Decisión del CTO el 14-nov (~16:00). Lo construido es una app web y no corre en Expo Go tal cual. Camino elegido por Claude, dicho al CTO: cascarón Expo con `WebView` que carga la app web (unas 3 h, reutiliza todo, la misma web publicada sirve de enlace público). Descartado para esta entrega: reescribir en React Native (8 a 12 h, se pierde el campo 3D en CSS y deja sin tiempo al motor). No verificado: que `react-native-webview` venga en la versión de Expo Go instalada. Para revertir: borrar `app/`; la web no cambia. |
+| Repo remoto | Repo privado `chakra` en GitHub, con PR hacia `main` | Autorizado por el CTO el 14-nov («adelante con el repo»). Deja sin efecto «todo local». Para revertir: `git remote remove origin`; el repo en GitHub lo borra el CTO. |
+| Reparto | Tareas pesadas al CTO, ligeras a Pedro Rolo | Pedido del CTO el 14-nov. Detalle en [backlog.md](backlog.md). |
+| Enlace público | Landing al terminar el APK | Definido por el CTO el 14-nov. La app web publicada (tarea P4) cumple el requisito de enlace sin login. No se desplegó nada todavía. Seguimiento: NAS-28. |
 
 ## Decisión vigente (2026-11-03, tarde)
 
