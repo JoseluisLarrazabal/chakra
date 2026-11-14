@@ -11,23 +11,27 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
   privado (ya existía vacío en la cuenta del CTO). Ramas `main` y `ui-ux-design` subidas; PR 1
   mergeado a `main` el 14-nov: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Trabajo nuevo: rama por tarea desde `main`. Pedro Rolo todavía
   no tiene acceso: falta su usuario de GitHub.
-- **Backlog completo para dos personas:** [backlog.md](backlog.md) (versión 2: hitos H1 a H4
-  con hora, tareas C1 a C11 del CTO y P1 a P12 de Pedro Rolo, orden de corte). **Sin cargar en
-  Linear:** el conector no está conectado en la sesión; se reconecta con `/mcp`.
+- **Backlog en Linear desde el 2026-11-14 (~16:50):** proyecto «CHAKRA · Entrega»
+  (https://linear.app/nasa-space-apps-challenge/project/chakra-entrega-7d0e917aced6), hitos H1 a
+  H4, 20 tareas del CTO y 15 de Pedro (en Linear figura como Pedro Fenalti). Mapa de issues en
+  [backlog.md](backlog.md). El proyecto anterior «CHAKRA · UI/UX» quedó con todo cerrado o movido.
+- **Aprobado por el CTO el 14-nov:** la portada 3D («me parece increíble»). Pidió un estilo más
+  minimalista, a iterar **al final, cuando las funciones estén hechas** (NAS-41).
+- **Hallazgo sin resolver, Vercel:** el repo tiene conectado un proyecto de Vercel `chakra` del
+  equipo `jencarlosmoral2-1127s-projects`, que despliega cada push (2 de producción y varios de
+  vista previa el 14-nov). No lo configuró esta sesión. Las URL por despliegue piden sesión de
+  Vercel (comprobado con `curl`: 302). No se conoce el dominio de producción: si es público,
+  sirve la raíz del repo (documentos), no la app. No hay secretos en el repo (búsqueda hecha
+  antes de subir). Decide el CTO: poner `web` como directorio raíz, o desconectarlo (NAS-31).
 - **Hito activo:** M3 Pantallas. Hechas: `/comparar`, `/calendario`, `/confianza` y la portada `/`
   («Mis chakras», campo 3D). Faltan: `/municipio`, plantillas del bot, plantilla del pitch.
-- **Siguiente paso, en este orden:**
-  1. **Cargar el backlog en Linear** (pedido del CTO dos veces el 14-nov). Reconectar con
-     `/mcp`, comprobar con `whoami` que el workspace es «Nasa Space Apps Challenge» (no
-     Quivo-Tech) y entonces:
-     - pasar a Done NAS-13 a NAS-17 (M2) y NAS-18, NAS-19, NAS-20 y NAS-22 (pantallas hechas);
-     - crear el proyecto de entrega con los hitos H1 a H4 y un issue por tarea de
-       [backlog.md](backlog.md): las C al CTO, las P a Pedro Rolo (está en el workspace);
-     - mover a ese proyecto los issues abiertos que sigan vigentes (NAS-8, NAS-24, NAS-26 a
-       NAS-29) en lugar de duplicarlos.
-  2. Gate pendiente de la tanda M3 (ver «No verificado» abajo); hallazgos a un subagente Sonnet.
-  3. `/municipio` (mapa de riesgo por zona con MapLibre o SVG, alertas, pronóstico 7 a 14 días).
-     Se puede reutilizar `ChakraField` con un bloque por zona.
+- **Siguiente paso, en este orden** (hito H1 de Linear, límite sábado 18:30):
+  1. CTO: resolver Vercel (NAS-31) y dar acceso a Pedro al repo (NAS-32, falta su usuario de
+     GitHub).
+  2. Congelar el contrato JSON (NAS-8) y crear `engine/` con el motor FAO-56 (NAS-33). El código
+     lo escriben subagentes Sonnet; rama por tarea desde `main`.
+  3. Cascarón Expo con `WebView` (NAS-30). Primero comprobar que `react-native-webview` viene en
+     la versión de Expo Go instalada.
 - **M3, tanda del 14-nov por la tarde (commit de cierre de sesión):**
   - `/calendario` (`web/src/pages/Calendario.tsx`, `web/src/lib/calendario.ts`): meses en
     vertical de julio a junio, una tarjeta por rotación, barras de cultivo y dos franjas (falta
