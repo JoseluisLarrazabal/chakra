@@ -4,10 +4,18 @@ Versión 2, 2026-11-14 16:10. Repo: `git@github.com:JoseluisLarrazabal/chakra.gi
 Equipo: el CTO (Jose Luis) y Pedro Rolo. Reparto pedido por el CTO: las tareas pesadas para él,
 las ligeras para Pedro.
 
-**Estado en Linear: sin cargar.** El conector de Linear no está conectado en la sesión de
-Claude (falló al reconectar tras un corte de red; el servicio responde). Hay que reconectarlo con
-`/mcp`. Al cargar, Linear pasa a ser la fuente de verdad y este archivo queda como foto. El
-backlog anterior de interfaz (NAS-5 a NAS-29) está en [backlog-ui.md](backlog-ui.md).
+**Cargado en Linear el 2026-11-14 (~16:50).** Proyecto «CHAKRA · Entrega»:
+https://linear.app/nasa-space-apps-challenge/project/chakra-entrega-7d0e917aced6 . Hitos H1 a H4.
+Desde ahora **Linear es la fuente de verdad** y este archivo queda como foto del día de la carga.
+
+| Dueño | Obligatorias | Si sobra tiempo |
+|---|---|---|
+| CTO | NAS-8 contrato · NAS-30 cascarón Expo · NAS-31 Vercel · NAS-32 acceso de Pedro al repo · NAS-33 motor FAO-56 · NAS-34 tipos de año · NAS-35 puntuar rotaciones · NAS-36 estado por chakra · NAS-37 conectar pantallas · NAS-38 SMAP · NAS-39 validación · NAS-40 APK · NAS-41 pulido minimalista · NAS-55 ensayo · NAS-56 envío | NAS-42 IMERG · NAS-43 FAO GAEZ · NAS-44 elevación · NAS-21 Municipio · NAS-54 fuentes |
+| Pedro | NAS-45 coordenadas · NAS-46 descarga de POWER · NAS-47 Earthdata · NAS-28 publicar la web · NAS-48 tabla de cultivos · NAS-49 reglas de rotación · NAS-50 inglés · NAS-51 prueba en teléfono · NAS-52 unificar nombres · NAS-26 demo · NAS-29 README e IA · NAS-53 formulario | NAS-24 quechua · NAS-23 plantillas del bot · NAS-27 capturas |
+
+Cerrados al cargar: NAS-13 a NAS-20, NAS-22 y NAS-25. La tarea C1 (mergear el PR 1) ya estaba
+hecha y no se cargó. Las letras C y P de las tablas de abajo son las de la versión de trabajo;
+en Linear valen los NAS.
 
 ## Plazos
 
