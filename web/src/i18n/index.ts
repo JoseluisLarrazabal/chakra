@@ -41,3 +41,9 @@ export function t(lang: Lang, key: string, params?: Params): string {
 export const hasOwn = (lang: Lang, key: string): boolean => key in DICTS[lang]
 
 export const isLang = (v: unknown): v is Lang => v === 'es' || v === 'en' || v === 'qu'
+
+/** Idioma inicial: `?lang=` válido de la URL > idioma guardado > español. */
+export function idiomaInicial(search: string, guardado: string | null): Lang {
+  const url = new URLSearchParams(search).get('lang')
+  return isLang(url) ? url : isLang(guardado) ? guardado : 'es'
+}

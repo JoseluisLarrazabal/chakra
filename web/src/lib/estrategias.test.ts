@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import data from '@/fixtures/estrategias.json'
 import { ordenarPorPosicion } from './estrategias'
-import { t, translate } from '@/i18n'
+import { idiomaInicial, t, translate } from '@/i18n'
 import type { Estrategia } from '@/types'
 
 describe('ordenarPorPosicion', () => {
@@ -50,5 +50,20 @@ describe('fixture', () => {
   it('ev.suelo tiene variante singular', () => {
     expect(t('es', 'ev.suelo.1')).toBe('1 mes de tierra sin cultivo')
     expect(t('en', 'ev.suelo.1')).toBe('1 month of bare soil')
+  })
+})
+
+describe('idiomaInicial', () => {
+  it('?lang válido gana sobre el guardado', () => {
+    expect(idiomaInicial('?lang=en', 'qu')).toBe('en')
+  })
+  it('?lang inválido se ignora', () => {
+    expect(idiomaInicial('?lang=fr', 'qu')).toBe('qu')
+    expect(idiomaInicial('?lang=fr', null)).toBe('es')
+  })
+  it('sin parámetro: guardado, o español por defecto', () => {
+    expect(idiomaInicial('', 'en')).toBe('en')
+    expect(idiomaInicial('', null)).toBe('es')
+    expect(idiomaInicial('', 'xx')).toBe('es')
   })
 })

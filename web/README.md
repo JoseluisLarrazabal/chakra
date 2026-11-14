@@ -10,6 +10,7 @@ npm run build   # tsc -b + vite build -> dist/
 ```
 
 Rutas por hash: `#/`, `#/comparar`, `#/calendario`, `#/confianza`, `#/municipio`, `#/styleguide`.
+Idioma por enlace (gana sobre el guardado y se guarda): `https://chakra-wheat.vercel.app/?lang=en#/comparar` (`es`, `en`, `qu`; el parámetro va antes del `#`).
 Textos: `src/i18n/{es,en,qu}.json` (el quechua cae a español y está por validar). Fixture: `src/fixtures/estrategias.json`; contrato propuesto en `src/types.ts`.
 `components.json` conserva los valores por defecto de `shadcn init` (`iconLibrary: lucide`, estilo `base-nova`); `npx shadcn add <componente>` volverá a instalar esas dependencias, así que cada componente añadido se adapta a los tokens de CHAKRA y al set de iconos de `Icon.tsx` antes de usarse.
 Las fuentes Atkinson Hyperlegible vienen de Google Fonts; sin red se usa la fuente del sistema.
