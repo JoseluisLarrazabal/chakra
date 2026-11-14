@@ -163,3 +163,26 @@ Reglas de la herramienta, sin fuente, por revisar con un técnico (salvo AFA, FA
 Límites: el motor no sabe si el agricultor ya regó (cuenta solo la lluvia). No emite el motivo
 `helada`: haría falta un pronóstico. Los últimos días de POWER vienen vacíos, así que «hoy» va
 unos días atrás de la fecha real.
+
+## Validación
+
+`python validacion.py` compara la humedad del suelo del modelo con una referencia y escribe
+`web/src/data/confianza_<zona>.json` (`RespuestaConfianza`). Imprime por zona las semanas, la
+correlación semanal y la correlación de las anomalías (a cada valor se le resta la media de su
+semana del año en el periodo; no va en el JSON). Decisiones del equipo, sin fuente.
+
+- **Referencia:** `GWETROOT` de POWER (fracción de saturación de la zona de raíces, estimada por un
+  modelo de la NASA). Si existe `data/smap_<zona>.csv` (`fecha,valor`) se usa ese y la fuente pasa a
+  `SMAP`.
+- **Modelo:** rotación A (la actual), una corrida continua con `leer_serie`. Humedad volumétrica en
+  %: 100 × (θFC − (agotamiento/ADT) × (θFC − θWP)), con θFC = 0.25 (punto medio de «Loam», rango
+  0.20-0.30, FAO-56 tabla 19) y θWP = θFC − 0.155 = 0.095 (rango de la tabla 0.07-0.17).
+- **Semanas:** bloques lunes a domingo con los 7 días dentro del periodo; valor = media de los días
+  con dato. Periodo: los tres últimos años agrícolas completos de la serie.
+- **Escala:** la referencia se lleva a la media y la desviación del modelo con un ajuste lineal, así
+  se compara cuándo sube y baja el agua, no su nivel.
+
+Límites: es una comparación entre dos modelos, no hay medición. El ajuste de escala quita el sesgo,
+así que no se evalúa el nivel absoluto. Buena parte de la coincidencia viene de la estación de
+lluvias. La celda de la referencia mide unos 50 km. El modelo supone la rotación A sin riego en toda
+la zona. Las tres zonas dan casi lo mismo porque comparten la lluvia y la referencia.
