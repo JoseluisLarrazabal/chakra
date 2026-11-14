@@ -1,7 +1,14 @@
 # Backlog UI/UX de CHAKRA
 
-Espejo local del backlog. Se vuelca a Linear (workspace NASA Space Apps Challenge) cuando el MCP
-esté reconectado: hoy apunta a Quivo-Tech y ahí no se crea nada. Plan: [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md).
+**La fuente de verdad del backlog es Linear** desde el 2026-11-14:
+https://linear.app/nasa-space-apps-challenge/project/chakra-uiux-010273713ab7
+(workspace Nasa Space Apps Challenge, equipo NAS, proyecto «CHAKRA · UI/UX», 5 hitos, issues
+NAS-5 a NAS-29). Este archivo es la foto del día de la carga y no se mantiene al día.
+Plan: [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md).
+
+Correspondencia: los # 1 a 23 de abajo son NAS-5 a NAS-27, en el mismo orden. Se añadieron en
+Linear NAS-28 (publicar la app en un enlace público sin login) y NAS-29 (declarar el uso de IA).
+En Quivo-Tech no se creó nada.
 
 Proyecto: **CHAKRA · UI/UX**. Etiquetas: `diseño`, `web`, `contenido`, `dataviz`, `bot`.
 Estado al 2026-11-14.

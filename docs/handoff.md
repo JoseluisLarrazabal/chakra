@@ -56,7 +56,9 @@ oficiales de juzgamiento y de entrega, publicadas el 13-nov.
 | Propuestas visuales | Artifacts privados de claude.ai | |
 | Stack web | React + Vite + TypeScript + Tailwind + shadcn/ui, con MapLibre GL y Observable Plot | Completa el stack de abajo, que no fijaba framework. |
 | Idioma | Español, con selector a quechua e inglés | Objeción registrada: triplica el texto y el quechua sin validar es un riesgo. Quechua solo en el flujo del agricultor, marcado «por validar». |
-| Backlog | Linear, workspace NASA Space Apps Challenge | El MCP de Linear apunta a Quivo-Tech (verificado dos veces el 14-nov). Falta reautenticar; no se creó nada en Quivo-Tech. |
+| Backlog | Linear, workspace NASA Space Apps Challenge | Cargado el 14-nov tras reautenticar el MCP: proyecto «CHAKRA · UI/UX», equipo NAS, 5 hitos, issues NAS-5 a NAS-29. https://linear.app/nasa-space-apps-challenge/project/chakra-uiux-010273713ab7 . En Quivo-Tech no se creó nada. Para revertir: archivar el proyecto en Linear. |
+| Uso de IA | Declararlo en el campo «Use of SI» y en el README; el símbolo de marca se redibuja a mano o lleva marca de agua | Aprobado por el CTO el 14-nov («apruebo todo», sobre la recomendación de Claude). Seguimiento: NAS-29. |
+| Enlace público | Pendiente | El CTO aprobó que hace falta, pero no dónde ni cuándo se publica. No se desplegó nada. Seguimiento: NAS-28. |
 
 ## Decisión vigente (2026-11-03, tarde)
 
