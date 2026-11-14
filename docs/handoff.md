@@ -7,7 +7,32 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-### Estado al 14-nov, 18:15 (manda sobre todo lo que sigue)
+### Estado al 14-nov, 18:20 (manda sobre todo lo que sigue)
+
+- **Validación en `main` y publicada (NAS-39, PR 19 y 20):** `engine/validacion.py` escribe
+  `web/src/data/confianza_<zona>.json`. Resultado contra GWETROOT, 156 semanas (4-jul-2022 a
+  23-jun-2025): 8 de cada 10 semanas coinciden por terciles, correlación 0,94, error 1,3 puntos.
+  **Ese número prueba poco y la app lo dice:** el modelo y GWETROOT salen de datos de clima del
+  mismo servicio (POWER); la referencia se ajusta a la escala del modelo (no se evalúa el nivel
+  absoluto: GWETROOT nunca baja de 0,50 y el modelo llega al punto de marchitez el 31 % de las
+  semanas); la correlación de anomalías (0,97) usa tres valores por semana del año y es poco
+  robusta. `web/src/lib/confianza.ts` clasifica por terciles de cada línea.
+- **SMAP (NAS-38, PR 22):** `engine/descargar_smap.py` (`enviar`, `estado`, `bajar`) pide a
+  AppEEARS solo los tres puntos, producto `SPL3SMP_E.006`, capa
+  `Soil_Moisture_Retrieval_Data_AM_soil_moisture`. Lee la cuenta de `~/.netrc`.
+  **Nunca corrió contra el servicio real:** no hay credenciales en esta máquina. Pedro tiene
+  cuenta (NAS-47) y bajó un granulo global de un día (621 MB), que no sirve como serie. Pasos
+  en el comentario de NAS-38. Con los CSV, `python validacion.py` cambia solo a SMAP. Revisión
+  de seguridad hecha por el chairman sobre el diff: sin hallazgos.
+- **Enlace para los jueces (NAS-28, PR 21):** https://chakra-wheat.vercel.app/?lang=en#/comparar .
+  Comprobado en producción: abre en inglés.
+- **APK (NAS-40):** en preparación, rama `nas-40-eas-apk` (`app/eas.json`). El build necesita
+  que el CTO corra `npx eas-cli login`.
+- **Esperando al CTO:** probar el cascarón con Expo Go (NAS-30); `eas-cli login`; decidir quién
+  corre la descarga de SMAP (su cuenta aquí o Pedro en su máquina).
+- **Pruebas en `main`:** 74 del motor, 66 de la web.
+
+### Estado al 14-nov, 18:15
 
 - **H2 «Datos reales» cerrado en `main`** (PR 15, 16 y 17). Portada, comparador y calendario
   muestran datos del motor en https://chakra-wheat.vercel.app . Comprobado: 57 pruebas del motor,
