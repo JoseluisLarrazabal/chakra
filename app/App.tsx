@@ -9,7 +9,7 @@ const TEXTS = {
   retry: 'Reintentar',
 };
 
-const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? 'https://chakra-wheat.vercel.app';
+const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL || 'https://chakra-wheat.vercel.app';
 
 export default function App() {
   return (
