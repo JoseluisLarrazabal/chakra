@@ -29,6 +29,8 @@ CLAVES_I18N = sorted(set(ETAPAS.values()) | {
 def preparar_reciente(filas: list[dict]) -> list[dict]:
     """Corta en el último día con los datos obligatorios; radiación faltante = la del día anterior con dato."""
     ok = [i for i, f in enumerate(filas) if all(f[k] is not None for k in OBLIGATORIAS)]
+    if not ok:
+        raise ValueError("sin datos recientes: corre `python chakras.py --descargar`")
     salida, rs = [], None
     for f in filas[:ok[-1] + 1]:
         if any(f[k] is None for k in OBLIGATORIAS):
@@ -40,18 +42,9 @@ def preparar_reciente(filas: list[dict]) -> list[dict]:
     return salida
 
 
-def _cruda(zona_id: str) -> list[dict]:
-    return leer_power(zona_id) + leer_power(zona_id, "_2026")
-
-
 def leer_serie_reciente(zona_id: str) -> list[dict]:
-    filas = preparar_reciente(_cruda(zona_id))
+    filas = preparar_reciente(leer_power(zona_id) + leer_power(zona_id, "_2026"))
     return corregir_temperatura(limpiar_lluvia(filas), leer_zonas()[zona_id]["altitud_m"])
-
-
-def dias_rellenados(zona_id: str) -> list[date]:
-    sin_rs = {f["fecha"] for f in _cruda(zona_id) if f["ALLSKY_SFC_SW_DWN"] is None}
-    return [f["fecha"] for f in preparar_reciente(_cruda(zona_id)) if f["fecha"] in sin_rs]
 
 
 def nivel_agua(agotamiento: float, etc: float, afa: float) -> str:
@@ -67,14 +60,15 @@ def etapa(cultivo: dict, dia: int) -> str:
     return ETAPAS["final"]
 
 
-def estado(chakra: dict, filas: list[dict], zona: dict, cultivos: dict) -> tuple[dict, tuple | None]:
-    """(campos del contrato, (agotamiento, AFA) si hubo simulación)."""
+def estado(chakra: dict, filas: list[dict], zona: dict, cultivos: dict) -> dict:
     hoy = filas[-1]["fecha"]
+    if chakra["cultivo"] != "sin_cultivo" and chakra["cultivo"] not in cultivos:
+        raise ValueError(f"cultivo desconocido en la chakra {chakra['id']}: {chakra['cultivo']!r}")
     c, siembra = cultivos.get(chakra["cultivo"]), chakra["siembra"]
     if c is not None and siembra is None:
         return {"cultivo": chakra["cultivo"], "etapaClave": ETAPAS["inicial"], "nivel": "sin_dato",
                 "motivo": "agua", "accionClave": "chk.do.sin", "porQueClave": "chk.why.sin",
-                "fuentes": []}, None
+                "fuentes": []}
     if c is not None:
         siembra = date.fromisoformat(siembra)
         if siembra > hoy or siembra + timedelta(days=c["etapas_dias"]["total"] - 1) < hoy:
@@ -83,7 +77,7 @@ def estado(chakra: dict, filas: list[dict], zona: dict, cultivos: dict) -> tuple
         nivel = "medio" if 9 <= hoy.month <= 12 else "bajo"
         return {"cultivo": "sin_cultivo", "etapaClave": "chk.etapa.descanso", "nivel": nivel,
                 "motivo": "suelo", "accionClave": f"chk.do.suelo.{nivel}",
-                "porQueClave": "chk.why.suelo", "fuentes": []}, None
+                "porQueClave": "chk.why.suelo", "fuentes": []}
     sim = [f for f in filas if f["fecha"] >= INICIO_SIM]
     d = simular(sim, [{"cultivo": c, "siembra": siembra}], zona["lat"], zona["altitud_m"],
                 permitir_incompletos=True)[-1]
@@ -96,18 +90,16 @@ def estado(chakra: dict, filas: list[dict], zona: dict, cultivos: dict) -> tuple
          "porQueClave": "chk.why.agua", "fuentes": ["POWER"]}
     if nivel == "alto":
         r["valor"] = round(d["agotamiento"])
-    return r, (d["agotamiento"], afa)
+    return r
 
 
-def generar(zona_id: str, detalle: list | None = None) -> dict:
+def generar(zona_id: str) -> dict:
     zona, cultivos = leer_zonas()[zona_id], leer_cultivos()
     demo = json.loads((BASE / "chakras_demo.json").read_text(encoding="utf-8"))["chakras"]
     filas = leer_serie_reciente(zona_id)
     chakras = []
     for i, ch in enumerate(demo):
-        e, det = estado(ch, filas, zona, cultivos)
-        if detalle is not None:
-            detalle.append((ch["siembra"], det))
+        e = estado({**ch, "id": f"c{i + 1}"}, filas, zona, cultivos)
         chakras.append({"id": f"c{i + 1}", "numero": i + 1, "fila": ch["fila"], "columna": ch["columna"], **e})
     return {"zona": zona["nombre"], "ultimoDato": filas[-1]["fecha"].isoformat(), "esDatoDeEjemplo": False,
             "filas": 3, "columnas": 4, "chakras": chakras}

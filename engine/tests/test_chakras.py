@@ -69,3 +69,15 @@ def test_forma_del_json(zona_id):
 def test_archivos_commiteados_estan_al_dia(zona_id):
     ruta = c.SALIDA / f"chakras_{zona_id}.json"
     assert ruta.read_text(encoding="utf-8") == c.serializar(c.generar(zona_id))
+
+
+def test_cultivo_desconocido_lanza_con_el_id():
+    ch = {"id": "c7", "fila": 0, "columna": 0, "cultivo": "maiz_", "siembra": None}
+    with pytest.raises(ValueError, match="c7"):
+        c.estado(ch, filas(3), leer_zonas()["la_maica"], leer_cultivos())
+
+
+def test_sin_datos_recientes():
+    nulos = {k: None for k in c.OBLIGATORIAS}
+    with pytest.raises(ValueError, match="--descargar"):
+        c.preparar_reciente(filas(2, {0: nulos, 1: nulos}))
