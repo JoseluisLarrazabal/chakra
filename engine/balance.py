@@ -97,7 +97,7 @@ def simular(filas: list[dict], siembras: list[dict], lat_grados: float, altitud_
         salida.append({"fecha": f, "cultivo": ciclo["cultivo"]["id"] if ciclo else None,
                        "siembra": ciclo["siembra"] if ciclo else None, "dia": dia,
                        "et0": e0, "kc": kc, "etc": etc, "ks": k, "etc_aj": etc_aj,
-                       "agotamiento": dr, "falta": etc - etc_aj, "lluvia": fila["PRECTOTCORR"]})
+                       "agotamiento": dr, "adt": total, "falta": etc - etc_aj, "lluvia": fila["PRECTOTCORR"]})
     return salida
 
 
