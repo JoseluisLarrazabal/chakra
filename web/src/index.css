@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './styles/tokens.css';
+@import './styles/chakras.css';
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 5rem; }
@@ -26,6 +27,12 @@
   .lv-alto { color: var(--alto-fg); border-color: var(--alto-bg); background: var(--alto-bg); }
   .lv-sin { color: var(--ink-2); border: 2px dashed var(--line); background: var(--surface); }
   .pat { display: block; height: 28px; border-radius: var(--r-1); border: 2px solid; }
+  /* Calendario: cultivo = relleno + borde de marca; sin cultivo = punteado + rayas a 135°; agua = rayas horizontales gruesas; helada = cuadrícula fina */
+  .cal-crop { background: var(--brand-tint); border: 2px solid var(--brand); }
+  .cal-bare { border: 2px dashed var(--ink); background-color: var(--surface); background-image: repeating-linear-gradient(135deg, var(--hair) 0 3px, transparent 3px 8px); }
+  .cal-rail { border: 2px solid var(--rain); background-color: var(--surface); }
+  .cal-agua { background-image: repeating-linear-gradient(0deg, var(--rain) 0 5px, transparent 5px 10px); }
+  .cal-helada { background-image: repeating-linear-gradient(0deg, var(--rain) 0 2px, transparent 2px 8px), repeating-linear-gradient(90deg, var(--rain) 0 2px, transparent 2px 8px); }
   .seg-opt { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: var(--tap); padding: var(--s-2); border: 2px solid var(--line); border-radius: var(--r-2); background: var(--surface); font-weight: 700; cursor: pointer; line-height: 1.2; }
   .seg-opt:has(input:checked) { background: var(--brand); border-color: var(--brand); color: #fff; }
   .seg-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }

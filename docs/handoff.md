@@ -7,9 +7,66 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-- **Hito activo:** M3 Pantallas. Siguiente: `/calendario`, luego `/confianza`, `/municipio`,
-  `/` (Mi chacra), plantillas del bot y plantilla del pitch.
-- **M2 Design system, cerrado el 2026-11-14 (15:30):** dirección elegida por el CTO: B con el
+- **Sesión cerrada el 2026-11-14 a las 15:35 por cupo de tokens.** Todo commiteado en la rama
+  local `ui-ux-design`; sin agentes ni servidores vivos. Una sesión nueva arranca desde aquí.
+- **Hito activo:** M3 Pantallas. Hechas: `/comparar`, `/calendario`, `/confianza` y la portada `/`
+  («Mis chakras», campo 3D). Faltan: `/municipio`, plantillas del bot, plantilla del pitch.
+- **Siguiente paso, en este orden:**
+  1. **Cargar el backlog en Linear para trabajar con el socio** (pedido del CTO al cierre). El MCP
+     de Linear quedó caído por un corte de red: reconectar con `/mcp`, comprobar con `whoami` que
+     el workspace es «Nasa Space Apps Challenge» (no Quivo-Tech) y entonces:
+     - pasar a Done NAS-13 a NAS-17 (M2) y NAS-18, NAS-19, NAS-20 y NAS-22 (pantallas hechas);
+     - crear los issues nuevos de la lista «Backlog por cargar» de abajo, con responsable si el
+       CTO lo indica (hoy ningún issue tiene responsable).
+  2. Gate pendiente de la tanda M3 (ver «No verificado» abajo); hallazgos a un subagente Sonnet.
+  3. `/municipio` (mapa de riesgo por zona con MapLibre o SVG, alertas, pronóstico 7 a 14 días).
+     Se puede reutilizar `ChakraField` con un bloque por zona.
+- **M3, tanda del 14-nov por la tarde (commit de cierre de sesión):**
+  - `/calendario` (`web/src/pages/Calendario.tsx`, `web/src/lib/calendario.ts`): meses en
+    vertical de julio a junio, una tarjeta por rotación, barras de cultivo y dos franjas (falta
+    de agua en año seco, helada). Se apartó del mock a propósito: 12 meses en horizontal no caben
+    a 320 px con letra de 16 px. Contrato: `Estrategia.riesgosMes`.
+  - `/confianza` (`web/src/pages/Confianza.tsx`, `web/src/lib/confianza.ts`): titular «De cada
+    10 semanas, el modelo coincidió con el satélite en N», gráfico SVG de dos líneas, números
+    calculados desde la serie del fixture (una prueba lo exige), lo que no sabemos. El caso plan
+    B se activa con `fuenteValidacion: "GWETROOT"` en `web/src/fixtures/confianza.json`.
+  - Portada `/` (`web/src/pages/MisChakras.tsx`, `web/src/components/ChakraField.tsx`,
+    `web/src/styles/chakras.css`): contadores por nivel, campo isométrico 3 × 4 con CSS 3D sobre
+    botones, detalle de la chakra tocada. Semáforo aplicado en `tokens.css`.
+  - **Verificado:** `npx tsc -b` limpio, `npm test` 25 pruebas, build. Chrome sin interfaz con
+    `docs/verificacion/shot.cjs` en 320, 375 y 1440 px, español e inglés: sin desborde, texto de
+    16 px o más, un `h1`, sin claves crudas, consola limpia. Capturas en `docs/design/capturas/`.
+  - **No verificado:** `/code-review`, `/ponytail-review` y `web-design-guidelines` **no
+    corrieron** sobre esta tanda (calendario, confianza, portada 3D). En la portada: clic real y
+    teclado sobre los bloques 3D, que ningún bloque tape a otro al tocar, contraste del cartel
+    sobre cada color, y el quechua. El CTO todavía no dio su visto bueno a la portada 3D.
+  - **Pendientes conocidos:** la pestaña inferior dice «Mi chacra» y el título «Mis chakras»
+    (`nav.chacra`); la fecha de ejemplo de `/confianza` (30 mar 2026) no coincide con la del
+    resto (13 nov 2026); sin marcador animado sobre las chakras en rojo.
+  - **Cómo verificar en navegador sin el MCP:** dentro de `web/`, `npm run build` y luego el
+    servidor de vista previa de Vite en el puerto 4173 (`--strictPort --host 127.0.0.1`); en otra
+    terminal `node docs/verificacion/shot.cjs <carpeta> /,/comparar 320,375,1440 ES,EN`. El
+    script usa el `playwright-core` de la caché de `npx`; si la ruta cambió, se corrige en su
+    línea 2.
+- **FAO GAEZ, a medias:** el CTO pidió usarlo «si sirve y se puede usar para Cochabamba»
+  (14-nov), lo que reabre la decisión de la tabla de abajo. `docs/investigacion-fao-gaez.md`
+  tiene solo el acceso verificado: GAEZ v5 (FAO e IIASA, 2025), GeoTIFF públicos sin cuenta,
+  CC BY 4.0, ~1 km en capas clave, escenarios de clima futuro. **Faltan los valores en las tres
+  zonas, que es lo que decide.** El agente se cortó dos veces (red y cierre de sesión). Siguiente
+  paso: un subagente Sonnet lee los píxeles en La Maica, Distrito 9 y Distrito 13 y completa el
+  documento; con eso decide el chairman.
+- **Backlog por cargar en Linear** (proyecto «CHAKRA · UI/UX», equipo NAS):
+  - M3: visto bueno del CTO a la portada 3D y ajustes · gate de calendario, confianza y portada ·
+    unificar «Mi chacra» / «Mis chakras» y las fechas de ejemplo · `/municipio` · plantillas del
+    bot en 3 idiomas.
+  - Datos: completar la verificación de FAO GAEZ y decidir · acordar el contrato con el motor
+    (ya existe NAS-8): `web/src/types.ts` trae `RespuestaEstrategias`, `RespuestaConfianza` y
+    `RespuestaChakras` como propuesta · conectar las pantallas al motor en lugar de los fixtures.
+  - M4 (ya existen NAS-24 a NAS-29): quechua con un hablante · auditoría · demo de 7 slides o
+    30 s en inglés · capturas · enlace público sin login · declarar el uso de IA.
+  - Nuevo: fuentes Atkinson autoalojadas (hoy Google Fonts) · repo remoto privado para que el
+    socio integre código (decisión abierta del CTO; hoy todo es local).
+- **M2 Design system, cerrado el 2026-11-14:** dirección elegida por el CTO: B con el
   fondo cálido de A (base «Parcela en terrazas»; de A solo el papel `#F7F5F0`).
   - `docs/design/DESIGN.md` (commit `dda54a0`): tokens, escala de riesgo, componentes, reglas de
     datos, anti-patrones. Contraste recalculado por el chairman con un script WCAG: los 16 pares
@@ -45,10 +102,8 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
     (≥7:1), no remedido por el revisor. Sin `/council` ni auditoría `impeccable audit` todavía.
 - **Hecho:** repo git local (rama `ui-ux-design`), `docs/design/PRODUCT.md`, backlog local,
   requisitos oficiales leídos, referencias de interfaz.
-- **Siguiente paso:** un subagente Sonnet construye `/calendario` con los componentes y tokens
-  existentes; gate y commit local por pantalla.
 - **Linear sin actualizar:** el MCP de Linear y el de Playwright quedaron caídos tras un corte de
-  red el 14-nov (~13:00 a 15:10). Falta pasar NAS-13 a NAS-18 a Done. Se reconectan con `/mcp`.
+  red el 14-nov (~13:00 a 15:10). Se reconectan con `/mcp`; qué actualizar está en «Siguiente paso».
 - **Plazo:** presentaciones el domingo 15-nov a las 15:00.
 - **No verificado:** el quechua de la interfaz (falta un hablante); referencias de interfaz de
   WaPOR, Crop Monitor, OneSoil y Figma Community (en curso).
@@ -86,7 +141,7 @@ oficiales de juzgamiento y de entrega, publicadas el 13-nov.
 | Backlog | Linear, workspace NASA Space Apps Challenge | Cargado el 14-nov tras reautenticar el MCP: proyecto «CHAKRA · UI/UX», equipo NAS, 5 hitos, issues NAS-5 a NAS-29. https://linear.app/nasa-space-apps-challenge/project/chakra-uiux-010273713ab7 . En Quivo-Tech no se creó nada. Para revertir: archivar el proyecto en Linear. |
 | Uso de IA | Declararlo en el campo «Use of SI» y en el README; el símbolo de marca se redibuja a mano o lleva marca de agua | Aprobado por el CTO el 14-nov («apruebo todo», sobre la recomendación de Claude). Seguimiento: NAS-29. |
 | Datos de la lista oficial fuera del plan | FAO GAEZ: solo como fuente citada en las tarjetas, sin procesar rásters. GLDAS: segundo plan B si falla SMAP, detrás de GWETROOT de POWER. ERA5: no se usa, salvo que sobre tiempo | Aprobado por el CTO el 14-nov sobre la recomendación de Claude. Motivo: el plan de datos es del 3-nov y los Resources salieron el 13-nov. GAEZ es de FAO y no cuenta como dato NASA; GLDAS es un modelo, no una observación; ERA5 repite a POWER. SoilGrids y Open-Meteo siguen: la lista no tiene suelo ni pronóstico para Bolivia; se declaran en «Other References». Características de los tres datasets: de conocimiento general, no verificadas en sus sitios. |
-| Interfaz 3D y semáforo | La portada `/` muestra las chakras en un campo 3D «como butacas de cine»; la acción requerida va en verde, amarillo y rojo | Pedido del CTO el 14-nov (~15:45). Ejecutado con tres condiciones de Claude, dichas una vez: (1) CSS 3D isométrico sobre botones reales, sin WebGL ni librerías, para no perder accesibilidad ni teléfonos modestos; (2) cada bloque es una chakra del agricultor con su cultivo, porque el dato es de la zona (~10 km) y pintar parcelas con datos distintos sería falso; la pantalla lo dice; (3) el semáforo nunca va solo: verde y rojo tienen casi la misma luminosidad (1,16:1), así que cada nivel suma altura, patrón, icono y palabra. Cambia la escala de riesgo (bajo pasa de azul a verde) en `DESIGN.md` secciones 2, 3 y 8. Sin bake-off ni `/council` por tiempo. Costo: desplaza plantillas del bot y plantilla del pitch. Para revertir: `git revert` del commit de la portada y restaurar los tokens `--bajo-*` y `--medio-*` de `dda54a0`. `/calendario` y `/confianza` siguen en 2D. |
+| Interfaz 3D y semáforo | La portada `/` muestra las chakras en un campo 3D «como butacas de cine»; la acción requerida va en verde, amarillo y rojo | Pedido del CTO el 14-nov (~15:20). Ejecutado con tres condiciones de Claude, dichas una vez: (1) CSS 3D isométrico sobre botones reales, sin WebGL ni librerías, para no perder accesibilidad ni teléfonos modestos; (2) cada bloque es una chakra del agricultor con su cultivo, porque el dato es de la zona (~10 km) y pintar parcelas con datos distintos sería falso; la pantalla lo dice; (3) el semáforo nunca va solo: verde y rojo tienen casi la misma luminosidad (1,16:1), así que cada nivel suma altura, patrón, icono y palabra. Cambia la escala de riesgo (bajo pasa de azul a verde) en `DESIGN.md` secciones 2, 3 y 8. Sin bake-off ni `/council` por tiempo. Costo: desplaza plantillas del bot y plantilla del pitch. Para revertir: `git revert` del commit de la portada y restaurar los tokens `--bajo-*` y `--medio-*` de `dda54a0`. `/calendario` y `/confianza` siguen en 2D. |
 | Enlace público | Pendiente | El CTO aprobó que hace falta, pero no dónde ni cuándo se publica. No se desplegó nada. Seguimiento: NAS-28. |
 
 ## Decisión vigente (2026-11-03, tarde)

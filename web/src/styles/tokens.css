@@ -14,12 +14,15 @@
   --line: #5f6d7a;
   --hair: #d3dae0;
   /* riesgo */
-  --bajo-fg: #073a55;
-  --bajo-bg: #e3eef4;
-  --bajo-dot: #c4dce9;
-  --medio-fg: #442800;
-  --medio-bg: #fbebcb;
-  --medio-stripe: #f3d79a;
+  --bajo-fg: #0b4f2c;
+  --bajo-bg: #e1f2e4;
+  --bajo-dot: #bfe0c6;
+  --bajo-solid: #17602f; /* verde: texto blanco encima (7,63:1) */
+  --medio-fg: #3a2a00;
+  --medio-bg: #ffe27a;
+  --medio-stripe: #f5c518;
+  --medio-solid: #f5c518; /* amarillo: texto --ink encima; necesita borde --medio-edge */
+  --medio-edge: #8a6a00;
   --alto-fg: #ffffff;
   --alto-bg: #8f1e13;
   /* bandas de lluvia (falta de agua, helada) y foco */
@@ -87,6 +90,9 @@
   --color-bajo-bg: var(--bajo-bg);
   --color-medio-fg: var(--medio-fg);
   --color-medio-bg: var(--medio-bg);
+  --color-bajo-solid: var(--bajo-solid);
+  --color-medio-solid: var(--medio-solid);
+  --color-medio-edge: var(--medio-edge);
   --color-alto-fg: var(--alto-fg);
   --color-alto-bg: var(--alto-bg);
   --color-rain: var(--rain);

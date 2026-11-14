@@ -1,0 +1,146 @@
+{
+ "zona": "La Maica",
+ "ultimoDato": "2026-03-30",
+ "esDatoDeEjemplo": true,
+ "fuenteValidacion": "SMAP",
+ "aciertosDeCada10": 8,
+ "correlacion": 0.93,
+ "errorTipico": 2.6,
+ "semanas": 26,
+ "periodo": {
+  "desde": "2025-10-06",
+  "hasta": "2026-03-30"
+ },
+ "serie": [
+  {
+   "fecha": "2025-10-06",
+   "modelo": 17.5,
+   "satelite": 12.8
+  },
+  {
+   "fecha": "2025-10-13",
+   "modelo": 12.1,
+   "satelite": 13.9
+  },
+  {
+   "fecha": "2025-10-20",
+   "modelo": 15,
+   "satelite": 15.5
+  },
+  {
+   "fecha": "2025-10-27",
+   "modelo": 17.7,
+   "satelite": 14.7
+  },
+  {
+   "fecha": "2025-11-03",
+   "modelo": 19.6,
+   "satelite": 19.6
+  },
+  {
+   "fecha": "2025-11-10",
+   "modelo": 21.6,
+   "satelite": 20.1
+  },
+  {
+   "fecha": "2025-11-17",
+   "modelo": 16.9,
+   "satelite": 18.5
+  },
+  {
+   "fecha": "2025-11-24",
+   "modelo": 20.4,
+   "satelite": 18.4
+  },
+  {
+   "fecha": "2025-12-01",
+   "modelo": 16.2,
+   "satelite": 20.8
+  },
+  {
+   "fecha": "2025-12-08",
+   "modelo": 20.5,
+   "satelite": 22.5
+  },
+  {
+   "fecha": "2025-12-15",
+   "modelo": 27,
+   "satelite": 25
+  },
+  {
+   "fecha": "2025-12-22",
+   "modelo": 27.6,
+   "satelite": 27.4
+  },
+  {
+   "fecha": "2025-12-29",
+   "modelo": 32.5,
+   "satelite": 31.5
+  },
+  {
+   "fecha": "2026-01-05",
+   "modelo": 33.3,
+   "satelite": 32.2
+  },
+  {
+   "fecha": "2026-01-12",
+   "modelo": 35,
+   "satelite": 31.2
+  },
+  {
+   "fecha": "2026-01-19",
+   "modelo": 30.6,
+   "satelite": 30.4
+  },
+  {
+   "fecha": "2026-01-26",
+   "modelo": 30,
+   "satelite": 32
+  },
+  {
+   "fecha": "2026-02-02",
+   "modelo": 27.9,
+   "satelite": 29.7
+  },
+  {
+   "fecha": "2026-02-09",
+   "modelo": 29.4,
+   "satelite": 32.8
+  },
+  {
+   "fecha": "2026-02-16",
+   "modelo": 32.8,
+   "satelite": 33.1
+  },
+  {
+   "fecha": "2026-02-23",
+   "modelo": 33.6,
+   "satelite": 27.9
+  },
+  {
+   "fecha": "2026-03-02",
+   "modelo": 24.8,
+   "satelite": 24.2
+  },
+  {
+   "fecha": "2026-03-09",
+   "modelo": 26.6,
+   "satelite": 26.9
+  },
+  {
+   "fecha": "2026-03-16",
+   "modelo": 20.1,
+   "satelite": 21.7
+  },
+  {
+   "fecha": "2026-03-23",
+   "modelo": 16.6,
+   "satelite": 21.5
+  },
+  {
+   "fecha": "2026-03-30",
+   "modelo": 16.4,
+   "satelite": 18.4
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import type { Estrategia, NivelRiesgo } from '@/types'
+import type { Chakra, Estrategia, NivelRiesgo } from '@/types'
 import data from '@/fixtures/estrategias.json'
+import { ChakraField } from '@/components/ChakraField'
+import chakras from '@/fixtures/chakras.json'
 import { AppIcons } from './styleguide-icons'
 import { DataStamp } from '@/components/DataStamp'
 import { GapNotice } from '@/components/GapNotice'
@@ -17,7 +19,7 @@ import type { TipoAnio } from '@/types'
 
 const TOKENS = [
   '--ground', '--surface', '--ink', '--ink-2', '--brand', '--brand-tint', '--line', '--hair',
-  '--bajo-fg', '--bajo-bg', '--bajo-dot', '--medio-fg', '--medio-bg', '--medio-stripe', '--alto-fg', '--alto-bg',
+  '--bajo-fg', '--bajo-bg', '--bajo-dot', '--bajo-solid', '--medio-fg', '--medio-bg', '--medio-stripe', '--medio-solid', '--medio-edge', '--alto-fg', '--alto-bg',
   '--rain', '--focus', '--fs-0', '--fs-1', '--fs-2', '--fs-3', '--fs-4', '--fs-5',
   '--s-1', '--s-2', '--s-3', '--s-4', '--s-5', '--s-6', '--s-7', '--s-8', '--r-1', '--r-2', '--r-3', '--tap',
 ]
@@ -64,6 +66,7 @@ export function Styleguide() {
         <GapNotice textoClave="sg.sample.gap" sinDatoClave="A.nodato" />
         <TechReviewCallout textoClave="sg.sample.tec" />
         <AppIcons />
+        <ChakraField chakras={chakras.chakras as Chakra[]} filas={chakras.filas} columnas={chakras.columnas} seleccionId={undefined} onSelect={() => {}} />
         <StrategyCard estrategia={est} anio={anio} total={data.estrategias.length} />
       </Section>
 
