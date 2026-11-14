@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarConfianza } from '@/data'
-import { UMBRAL_HUMEDO, UMBRAL_SECO, aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
+import { aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
 import type { FuenteNasa, RespuestaConfianza } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { SourceChip } from '@/components/SourceChip'
@@ -126,6 +126,7 @@ export function Confianza() {
       <section aria-labelledby="conf-graf" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-graf" className={h2}><Tr k="conf.graf.titulo" /></h2>
         <p className="m-0 mb-2 font-bold text-ink-2"><Tr k="conf.graf.eje" /></p>
+        <p className="m-0 mb-2 text-ink-2"><Tr k="conf.escala" /></p>
         <Grafico serie={serie} aria={aria} />
         <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-5 gap-y-1 p-0" aria-hidden="true">
           <li className="flex items-center gap-2"><svg width="32" height="8"><line x1="0" x2="32" y1="4" y2="4" stroke="var(--brand)" strokeWidth="3" /></svg><Tr k="conf.serie.modelo" /></li>
@@ -159,14 +160,14 @@ export function Confianza() {
       <section aria-labelledby="conf-num" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-num" className={h2}><Tr k="conf.num.titulo" /></h2>
         <ul className="m-0 list-none p-0">
-          <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d', { seco: UMBRAL_SECO, humedo: UMBRAL_HUMEDO })} />
+          <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d')} />
           <Fila nombre={t('conf.num.corr')} valor={corr === null ? sd : num(corr, 2)} detalle={t('conf.num.corr.d')} />
           <Fila nombre={t('conf.num.err')} valor={err === null ? sd : t('conf.num.err.v', { v: num(err, 1) })} detalle={t('conf.num.err.d')} />
           <Fila nombre={t('conf.num.sem')} valor={t('conf.num.sem.v', { n: serie.length })} detalle="" />
           <Fila nombre={t('conf.num.per')} valor={t('conf.num.per.v', { desde: dia(resp.periodo.desde), hasta: dia(resp.periodo.hasta) })} detalle="" />
         </ul>
         <div className="mt-2 flex flex-col gap-2 border-t border-hair pt-3">
-          <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.modelo" /><SourceChip fuente="IMERG" /><SourceChip fuente="POWER" /></p>
+          <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.modelo" /><SourceChip fuente="POWER" /></p>
           <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.comp" /><SourceChip fuente={chip} /></p>
         </div>
       </section>
@@ -174,7 +175,7 @@ export function Confianza() {
       <section aria-labelledby="conf-no" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-no" className={h2}><Tr k="conf.no.titulo" /></h2>
         <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5">
-          {[1, 2, 3, 4].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
+          {[1, 2, 3, 4, 5].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
         </ul>
       </section>
 

@@ -2,17 +2,27 @@ import type { RespuestaConfianza } from '@/types'
 
 type Punto = RespuestaConfianza['serie'][number]
 
-/** Umbrales de humedad volumétrica (%): por debajo, seco; por encima, húmedo. */
-export const UMBRAL_SECO = 18
-export const UMBRAL_HUMEDO = 26
-
 export type Categoria = 'seco' | 'normal' | 'humedo'
-export const categoria = (v: number): Categoria => (v < UMBRAL_SECO ? 'seco' : v > UMBRAL_HUMEDO ? 'humedo' : 'normal')
 
-/** Semanas en que modelo y satélite caen en la misma categoría, sobre 10. */
+/** Percentil p (0..1) sin interpolar: el valor ordenado en la posición floor(p·(n-1)). */
+export function percentil(valores: number[], p: number): number {
+  const s = [...valores].sort((a, b) => a - b)
+  return s[Math.floor(p * (s.length - 1))]
+}
+
+/** Categoría por terciles de la propia línea: seco ≤ P33, húmedo ≥ P67, normal en medio (con empate gana seco). */
+function clasificador(valores: number[]): (v: number) => Categoria {
+  const bajo = percentil(valores, 1 / 3)
+  const alto = percentil(valores, 2 / 3)
+  return (v) => (v <= bajo ? 'seco' : v >= alto ? 'humedo' : 'normal')
+}
+
+/** Semanas en que modelo y referencia caen en la misma categoría (cada línea con sus terciles), sobre 10. */
 export function aciertosDeCada10(serie: Punto[]): number | null {
   if (!serie.length) return null
-  const ok = serie.filter((p) => categoria(p.modelo) === categoria(p.satelite)).length
+  const cm = clasificador(serie.map((p) => p.modelo))
+  const cs = clasificador(serie.map((p) => p.satelite))
+  const ok = serie.filter((p) => cm(p.modelo) === cs(p.satelite)).length
   // floor: redondear hacia arriba diría "10 de cada 10" con 25 de 26 semanas
   return Math.floor((10 * ok) / serie.length)
 }
