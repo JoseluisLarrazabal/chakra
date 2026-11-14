@@ -88,7 +88,7 @@ export function Confianza() {
   const corr = correlacion(serie)
   const err = errorTipico(serie)
   const h1 = <h1 className="text-fs-3 font-extrabold"><Tr k="t.confianza" /></h1>
-  if (serie.length < 2) {
+  if (serie.length < 2 || aciertos === null) {
     return (
       <>
         {h1}
@@ -112,7 +112,7 @@ export function Confianza() {
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
 
       <section aria-labelledby="conf-titular" className="rounded-r-3 border border-hair bg-surface p-4">
-        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos ?? 0 }} /></p>
+        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos }} /></p>
         <p className="m-0 mt-2 text-fs-1 text-ink-2"><Tr k="conf.explica" /></p>
       </section>
 

@@ -11,17 +11,19 @@ export function percentil(valores: number[], p: number): number {
 }
 
 /** Categoría por terciles de la propia línea: seco ≤ P33, húmedo ≥ P67, normal en medio (con empate gana seco). */
-function clasificador(valores: number[]): (v: number) => Categoria {
+function clasificador(valores: number[]): ((v: number) => Categoria) | null {
   const bajo = percentil(valores, 1 / 3)
   const alto = percentil(valores, 2 / 3)
+  if (bajo === alto) return null // línea que no varía: no hay terciles
   return (v) => (v <= bajo ? 'seco' : v >= alto ? 'humedo' : 'normal')
 }
 
-/** Semanas en que modelo y referencia caen en la misma categoría (cada línea con sus terciles), sobre 10. */
+/** Semanas en que modelo y referencia caen en la misma categoría (cada línea con sus terciles), sobre 10. null sin datos o si una línea no varía. */
 export function aciertosDeCada10(serie: Punto[]): number | null {
   if (!serie.length) return null
   const cm = clasificador(serie.map((p) => p.modelo))
   const cs = clasificador(serie.map((p) => p.satelite))
+  if (!cm || !cs) return null
   const ok = serie.filter((p) => cm(p.modelo) === cs(p.satelite)).length
   // floor: redondear hacia arriba diría "10 de cada 10" con 25 de 26 semanas
   return Math.floor((10 * ok) / serie.length)

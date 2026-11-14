@@ -44,7 +44,7 @@
   "conf.vacio": "There are not enough weeks yet to compare the model with the satellite.",
   "conf.explica": "Agreeing means both say the same thing that week: drier than usual, normal or wetter than usual.",
   "conf.aviso.titulo": "Weaker comparison",
-  "conf.aviso.GWETROOT": "The satellite did not measure soil water: two models are compared with each other, CHAKRA and a NASA estimate.",
+  "conf.aviso.GWETROOT": "The satellite did not measure soil water: here two calculations are compared, CHAKRA's and a NASA estimate. Both start from weather data from the same NASA service, so they are expected to agree. This is not an independent test.",
   "conf.graf.titulo": "Soil water, week by week",
   "conf.graf.eje": "Water in the soil, %",
   "conf.serie.modelo": "Model",

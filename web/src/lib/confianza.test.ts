@@ -18,7 +18,8 @@ describe('resumen del fixture de confianza', () => {
     expect(correlacion(cte)).toBeNull()
   })
   it('aciertos redondea hacia abajo: 25 de 26 no es 10 de cada 10', () => {
-    const s = Array.from({ length: 26 }, (_, i) => ({ fecha: String(i), modelo: 20, satelite: i === 0 ? 30 : 20 }))
+    const m = Array.from({ length: 26 }, (_, i) => i)
+    const s = m.map((x, i) => ({ fecha: String(i), modelo: x, satelite: i === 0 ? 9 : x }))
     expect(aciertosDeCada10(s)).toBe(9)
   })
   it('percentil: valor ordenado en floor(p·(n-1)), sin mutar la entrada', () => {
@@ -33,11 +34,9 @@ describe('resumen del fixture de confianza', () => {
     const s = m.map((x) => x * 3 + 100) // misma forma, otra escala
     expect(aciertosDeCada10(m.map((x, i) => ({ fecha: String(i), modelo: x, satelite: s[i] })))).toBe(10)
   })
-  it('empates: serie constante cae toda en seco en las dos líneas y coincide', () => {
-    expect(aciertosDeCada10([0, 1, 2].map((i) => ({ fecha: String(i), modelo: 5, satelite: 9 })))).toBe(10)
-  })
-  it('un punto: coincide (10); vacía: null', () => {
-    expect(aciertosDeCada10([{ fecha: 'a', modelo: 1, satelite: 2 }])).toBe(10)
+  it('línea que no varía (constante o un solo punto): null, no 10 de cada 10', () => {
+    expect(aciertosDeCada10([0, 1, 2].map((i) => ({ fecha: String(i), modelo: 5, satelite: 9 })))).toBeNull()
+    expect(aciertosDeCada10([{ fecha: 'a', modelo: 1, satelite: 2 }])).toBeNull()
     expect(aciertosDeCada10([])).toBeNull()
   })
   it('calcula casos conocidos', () => {

@@ -48,7 +48,7 @@
   "conf.vacio": "Todavía no hay semanas suficientes para comparar el modelo con el satélite.",
   "conf.explica": "Coincidir quiere decir que los dos dicen lo mismo esa semana: más seco de lo normal, normal o más húmedo de lo normal.",
   "conf.aviso.titulo": "Comparación más débil",
-  "conf.aviso.GWETROOT": "El satélite no midió el agua del suelo: aquí se comparan dos modelos entre sí, el de CHAKRA y una estimación de la NASA.",
+  "conf.aviso.GWETROOT": "El satélite no midió el agua del suelo: aquí se comparan dos cuentas, la de CHAKRA y una estimación de la NASA. Las dos parten de datos de clima del mismo servicio de la NASA, así que es de esperar que coincidan. No es una prueba independiente.",
   "conf.graf.titulo": "Agua en el suelo, semana a semana",
   "conf.graf.eje": "Agua en el suelo, %",
   "conf.serie.modelo": "Modelo",
