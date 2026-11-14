@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarConfianza } from '@/data'
-import { UMBRAL_HUMEDO, UMBRAL_SECO, aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
+import { aciertosDeCada10, correlacion, errorTipico, indicesRotulos } from '@/lib/confianza'
 import type { FuenteNasa, RespuestaConfianza } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { SourceChip } from '@/components/SourceChip'
@@ -38,10 +38,11 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
   const x = (i: number) => M.l + (i / (serie.length - 1)) * pw
   const y = (v: number) => M.t + ph - (v / tope) * ph
   const linea = (k: 'modelo' | 'satelite') => serie.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(' ')
-  const mes = (f: string) => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'es', { month: 'short', timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
-  // un rótulo por cambio de mes; en pantallas angostas, uno de cada dos
-  const paso = pw < 360 ? 2 : 1
-  const meses = serie.map((p, i) => ({ i, m: new Date(p.fecha).getUTCMonth() })).filter((p, j, a) => j === 0 || p.m !== a[j - 1].m).filter((_, j) => j % paso === 0)
+  // más de un año: mes y año corto; si no, solo el mes
+  const largo = serie.length > 52
+  const rotulo = (f: string) => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'es', { month: 'short', ...(largo && { year: '2-digit' }), timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
+  // pocos rótulos repartidos para que no se toquen a 320 px; los de las puntas se alinean hacia adentro
+  const rotulos = indicesRotulos(serie.length, pw < 360 ? 4 : 5)
 
   return (
     <div ref={ref} className="w-full">
@@ -52,8 +53,8 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
             <text x={M.l - 8} y={y(v) + 5} textAnchor="end" fontSize={16} className="fill-ink-2">{v}</text>
           </g>
         ))}
-        {meses.map(({ i, m }) => (
-          <text key={i} x={x(i)} y={ALTO - 8} textAnchor="middle" fontSize={16} className="fill-ink-2">{mes(`2000-${String(m + 1).padStart(2, '0')}-15`)}</text>
+        {rotulos.map((i, j) => (
+          <text key={i} x={x(i)} y={ALTO - 8} textAnchor={j === 0 ? 'start' : j === rotulos.length - 1 ? 'end' : 'middle'} fontSize={16} className="fill-ink-2">{rotulo(serie[i].fecha)}</text>
         ))}
         <path d={linea('satelite')} fill="none" stroke="var(--rain)" strokeWidth={3} strokeDasharray="9 6" strokeLinejoin="round" />
         <path d={linea('modelo')} fill="none" stroke="var(--brand)" strokeWidth={3} strokeLinejoin="round" />
@@ -88,7 +89,7 @@ export function Confianza() {
   const corr = correlacion(serie)
   const err = errorTipico(serie)
   const h1 = <h1 className="text-fs-3 font-extrabold"><Tr k="t.confianza" /></h1>
-  if (serie.length < 2) {
+  if (serie.length < 2 || aciertos === null) {
     return (
       <>
         {h1}
@@ -112,7 +113,7 @@ export function Confianza() {
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
 
       <section aria-labelledby="conf-titular" className="rounded-r-3 border border-hair bg-surface p-4">
-        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos ?? 0 }} /></p>
+        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos }} /></p>
         <p className="m-0 mt-2 text-fs-1 text-ink-2"><Tr k="conf.explica" /></p>
       </section>
 
@@ -126,6 +127,7 @@ export function Confianza() {
       <section aria-labelledby="conf-graf" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-graf" className={h2}><Tr k="conf.graf.titulo" /></h2>
         <p className="m-0 mb-2 font-bold text-ink-2"><Tr k="conf.graf.eje" /></p>
+        <p className="m-0 mb-2 text-ink-2"><Tr k="conf.escala" /></p>
         <Grafico serie={serie} aria={aria} />
         <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-5 gap-y-1 p-0" aria-hidden="true">
           <li className="flex items-center gap-2"><svg width="32" height="8"><line x1="0" x2="32" y1="4" y2="4" stroke="var(--brand)" strokeWidth="3" /></svg><Tr k="conf.serie.modelo" /></li>
@@ -159,14 +161,14 @@ export function Confianza() {
       <section aria-labelledby="conf-num" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-num" className={h2}><Tr k="conf.num.titulo" /></h2>
         <ul className="m-0 list-none p-0">
-          <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d', { seco: UMBRAL_SECO, humedo: UMBRAL_HUMEDO })} />
+          <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d')} />
           <Fila nombre={t('conf.num.corr')} valor={corr === null ? sd : num(corr, 2)} detalle={t('conf.num.corr.d')} />
           <Fila nombre={t('conf.num.err')} valor={err === null ? sd : t('conf.num.err.v', { v: num(err, 1) })} detalle={t('conf.num.err.d')} />
           <Fila nombre={t('conf.num.sem')} valor={t('conf.num.sem.v', { n: serie.length })} detalle="" />
           <Fila nombre={t('conf.num.per')} valor={t('conf.num.per.v', { desde: dia(resp.periodo.desde), hasta: dia(resp.periodo.hasta) })} detalle="" />
         </ul>
         <div className="mt-2 flex flex-col gap-2 border-t border-hair pt-3">
-          <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.modelo" /><SourceChip fuente="IMERG" /><SourceChip fuente="POWER" /></p>
+          <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.modelo" /><SourceChip fuente="POWER" /></p>
           <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.comp" /><SourceChip fuente={chip} /></p>
         </div>
       </section>
@@ -174,7 +176,7 @@ export function Confianza() {
       <section aria-labelledby="conf-no" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-no" className={h2}><Tr k="conf.no.titulo" /></h2>
         <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5">
-          {[1, 2, 3, 4].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
+          {[1, 2, 3, 4, 5].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
         </ul>
       </section>
 
