@@ -43,3 +43,14 @@ describe('fixture', () => {
     }
   })
 })
+
+describe('casos límite', () => {
+  it('ignora meses que no sean enteros de 1 a 12', () => {
+    expect(rangosDeMeses([0, 13, 1.5, -1, 7])).toEqual([{ fila: 0, largo: 1 }])
+    expect(resumen(segmentosAnio([{ cultivo: 'papa', mesDesde: 0, mesHasta: 13 }]))).toEqual(['sin_cultivo:0+12'])
+  })
+  it('si dos tramos se solapan, gana el último', () => {
+    const s = segmentosAnio([{ cultivo: 'papa', mesDesde: 7, mesHasta: 10 }, { cultivo: 'haba', mesDesde: 9, mesHasta: 11 }])
+    expect(resumen(s)).toEqual(['papa:0+2', 'haba:2+3', 'sin_cultivo:5+7'])
+  })
+})

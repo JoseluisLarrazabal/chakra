@@ -9,7 +9,7 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
 - **Repo remoto desde el 2026-11-14 (~16:00):** `git@github.com:JoseluisLarrazabal/chakra.git`,
   privado (ya existía vacío en la cuenta del CTO). Ramas `main` y `ui-ux-design` subidas; PR 1
-  abierto hacia `main`: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Pedro Rolo todavía
+  mergeado a `main` el 14-nov: https://github.com/JoseluisLarrazabal/chakra/pull/1 . Trabajo nuevo: rama por tarea desde `main`. Pedro Rolo todavía
   no tiene acceso: falta su usuario de GitHub.
 - **Backlog completo para dos personas:** [backlog.md](backlog.md) (versión 2: hitos H1 a H4
   con hora, tareas C1 a C11 del CTO y P1 a P12 de Pedro Rolo, orden de corte). **Sin cargar en
@@ -40,13 +40,21 @@ por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
   - Portada `/` (`web/src/pages/MisChakras.tsx`, `web/src/components/ChakraField.tsx`,
     `web/src/styles/chakras.css`): contadores por nivel, campo isométrico 3 × 4 con CSS 3D sobre
     botones, detalle de la chakra tocada. Semáforo aplicado en `tokens.css`.
-  - **Verificado:** `npx tsc -b` limpio, `npm test` 25 pruebas, build. Chrome sin interfaz con
+  - **Verificado:** `npx tsc -b` limpio, `npm test` 29 pruebas, build. Chrome sin interfaz con
     `docs/verificacion/shot.cjs` en 320, 375 y 1440 px, español e inglés: sin desborde, texto de
     16 px o más, un `h1`, sin claves crudas, consola limpia. Capturas en `docs/design/capturas/`.
-  - **No verificado:** `/code-review`, `/ponytail-review` y `web-design-guidelines` **no
-    corrieron** sobre esta tanda (calendario, confianza, portada 3D). En la portada: clic real y
-    teclado sobre los bloques 3D, que ningún bloque tape a otro al tocar, contraste del cartel
-    sobre cada color, y el quechua. El CTO todavía no dio su visto bueno a la portada 3D.
+  - **Gate de esta tanda, corrido el 14-nov (~16:30):** `/code-review` (low), `/ponytail-review`
+    y `web-design-guidelines`: 16 hallazgos, ninguno grave, aplicados por un subagente y
+    re-verificados (29 pruebas). Clic real y teclado sobre los 12 bloques 3D a 320, 375 y
+    1440 px con `docs/verificacion/clic3d.cjs`: todos seleccionan bien y miden 44 px o más.
+    Cambios de fondo: `/confianza` calcula sus números desde la serie (ya no vienen en el
+    contrato), los aciertos se redondean hacia abajo, la portada tiene cuarto contador
+    «Sin dato» y estado vacío.
+  - **No verificado:** lector de pantalla real; el quechua; Codex. El CTO todavía no dio su
+    visto bueno a la portada 3D.
+  - **Ajuste sugerido para la portada:** en un teléfono de 320 × 740 los cuatro contadores en
+    2 × 2 dejan el campo 3D debajo del primer pantallazo (`docs/design/capturas/portada-3d-320.png`).
+    Opción barata: «Sin dato» como fila delgada y la frase explicativa debajo del campo.
   - **Pendientes conocidos:** la pestaña inferior dice «Mi chacra» y el título «Mis chakras»
     (`nav.chacra`); la fecha de ejemplo de `/confianza` (30 mar 2026) no coincide con la del
     resto (13 nov 2026); sin marcador animado sobre las chakras en rojo.

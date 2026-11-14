@@ -1,7 +1,7 @@
 /* Campo de chakras: CSS 3D sobre botones reales (DESIGN.md sección 8). Sin perspectiva: isométrico puro.
    Geometría: el plano de c x r bloques de lado L y separación .1L, girado rotateX(52) rotateZ(-45),
    mide (c + r + (c + r - 2) * .1) * L / sqrt(2) de ancho. L sale del ancho del contenedor. */
-.chk-wrap { container-type: inline-size; }
+.chk-wrap { container-type: inline-size; overflow-x: auto; } /* red de seguridad: una rejilla distinta de 3 x 4 que no quepa se desplaza en vez de desbordar la página */
 .chk-stage {
   --u: calc(var(--cols) + var(--rows) + (var(--cols) + var(--rows) - 2) * 0.1);
   /* 1,4142 = sqrt(2); 1,01 = holgura. min 52 px: con rotateX(52) el rombo mide .87 L de alto, o sea 45 px o más */
@@ -49,6 +49,9 @@
 
 /* filtro por nivel: se atenúa la cara y los lados, el cartel sigue legible */
 .chk-cell[data-dim='true'] .chk-top, .chk-cell[data-dim='true'] .chk-face { opacity: 0.35; }
+/* la atenuación no debe apagar el anillo de selección ni de foco */
+.chk-cell[data-dim='true'][data-sel='true'] .chk-top, .chk-cell[data-dim='true'][data-sel='true'] .chk-face { opacity: 1; }
+.chk-cell[data-dim='true']:has(.chk-top:focus-visible) .chk-top, .chk-cell[data-dim='true']:has(.chk-top:focus-visible) .chk-face { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .chk-cell { transition: transform 0.18s ease-out; }

@@ -90,13 +90,6 @@ export interface RespuestaConfianza {
   esDatoDeEjemplo: boolean
   /** SMAP: el satélite mide la humedad. GWETROOT: estimación de un modelo de la NASA (plan B, comparación más débil). */
   fuenteValidacion: FuenteValidacion
-  /** Semanas, de cada 10, en que modelo y satélite coinciden en seco/normal/húmedo. */
-  aciertosDeCada10: number
-  /** Pearson, -1 a 1. */
-  correlacion: number
-  /** RMSE en puntos de humedad volumétrica (%). */
-  errorTipico: number
-  semanas: number
   periodo: { desde: string; hasta: string }
   /** Humedad volumétrica del suelo (%), una fila por semana. */
   serie: { fecha: string; modelo: number; satelite: number }[]

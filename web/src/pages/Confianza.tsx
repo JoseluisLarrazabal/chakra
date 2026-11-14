@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import data from '@/fixtures/confianza.json'
-import { UMBRAL_HUMEDO, UMBRAL_SECO } from '@/lib/confianza'
+import { UMBRAL_HUMEDO, UMBRAL_SECO, aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
 import type { FuenteNasa, RespuestaConfianza } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { SourceChip } from '@/components/SourceChip'
 import { TechReviewCallout } from '@/components/TechReviewCallout'
 import { Icon } from '@/components/Icon'
+import { EmptyState } from '@/components/states'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
 
@@ -15,7 +16,6 @@ type Serie = RespuestaConfianza['serie']
 
 const ALTO = 280
 const M = { l: 40, r: 12, t: 12, b: 32 }
-const TICKS = [0, 10, 20, 30, 40]
 
 /** Dos líneas: continuo = modelo, discontinuo = otra fuente. Mide su propio ancho para no depender de scroll. */
 function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
@@ -33,8 +33,11 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
 
   const pw = w - M.l - M.r
   const ph = ALTO - M.t - M.b
+  // escala fija 0 a 40; si un valor la pasa, sube de 10 en 10 para que nada quede fuera
+  const tope = Math.max(40, Math.ceil(Math.max(...serie.flatMap((p) => [p.modelo, p.satelite])) / 10) * 10)
+  const ticks = Array.from({ length: tope / 10 + 1 }, (_, i) => i * 10)
   const x = (i: number) => M.l + (i / (serie.length - 1)) * pw
-  const y = (v: number) => M.t + ph - (v / TICKS[TICKS.length - 1]) * ph
+  const y = (v: number) => M.t + ph - (v / tope) * ph
   const linea = (k: 'modelo' | 'satelite') => serie.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(' ')
   const mes = (f: string) => new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'es', { month: 'short', timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
   // un rótulo por cambio de mes; en pantallas angostas, uno de cada dos
@@ -44,7 +47,7 @@ function Grafico({ serie, aria }: { serie: Serie; aria: string }) {
   return (
     <div ref={ref} className="w-full">
       <svg role="img" aria-label={aria} width={w} height={ALTO} viewBox={`0 0 ${w} ${ALTO}`} className="block max-w-full overflow-visible">
-        {TICKS.map((v) => (
+        {ticks.map((v) => (
           <g key={v}>
             <line x1={M.l} x2={w - M.r} y1={y(v)} y2={y(v)} stroke="var(--hair)" strokeWidth={1} />
             <text x={M.l - 8} y={y(v) + 5} textAnchor="end" fontSize={16} className="fill-ink-2">{v}</text>
@@ -65,7 +68,7 @@ function Fila({ nombre, valor, detalle }: { nombre: string; valor: string; detal
     <li className="flex flex-col gap-1 border-t border-hair py-3 first:border-t-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <b>{nombre}</b>
-        <span className="text-fs-1 font-extrabold">{valor}</span>
+        <span className="text-fs-1 font-extrabold tabular-nums">{valor}</span>
       </div>
       {detalle && <p className="m-0 text-ink-2">{detalle}</p>}
     </li>
@@ -80,6 +83,21 @@ export function Confianza() {
   const dia = (f: string) => new Intl.DateTimeFormat(lugar, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(f)).replace(/\./g, '')
   const otro = t(`conf.serie.${fuente}`)
   const chip: FuenteNasa = fuente === 'SMAP' ? 'SMAP' : 'POWER'
+  const sd = t('lvl.sin')
+  const aciertos = aciertosDeCada10(serie)
+  const corr = correlacion(serie)
+  const err = errorTipico(serie)
+  const h1 = <h1 className="text-fs-3 font-extrabold"><Tr k="t.confianza" /></h1>
+  if (serie.length < 2) {
+    return (
+      <>
+        {h1}
+        <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
+        <EmptyState titulo={t('conf.vacio')} />
+        <TechReviewCallout textoClave="conf.tecnico" />
+      </>
+    )
+  }
   const primero = serie[0]
   const ultimo = serie[serie.length - 1]
   const max = Math.max(...serie.flatMap((p) => [p.modelo, p.satelite]))
@@ -90,11 +108,11 @@ export function Confianza() {
   const h2 = 'mb-2 text-fs-2 font-extrabold'
   return (
     <>
-      <h1 className="text-fs-3 font-extrabold"><Tr k="t.confianza" /></h1>
+      {h1}
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
 
       <section aria-labelledby="conf-titular" className="rounded-r-3 border border-hair bg-surface p-4">
-        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: resp.aciertosDeCada10 }} /></p>
+        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos ?? 0 }} /></p>
         <p className="m-0 mt-2 text-fs-1 text-ink-2"><Tr k="conf.explica" /></p>
       </section>
 
@@ -141,10 +159,10 @@ export function Confianza() {
       <section aria-labelledby="conf-num" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-num" className={h2}><Tr k="conf.num.titulo" /></h2>
         <ul className="m-0 list-none p-0">
-          <Fila nombre={t('conf.num.coin')} valor={t('conf.num.coin.v', { n: resp.aciertosDeCada10 })} detalle={t('conf.num.coin.d', { seco: UMBRAL_SECO, humedo: UMBRAL_HUMEDO })} />
-          <Fila nombre={t('conf.num.corr')} valor={num(resp.correlacion, 2)} detalle={t('conf.num.corr.d')} />
-          <Fila nombre={t('conf.num.err')} valor={t('conf.num.err.v', { v: num(resp.errorTipico, 1) })} detalle={t('conf.num.err.d')} />
-          <Fila nombre={t('conf.num.sem')} valor={t('conf.num.sem.v', { n: resp.semanas })} detalle="" />
+          <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d', { seco: UMBRAL_SECO, humedo: UMBRAL_HUMEDO })} />
+          <Fila nombre={t('conf.num.corr')} valor={corr === null ? sd : num(corr, 2)} detalle={t('conf.num.corr.d')} />
+          <Fila nombre={t('conf.num.err')} valor={err === null ? sd : t('conf.num.err.v', { v: num(err, 1) })} detalle={t('conf.num.err.d')} />
+          <Fila nombre={t('conf.num.sem')} valor={t('conf.num.sem.v', { n: serie.length })} detalle="" />
           <Fila nombre={t('conf.num.per')} valor={t('conf.num.per.v', { desde: dia(resp.periodo.desde), hasta: dia(resp.periodo.hasta) })} detalle="" />
         </ul>
         <div className="mt-2 flex flex-col gap-2 border-t border-hair pt-3">

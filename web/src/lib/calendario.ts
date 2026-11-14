@@ -6,6 +6,8 @@ export const MESES_ANIO = [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6] as const
 /** Mes de calendario 1-12 -> fila 0-11 del año agrícola. */
 export const filaDeMes = (mes: number): number => (mes + 5) % 12
 
+const esMes = (m: number): boolean => Number.isInteger(m) && m >= 1 && m <= 12
+
 export interface Segmento {
   cultivo: CultivoId
   /** Fila inicial 0-11 (0 = julio). */
@@ -24,6 +26,7 @@ export interface Segmento {
 export function segmentosAnio(tramos: readonly TramoCultivo[]): Segmento[] {
   const filas: CultivoId[] = Array(12).fill('sin_cultivo')
   for (const t of tramos) {
+    if (!esMes(t.mesDesde) || !esMes(t.mesHasta)) continue
     const n = ((t.mesHasta - t.mesDesde + 12) % 12) + 1
     for (let i = 0; i < n; i++) filas[filaDeMes(((t.mesDesde - 1 + i) % 12) + 1)] = t.cultivo
   }
@@ -40,7 +43,7 @@ export function segmentosAnio(tramos: readonly TramoCultivo[]): Segmento[] {
 
 /** Meses de riesgo (1-12) -> tramos contiguos de filas, para dibujar las franjas. */
 export function rangosDeMeses(meses: readonly number[]): { fila: number; largo: number }[] {
-  const set = new Set(meses.map(filaDeMes))
+  const set = new Set(meses.filter(esMes).map(filaDeMes))
   const out: { fila: number; largo: number }[] = []
   for (let f = 0; f < 12; f++) {
     if (!set.has(f)) continue

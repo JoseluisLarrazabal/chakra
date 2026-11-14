@@ -90,6 +90,7 @@ export function Calendario() {
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {resp.estrategias.map((e) => (
             <li key={e.id} className="flex flex-wrap items-center gap-2 font-bold">
+              <span className="sr-only"><Tr k="cal.rot.sr" p={{ letra: e.letra }} /></span>
               <span aria-hidden="true" className="inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 bg-ink text-white">{e.letra}</span>
               <RiskBadge nivel={e.suelo.nivel} />
               {e.suelo.mesesSinCultivo === 0 ? <Tr k="cal.sin.ninguno" />
