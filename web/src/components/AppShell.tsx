@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Tr k="nav.skip" />
       </a>
       {desk && (
-        <aside className="hidden flex-col gap-4 border-r-2 border-hair bg-surface p-4 lg:flex">
+        <aside className="hidden flex-col gap-4 border-r border-hair bg-surface p-4 lg:flex">
           <Brand />
           <nav aria-label={t('nav.label')} className="flex flex-col gap-1">
             {SIDE.map((s) => (
@@ -63,28 +63,28 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
       )}
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
-        <header className={`flex flex-col gap-2 border-b-2 border-hair bg-surface p-3 ${desk ? 'lg:hidden' : ''}`}>
-          <div className="flex items-center justify-between gap-2">
+        <header className={`flex flex-col border-b border-hair bg-surface ${desk ? 'lg:hidden' : ''}`}>
+          <div className="flex h-[55px] items-center justify-between gap-2 px-3">
             <Brand />
             <div className="flex items-center gap-3">
               <a href={href('/municipio')} className="hidden min-h-tap items-center gap-2 rounded-r-2 px-3 font-bold text-ink no-underline hover:bg-ground lg:inline-flex"><Icon name="map" /><Tr k="nav.municipio" /></a>
               <LanguageSwitcher />
             </div>
           </div>
-          <p className="m-0 text-ink-2"><Tr k="brand.desc" /></p>
-          {lang === 'qu' && <p role="note" className="m-0 rounded-r-1 border-2 border-medio-fg bg-medio-bg px-3 py-2 font-medium text-medio-fg"><Tr k="qu.note" /></p>}
+          {lang === 'qu' && <p role="note" className="m-0 mx-3 mb-3 rounded-r-1 border-2 border-medio-fg bg-medio-bg px-3 py-2 font-medium text-medio-fg"><Tr k="qu.note" /></p>}
         </header>
         {desk && (
-          <div className="hidden items-center justify-end gap-3 border-b-2 border-hair bg-surface p-3 lg:flex">
+          <div className="hidden items-center justify-end gap-3 border-b border-hair bg-surface p-3 lg:flex">
             {lang === 'qu' && <p role="note" className="m-0 mr-auto rounded-r-1 border-2 border-medio-fg bg-medio-bg px-3 py-2 font-medium text-medio-fg"><Tr k="qu.note" /></p>}
             <LanguageSwitcher />
           </div>
         )}
-        <main id="contenido" ref={main} tabIndex={-1} className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-4 p-3 outline-none ${desk ? 'max-w-5xl' : 'max-w-2xl'}`}>
+        <main key={route} id="contenido" ref={main} tabIndex={-1} className={`page-in mx-auto flex w-full min-w-0 flex-1 flex-col gap-4 p-3 outline-none ${desk ? 'max-w-5xl' : 'max-w-2xl'}`}>
+          {route === '/' && <p className="m-0 text-ink-2"><Tr k="brand.desc" /></p>}
           {children}
           <p className={`m-0 flex items-start gap-2 text-ink-2 ${desk ? 'lg:hidden' : ''}`}><Icon name="shield" size="sm" className="mt-1" /><span><Tr k="reminder" /></span></p>
         </main>
-        <nav aria-label={t('nav.label')} className={`sticky bottom-0 grid grid-cols-4 border-t-2 border-hair bg-surface pb-[env(safe-area-inset-bottom)] ${desk ? 'lg:hidden' : ''}`}>
+        <nav aria-label={t('nav.label')} className={`sticky bottom-0 grid grid-cols-4 border-t border-hair bg-surface pb-[env(safe-area-inset-bottom)] ${desk ? 'lg:hidden' : ''}`}>
           {TABS.map((tab) => (
             <a key={tab.r} href={href(tab.r)} aria-current={route === tab.r ? 'page' : undefined}
               className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-0 py-1 text-center font-bold leading-tight no-underline ${route === tab.r ? 'bg-brand text-white' : 'text-ink-2'}`}>
