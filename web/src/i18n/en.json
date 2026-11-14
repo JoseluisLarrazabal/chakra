@@ -217,7 +217,7 @@
   "chk.do.suelo.medio": "Bare soil: decide what to sow before the rains arrive.",
   "chk.do.suelo.bajo": "The soil is resting well: nothing to do.",
   "chk.do.sin": "We have no data for this plot: ask a technician.",
-  "chk.why.agua": "Estimated rain and weather in your zone, compared with what this crop needs.",
+  "chk.why.agua": "Estimated rain and weather in your zone, compared with what this crop needs. We do not know if you have already irrigated: we count only the rain.",
   "chk.why.helada": "Forecast minimum temperature in your zone, for this crop's stage.",
   "chk.why.suelo": "Weather in your zone and the months the soil has been bare.",
   "chk.why.sin": "There is not enough data for this plot yet.",
@@ -243,5 +243,7 @@
   "est.fr.sin_dato": "No frost data",
   "est.src.balance": "CHAKRA water balance with NASA POWER weather, 2001 to 2025",
   "est.src.calendario": "rotation calendar",
-  "zone.pick": "Zone"
+  "zone.pick": "Zone",
+  "chk.etapa.madura": "ripening",
+  "chk.demo": "The plots on this screen are for demonstration. The weather is the real weather in your zone."
 }

@@ -40,6 +40,7 @@ export function MisChakras() {
       <h1 className="text-fs-3 font-extrabold"><Tr k="t.chacra" /></h1>
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
       <p className="m-0 text-ink-2"><Tr k="chk.intro" /></p>
+      {!resp.esDatoDeEjemplo && <p className="m-0 text-ink-2"><Tr k="chk.demo" /></p>}
 
       {resp.chakras.length === 0 ? <EmptyState titulo={t('chk.vacio')} /> : (
         <>

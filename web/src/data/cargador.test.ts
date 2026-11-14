@@ -6,7 +6,7 @@ import es from '@/i18n/es.json'
 import en from '@/i18n/en.json'
 import type { Estrategia, RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
 import { archivosGenerados } from './index'
-import { crearCargador } from './cargador'
+import { crearCargador, zonaPorDefecto } from './cargador'
 
 const fx = { estrategias: estrategias as RespuestaEstrategias, chakras: chakras as RespuestaChakras, confianza: confianza as RespuestaConfianza }
 const falso = (zona: string) => ({ default: { ...fx.estrategias, zona } })
@@ -36,6 +36,13 @@ describe('crearCargador', () => {
   })
 })
 
+describe('zonaPorDefecto', () => {
+  it('prefiere La Maica y si no está usa la primera', () => {
+    expect(zonaPorDefecto([{ id: 'distrito_13', nombre: 'a' }, { id: 'la_maica', nombre: 'b' }])).toBe('la_maica')
+    expect(zonaPorDefecto([{ id: 'distrito_13', nombre: 'a' }, { id: 'distrito_9', nombre: 'b' }])).toBe('distrito_13')
+  })
+})
+
 const CLAVES_EST = ['v.mejor', 'v.agua', 'v.helada', 'v.suelo', 'v.pareja', 'pq.mejor', 'pq.agua', 'pq.helada', 'pq.suelo', 'pq.pareja',
   'ben.leguminosa', 'ben.cubierto', 'ben.simple', 'ns.general', 'tec.general', 'nd.suelo', 'fr.bajo', 'fr.medio', 'fr.alto', 'fr.sin_dato',
   'src.balance', 'src.calendario'].map((k) => `est.${k}`).concat('zone.pick')
@@ -53,6 +60,17 @@ describe('diccionarios', () => {
         const claves = [...Object.values(e.textos ?? {}), e.helada?.notaClave, e.sinDatoClave,
           ...(e.evidencia ?? []).flatMap((x) => [x.textoClave, x.fuenteDetalleClave])]
         for (const k of claves) if (k && !(k in es)) faltan.push(`${f}: ${k}`)
+      }
+    }
+    expect(faltan).toEqual([])
+  })
+  it('las claves de los chakras_*.json generados existen en es.json', () => {
+    const faltan: string[] = []
+    for (const [f, m] of Object.entries(archivosGenerados)) {
+      if (!/chakras_.+\.json$/.test(f)) continue
+      const json = ((m as { default?: unknown }).default ?? m) as Partial<RespuestaChakras>
+      for (const c of json.chakras ?? []) {
+        for (const k of [c.etapaClave, c.accionClave, c.porQueClave]) if (k && !(k in es)) faltan.push(`${f}: ${k}`)
       }
     }
     expect(faltan).toEqual([])

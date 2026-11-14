@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { zonasDisponibles } from './index'
+import { zonaPorDefecto } from './cargador'
 
 const STORAGE_KEY = 'chakra.zona'
 
@@ -9,9 +10,9 @@ function leer(): string {
     const v = localStorage.getItem(STORAGE_KEY)
     if (zonas.some((z) => z.id === v)) return v as string
   } catch {
-    /* sin almacenamiento: vale la primera zona */
+    /* sin almacenamiento: vale la zona por defecto */
   }
-  return zonas[0].id
+  return zonaPorDefecto(zonas)
 }
 
 interface ZonaCtx { zonaId: string; setZonaId: (id: string) => void; zonas: { id: string; nombre: string }[] }

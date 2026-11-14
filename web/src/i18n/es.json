@@ -217,7 +217,7 @@
   "chk.do.suelo.medio": "Tierra sin cultivo: decida qué sembrar antes de que lleguen las lluvias.",
   "chk.do.suelo.bajo": "La tierra descansa bien: no hace falta hacer nada.",
   "chk.do.sin": "No tenemos dato de esta chakra: pregunte a un técnico.",
-  "chk.why.agua": "Lluvia estimada y clima de su zona, comparados con lo que necesita este cultivo.",
+  "chk.why.agua": "Lluvia estimada y clima de su zona, comparados con lo que necesita este cultivo. No sabemos si usted ya regó: contamos solo la lluvia.",
   "chk.why.helada": "Temperatura mínima prevista en su zona, según la etapa de este cultivo.",
   "chk.why.suelo": "Clima de su zona y los meses que lleva la tierra sin cultivo.",
   "chk.why.sin": "Todavía no hay datos suficientes para esta chakra.",
@@ -243,5 +243,7 @@
   "est.fr.sin_dato": "Sin dato de helada",
   "est.src.balance": "cuenta del agua de CHAKRA con clima de NASA POWER, 2001 a 2025",
   "est.src.calendario": "calendario de la rotación",
-  "zone.pick": "Zona"
+  "zone.pick": "Zona",
+  "chk.etapa.madura": "madurando",
+  "chk.demo": "Las chakras de esta pantalla son de demostración. El clima es el real de su zona."
 }

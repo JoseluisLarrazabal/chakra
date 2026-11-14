@@ -11,6 +11,10 @@ const buscar = <T>(archivos: Archivos, prefijo: string, zonaId: string): T | und
   return clave === undefined ? undefined : contenido<T>(archivos[clave])
 }
 
+const ZONA_POR_DEFECTO = 'la_maica'
+/** La Maica si está disponible; si no, la primera. */
+export const zonaPorDefecto = (zonas: Zona[]): string => (zonas.find((z) => z.id === ZONA_POR_DEFECTO) ?? zonas[0]).id
+
 export function crearCargador(archivos: Archivos, fx: Fixtures) {
   const zonas: Zona[] = []
   for (const k of Object.keys(archivos)) {
