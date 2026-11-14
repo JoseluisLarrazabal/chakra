@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import data from '@/fixtures/chakras.json'
-import type { NivelRiesgo, RespuestaChakras } from '@/types'
+import { useZona } from '@/data/zona'
+import { cargarChakras } from '@/data'
+import type { NivelRiesgo } from '@/types'
 import { ACCION_NIVEL, ICONO_NIVEL, contarPorNivel, masUrgente } from '@/lib/chakras'
 import { ChakraField } from '@/components/ChakraField'
 import { DataStamp } from '@/components/DataStamp'
@@ -11,7 +12,6 @@ import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
 import { href } from '@/router'
 
-const resp = data as RespuestaChakras
 const FRANJA: Record<NivelRiesgo, string> = {
   alto: 'border-alto-bg bg-alto-bg text-alto-fg',
   medio: 'border-medio-edge bg-medio-solid text-ink',
@@ -30,15 +30,17 @@ const LEYENDA: { nivel: NivelRiesgo; cls: string }[] = [
 
 export function MisChakras() {
   const { t } = useI18n()
+  const resp = cargarChakras(useZona().zonaId)
   const [sel, setSel] = useState<string | undefined>(() => masUrgente(resp.chakras)?.id)
   const [filtro, setFiltro] = useState<NivelRiesgo | null>(null)
   const conteo = contarPorNivel(resp.chakras)
-  const c = resp.chakras.find((x) => x.id === sel)
+  const c = resp.chakras.find((x) => x.id === sel) ?? masUrgente(resp.chakras)
   return (
     <>
       <h1 className="text-fs-3 font-extrabold"><Tr k="t.chacra" /></h1>
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
       <p className="m-0 text-ink-2"><Tr k="chk.intro" /></p>
+      {!resp.esDatoDeEjemplo && <p className="m-0 text-ink-2"><Tr k="chk.demo" /></p>}
 
       {resp.chakras.length === 0 ? <EmptyState titulo={t('chk.vacio')} /> : (
         <>

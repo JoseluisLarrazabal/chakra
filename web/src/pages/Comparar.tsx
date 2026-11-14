@@ -1,20 +1,20 @@
 import { useMemo, useState } from 'react'
-import data from '@/fixtures/estrategias.json'
+import { useZona } from '@/data/zona'
+import { cargarEstrategias } from '@/data'
 import { ordenarPorPosicion } from '@/lib/estrategias'
-import type { RespuestaEstrategias, TipoAnio } from '@/types'
+import type { TipoAnio } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { StrategyCard } from '@/components/StrategyCard'
 import { YearTypeToggle } from '@/components/YearTypeToggle'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
 
-const resp = data as RespuestaEstrategias
-
 export function Comparar() {
   const [anio, setAnio] = useState<TipoAnio>('seco')
   const [aviso, setAviso] = useState<TipoAnio | null>(null)
   const { t } = useI18n()
-  const cards = useMemo(() => ordenarPorPosicion(resp.estrategias), [])
+  const resp = cargarEstrategias(useZona().zonaId)
+  const cards = useMemo(() => ordenarPorPosicion(resp.estrategias), [resp])
   return (
     <>
       <h1 className="text-fs-3 font-extrabold"><Tr k="t.cmp" /></h1>
