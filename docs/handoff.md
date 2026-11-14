@@ -1,6 +1,31 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-03 (vuelta al reto 03 por decisión del CTO).
+Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el diseño UI/UX de CHAKRA).
+
+## Reanudación (leer primero)
+
+**Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
+por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+- **Hito activo:** M1 Bake-off. Dos propuestas visuales en `docs/design/propuestas/`
+  (`propuesta-a.html` taste-skill, `propuesta-b.html` impeccable), en elaboración.
+- **Hecho:** repo git local (rama `ui-ux-design`), `docs/design/PRODUCT.md`, backlog local.
+- **Siguiente paso:** revisar las dos propuestas (375 y 1440 px, contraste, 3 idiomas), publicarlas
+  como Artifacts privados y que el CTO elija A, B o híbrido. Después: `DESIGN.md` + andamiaje `web/`.
+- **Plazo:** presentaciones el domingo 15-nov a las 15:00.
+- **No verificado:** Resources oficiales del reto, guía de juzgamiento y de entrega 2026
+  (en lectura, van a `docs/design/referencias.md`); el quechua de la interfaz (falta un hablante).
+
+### Decisiones del CTO del 2026-11-14
+
+| Tema | Decisión | Nota |
+|---|---|---|
+| Nombre | **CHAKRA** | Cierra el pendiente 7. La reserva (choque con Chakra UI, lectura sánscrita) se mitiga mostrando siempre el descriptor. |
+| Visibilidad | Todo local: git sin remoto, sin push ni PR | Objeción registrada: sin remoto los otros 2 devs no integran código; un repo privado no muestra nada. Decisión abierta del CTO. Para revertir: `git remote add` + push. |
+| Propuestas visuales | Artifacts privados de claude.ai | |
+| Stack web | React + Vite + TypeScript + Tailwind + shadcn/ui, con MapLibre GL y Observable Plot | Completa el stack de abajo, que no fijaba framework. |
+| Idioma | Español, con selector a quechua e inglés | Objeción registrada: triplica el texto y el quechua sin validar es un riesgo. Quechua solo en el flujo del agricultor, marcado «por validar». |
+| Backlog | Linear, workspace NASA Space Apps Challenge | El MCP de Linear apunta a Quivo-Tech (verificado dos veces el 14-nov). Falta reautenticar; no se creó nada en Quivo-Tech. |
 
 ## Decisión vigente (2026-11-03, tarde)
 
@@ -190,6 +215,8 @@ Fechas = objetivo sugerido, no plazo oficial (salvo 13-nov y 14-nov).
 
 ## Plan en curso
 
+- 2026-11-14: [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. **Activo**
+  (estado en «Reanudación», arriba).
 - 2026-11-03: [plan-pendientes.md](plan-pendientes.md) — resolver pendientes uno a uno.
 
 ## Historial de decisiones
@@ -208,6 +235,6 @@ Fechas = objetivo sugerido, no plazo oficial (salvo 13-nov y 14-nov).
 
 ## Notas
 
-- La carpeta del proyecto **no es un repo git** todavía. Inicializarlo cuando arranque el
-  hackathon.
+- Repo git **local** desde el 2026-11-14 (`main` = estado previo al evento; trabajo en rama
+  `ui-ux-design`). Sin remoto por decisión del CTO.
 - `.playwright-mcp/` contiene la extracción cruda de los enunciados (`all.json`) del 2026-11-03.
