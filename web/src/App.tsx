@@ -1,6 +1,7 @@
 import { useRoute, type Route } from './router'
 import { AppShell } from './components/AppShell'
 import { EmptyState } from './components/states'
+import { ZonaProvider } from './data/zona'
 import { Tr } from './i18n/Tr'
 import { Calendario } from './pages/Calendario'
 import { Comparar } from './pages/Comparar'
@@ -15,6 +16,7 @@ const EMPTY_TITLE: Record<Exclude<Route, '/' | '/calendario' | '/comparar' | '/c
 export default function App() {
   const route = useRoute()
   return (
+    <ZonaProvider>
     <AppShell>
       {route === '/' ? <MisChakras />
         : route === '/comparar' ? <Comparar />
@@ -23,5 +25,6 @@ export default function App() {
         : route === '/styleguide' ? <Styleguide />
         : <EmptyState as="h1" titulo={<Tr k={EMPTY_TITLE[route]} />} />}
     </AppShell>
+    </ZonaProvider>
   )
 }

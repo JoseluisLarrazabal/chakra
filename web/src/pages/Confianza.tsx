@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import data from '@/fixtures/confianza.json'
+import { useZona } from '@/data/zona'
+import { cargarConfianza } from '@/data'
 import { UMBRAL_HUMEDO, UMBRAL_SECO, aciertosDeCada10, correlacion, errorTipico } from '@/lib/confianza'
 import type { FuenteNasa, RespuestaConfianza } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
@@ -9,8 +10,6 @@ import { Icon } from '@/components/Icon'
 import { EmptyState } from '@/components/states'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
-
-const resp = data as RespuestaConfianza
 
 type Serie = RespuestaConfianza['serie']
 
@@ -77,6 +76,7 @@ function Fila({ nombre, valor, detalle }: { nombre: string; valor: string; detal
 
 export function Confianza() {
   const { lang, t } = useI18n()
+  const resp = cargarConfianza(useZona().zonaId)
   const { fuenteValidacion: fuente, serie } = resp
   const lugar = lang === 'en' ? 'en' : 'es'
   const num = (v: number, d: number) => new Intl.NumberFormat(lugar, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v)

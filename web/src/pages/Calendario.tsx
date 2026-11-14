@@ -1,13 +1,12 @@
-import data from '@/fixtures/estrategias.json'
+import { useZona } from '@/data/zona'
+import { cargarEstrategias } from '@/data'
 import { MESES_ANIO, rangosDeMeses, segmentosAnio } from '@/lib/calendario'
-import type { Estrategia, RespuestaEstrategias } from '@/types'
+import type { Estrategia } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { Icon, type IconName } from '@/components/Icon'
 import { RiskBadge } from '@/components/RiskBadge'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
-
-const resp = data as RespuestaEstrategias
 
 /** Franja de riesgo: icono en su primer mes, patrón en todo el tramo. Decorativa (la lista cubre el dato). */
 function Franja({ col, fila, largo, clase, icono }: { col: number; fila: number; largo: number; clase: string; icono: IconName }) {
@@ -79,6 +78,7 @@ const LEYENDA: { k: string; clase: string; icono: IconName | null }[] = [
 ]
 
 export function Calendario() {
+  const resp = cargarEstrategias(useZona().zonaId)
   return (
     <>
       <h1 className="text-fs-3 font-extrabold"><Tr k="t.cal" /></h1>
