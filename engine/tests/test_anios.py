@@ -1,10 +1,9 @@
-import csv
 from collections import Counter
 from datetime import date, timedelta
-from pathlib import Path
 
 import pytest
 
+from datos import leer_serie
 from anios import anio_agricola, clasificar_anios, lluvia_por_anio
 
 
@@ -56,11 +55,6 @@ def test_menos_de_3_anios():
 
 
 def test_la_maica_real():
-    ruta = Path(__file__).parent.parent / "data" / "power_la_maica.csv"
-    with open(ruta, newline="") as fh:
-        filas = [{"fecha": date.fromisoformat(r["fecha"]),
-                  "PRECTOTCORR": float(r["PRECTOTCORR"]) if r["PRECTOTCORR"] else None}
-                 for r in csv.DictReader(fh)]
-    r = clasificar_anios(filas)
+    r = clasificar_anios(leer_serie("la_maica"))
     assert sorted(r) == list(range(2001, 2025))
     assert Counter(r.values()) == {"seco": 8, "normal": 8, "lluvioso": 8}

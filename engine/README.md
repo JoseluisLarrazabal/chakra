@@ -29,7 +29,7 @@ python descargar_power.py
 
 Un valor vacío significa dato faltante (-999 en POWER).
 
-Las 3 zonas caen en la misma celda de POWER (elevación 3126.04 m), así que sus series son idénticas.
+Las 3 zonas caen en la misma celda de POWER (elevación 3126.04 m), así que los CSV crudos son idénticos; `leer_serie` les corrige la temperatura por zona (ver «Correcciones a los datos de POWER»).
 
 Documentación de la API: https://power.larc.nasa.gov/docs/services/api/temporal/daily/
 
@@ -79,6 +79,23 @@ Datos de POWER: `ALLSKY_SFC_SW_DWN` se usa como Rs, `WS2M` como u2 y `RH2M` como
   El Ks evita secar el suelo más allá del punto de marchitez.
 - Al cambiar de cultivo cambia la ADT y se conserva la fracción de agua agotada (humedad uniforme).
 - Estado inicial: agotamiento 0 el primer día de la serie.
-- Sin corrección de temperatura por altitud: las series de POWER son de una celda de 3126 m y
-  las zonas están más abajo (otro issue).
+- Temperatura corregida por altitud con el gradiente estándar (ver «Correcciones a los datos de POWER»).
 - `simular` supone días consecutivos y exige que cada ciclo quede completo dentro de la serie.
+
+## Correcciones a los datos de POWER
+
+`datos.leer_serie(zona_id)` es la entrada del motor: lee el CSV, limpia la lluvia y corrige la
+temperatura. Las funciones no mutan las filas de entrada.
+
+- **Temperatura por altitud** (`corregir_temperatura`): a `T2M_MAX`, `T2M_MIN` y `T2M` se les suma
+  0.00649 °C/m × (3126.04 m − altitud de la zona). El gradiente es el de la troposfera estándar,
+  `T = 15.04 − 0.00649·h` (NASA Glenn, https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html).
+  La altitud de la celda sale de la API de POWER (`geometry.coordinates[2]` = 3126.04 m). Suma:
+  La Maica +3.71 °C, Distrito 9 +3.65 °C, Distrito 13 +1.57 °C.
+- **Lluvia no creíble** (`limpiar_lluvia`): `PRECTOTCORR` mayor a 100 mm/día pasa a 0. Son dos días
+  de la fuente, en época seca: 2020-06-04 (704.44 mm) y 2020-06-05 (108.69 mm); el siguiente
+  máximo en 25 años es 41.08 mm. `lluvia_descartada` los lista.
+
+Límites: en noches de helada el fondo del valle puede enfriarse más de lo que dice el gradiente
+(inversión térmica), así que la helada puede salir subestimada. Humedad, viento, radiación y
+lluvia no se corrigen: son iguales en las tres zonas.
