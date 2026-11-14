@@ -1,0 +1,78 @@
+- main [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e8]:
+        - button "📝Challenge Statements are now live!" [ref=f2e10]
+        - paragraph [ref=f2e14]:
+          - text: Review the full
+          - link "challenge statements" [ref=f2e15] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/2026/challenges/
+          - text: and join a
+          - link "team" [ref=f2e16] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/2026/find-a-team/
+          - text: "today.Reminder: Do not begin work on your projects until the hackathon begins."
+      - generic [ref=f2e18]:
+        - link [ref=f2e21] [cursor=pointer]:
+          - /url: /
+          - img "Space Apps Logo 2026 color" [ref=f2e22]
+        - navigation [ref=f2e24]:
+          - list [ref=f2e26]:
+            - listitem [ref=f2e27]:
+              - link "2025" [ref=f2e28] [cursor=pointer]:
+                - /url: /2025/
+            - listitem [ref=f2e29]:
+              - link "2024" [ref=f2e30] [cursor=pointer]:
+                - /url: /nasa-space-apps-2024/
+            - listitem [ref=f2e31]:
+              - link "2023" [ref=f2e32] [cursor=pointer]:
+                - /url: /2023/
+          - list [ref=f2e34]:
+            - listitem [ref=f2e35]:
+              - link "Participant FAQs" [ref=f2e36] [cursor=pointer]:
+                - /url: /resources/participant-faqs/
+            - listitem [ref=f2e37]:
+              - link "Participant Guides" [ref=f2e38] [cursor=pointer]:
+                - /url: /resources/
+          - button [ref=f2e39] [cursor=pointer]
+    - 'heading "Field Shift: Adapting Farms with NASA Data" [level=1] [ref=f2e50]'
+    - generic [ref=f2e59]:
+      - paragraph [ref=f2e67]:
+        - text: NASA Space Apps is funded by NASA's
+        - link "Science Mission Directorate" [ref=f2e68] [cursor=pointer]:
+          - /url: https://science.nasa.gov/
+        - text: through a contract with
+        - link "Booz Allen Hamilton" [ref=f2e69] [cursor=pointer]:
+          - /url: https://www.boozallen.com/
+        - text: ","
+        - link "Mindgrub" [ref=f2e70] [cursor=pointer]:
+          - /url: https://www.mindgrub.com/
+        - text: ", and"
+        - link "SecondMuse" [ref=f2e71] [cursor=pointer]:
+          - /url: https://www.secondmuse.com/
+        - text: .Copyright ©2026 NASA |
+        - link "Privacy Policy" [ref=f2e72] [cursor=pointer]:
+          - /url: https://www.nasa.gov/about/highlights/HP_Privacy.html
+        - text: "|"
+        - link "Legal" [ref=f2e73] [cursor=pointer]:
+          - /url: https://www.spaceappschallenge.org/legal/
+        - text: "|"
+        - link "Contact" [ref=f2e74] [cursor=pointer]:
+          - /url: https://www.spaceappschallenge.org/contact-us/
+        - text: "|"
+        - link "Resources" [ref=f2e75] [cursor=pointer]:
+          - /url: https://www.spaceappschallenge.org/resources/
+      - generic [ref=f2e77]:
+        - 'heading "Connect with #SpaceApps" [level=2] [ref=f2e78]'
+        - list [ref=f2e79]:
+          - listitem [ref=f2e80]:
+            - link [ref=f2e81] [cursor=pointer]:
+              - /url: https://www.facebook.com/spaceappschallenge
+          - listitem [ref=f2e84]:
+            - link [ref=f2e85] [cursor=pointer]:
+              - /url: https://www.twitter.com/spaceapps
+          - listitem [ref=f2e88]:
+            - link [ref=f2e89] [cursor=pointer]:
+              - /url: https://www.instagram.com/nasa_spaceapps
+          - listitem [ref=f2e92]:
+            - link [ref=f2e93] [cursor=pointer]:
+              - /url: https://www.youtube.com/nasaspaceappschallenge

@@ -1,0 +1,361 @@
+- generic [active] [ref=f28e1]:
+  - main [ref=f28e2]:
+    - generic [ref=f28e3]:
+      - generic [ref=f28e5]:
+        - generic [ref=f28e8]:
+          - button "📝Challenge Statements are now live!" [ref=f28e10]
+          - paragraph [ref=f28e14]:
+            - text: Review the full
+            - link "challenge statements" [ref=f28e15] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/challenges/
+            - text: and join a
+            - link "team" [ref=f28e16] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/find-a-team/
+            - text: "today.Reminder: Do not begin work on your projects until the hackathon begins."
+        - generic [ref=f28e18]:
+          - link [ref=f28e21] [cursor=pointer]:
+            - /url: /
+            - img "Space Apps Logo 2026 color" [ref=f28e22]
+          - navigation [ref=f28e24]:
+            - list [ref=f28e25]:
+              - listitem [ref=f28e26]:
+                - link "About Us" [ref=f28e27] [cursor=pointer]:
+                  - /url: /about/
+              - listitem [ref=f28e30]:
+                - link "Awards" [ref=f28e31] [cursor=pointer]:
+                  - /url: /awards/
+              - listitem [ref=f28e34]:
+                - button "Explore the Hackathon" [ref=f28e35] [cursor=pointer]
+              - listitem [ref=f28e38]:
+                - list [ref=f28e39]:
+                  - listitem [ref=f28e40]:
+                    - button "Login" [ref=f28e41] [cursor=pointer]
+                  - generic [ref=f28e42]: or
+                  - listitem [ref=f28e43]:
+                    - button "Sign Up" [ref=f28e44] [cursor=pointer]
+      - generic [ref=f28e47]:
+        - generic [ref=f28e57]:
+          - heading "Registration for the 2026 NASA Space Apps Challenge is open!" [level=2] [ref=f28e58]
+          - paragraph [ref=f28e59]: Be a part of the largest annual global hackathon on November 14-15, 2026.
+          - paragraph [ref=f28e60]:
+            - link "Register today!" [ref=f28e61] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/
+        - generic [ref=f28e65]:
+          - generic [ref=f28e69]:
+            - generic [ref=f28e70]:
+              - generic:
+                - img "NASA Logo"
+              - heading "In partnership with" [level=2] [ref=f28e71]
+            - generic [ref=f28e75]:
+              - generic [ref=f28e79]:
+                - link "The logo for the Angola National Space Programme Management Office are the letters GGPEN in blue with a satellite circling it.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Angola National Space Programme Management Office are the letters GGPEN in blue with a satellite circling it."
+              - generic [ref=f28e83]:
+                - link "CONAE":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "CONAE"
+              - generic [ref=f28e87]:
+                - link "Bahrain Space Agency Logo":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "Bahrain Space Agency Logo"
+              - generic [ref=f28e91]:
+                - link "Brazilian Space Agency logo":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "Brazilian Space Agency logo"
+              - generic [ref=f28e95]:
+                - link "Canada_2026 logo rectangular":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "Canada_2026 logo rectangular"
+              - generic [ref=f28e99]:
+                - link "The logo for the European Space Agency features a dark blue circular symbol with a small dot and the letter “e” inside, with the lowercase letters “esa” in matching dark blue to the right.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the European Space Agency features a dark blue circular symbol with a small dot and the letter “e” inside, with the lowercase letters “esa” in matching dark blue to the right."
+              - generic [ref=f28e103]:
+                - link "Indian Space Research Organization":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "Indian Space Research Organization"
+              - generic [ref=f28e107]:
+                - link "Italian Space Agency":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "Italian Space Agency"
+              - generic [ref=f28e111]:
+                - link "The logo for the Japan Space Agency features the stylized blue letters “JAXA,” with a sharp intersecting line forming an abstract star shape for the first “A.”":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Japan Space Agency features the stylized blue letters “JAXA,” with a sharp intersecting line forming an abstract star shape for the first “A.”"
+              - generic [ref=f28e115]:
+                - link "The logo for the South Korean Space Agency KASA has their letters with a red upward line for the top of the K culminating with a star over the first A.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the South Korean Space Agency KASA has their letters with a red upward line for the top of the K culminating with a star over the first A."
+              - generic [ref=f28e119]:
+                - link "NASRDA logo_transparent":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "NASRDA logo_transparent"
+              - generic [ref=f28e123]:
+                - link "The logo for the Paraguay Space Agency features a yellow star framed by red and blue branches, with the agency name written beside it.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Paraguay Space Agency features a yellow star framed by red and blue branches, with the agency name written beside it."
+              - generic [ref=f28e127]:
+                - link "The logo for the Senegalese Space Studies Agency features a shooting star above a black‑and‑white Earth, with the star’s green, yellow, and red striped tail streaking across a blue sky.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Senegalese Space Studies Agency features a shooting star above a black‑and‑white Earth, with the star’s green, yellow, and red striped tail streaking across a blue sky."
+              - generic [ref=f28e131]:
+                - link "The logo for the Spain Space Agency features the stylized blue letters “AEE” with curved extensions forming a sleek, aerodynamic shape, with the agency name written below.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Spain Space Agency features the stylized blue letters “AEE” with curved extensions forming a sleek, aerodynamic shape, with the agency name written below."
+              - generic [ref=f28e135]:
+                - link "The logo for the Turkish Space Agency features the bold red letters “TUA,” with the center of the “A” forming a white star, and the agency name written below.":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "The logo for the Turkish Space Agency features the bold red letters “TUA,” with the center of the “A” forming a white star, and the agency name written below."
+              - generic [ref=f28e139]:
+                - link "MBRSC LOGO":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "MBRSC LOGO"
+              - generic [ref=f28e143]:
+                - link "UKSA full_transparent logo":
+                  - /url: https://www.spaceappschallenge.org/2026/space-agency-partners/
+                  - generic:
+                    - generic:
+                      - generic:
+                        - img "UKSA full_transparent logo"
+          - generic [ref=f28e146]:
+            - img "rose-pattern" [ref=f28e148]
+            - generic [ref=f28e150]:
+              - generic [ref=f28e154]:
+                - heading "JOIN NASA SPACE APPS CHALLENGE NOVEMBER 14-15, 2026" [level=2] [ref=f28e155]
+                - paragraph [ref=f28e156]: The NASA Space Apps Challenge offers opportunities for anyone with an interest in space and science to address real-world challenges through our annual hackathon and global community. All ages, skill levels, and professional backgrounds are welcome. At NASA Space Apps, there's always space for one more!
+              - generic [ref=f28e161]:
+                - generic [ref=f28e163]:
+                  - img "Two women wearing NASA Space Apps Albuquerque shirts smile facing the camera in a lobby area." [ref=f28e165]
+                  - img "Three men are sitting at a long table with laptops while two men standing behind them looking at the screens and smiling during a NASA Space Apps Challenge Local Event." [ref=f28e167]
+                - generic [ref=f28e169]:
+                  - heading "Real-World Challenges" [level=3] [ref=f28e170]
+                  - paragraph [ref=f28e171]: The annual NASA Space Apps Challenge provides the opportunity to engage directly with NASA’s data, along with Space Agency Partner data. During the two-day hackathon, teams use this data to address challenges written by NASA Subject Matter Experts, featuring topics including storytelling, software development, astrophysics, space exploration, agriculture, and more.
+              - blockquote [ref=f28e176]:
+                - generic [ref=f28e177]: “I believe it is paramount to give the next generation of scientists, engineers, designers, and more from across the world a chance to contribute to NASA’s overall mission. The NASA Space Apps Challenge provides this opportunity by giving people – from all backgrounds and walks of life – a way to engage directly with NASA scientists and open data,” said Dr. Nicky Fox, Associate Administrator for NASA’s Science Mission Directorate.
+              - generic [ref=f28e182]:
+                - generic [ref=f28e184]:
+                  - img "Six people are gathered around a laptop on a desk looking at the screen during a NASA Space Apps Challenge Local Event." [ref=f28e186]
+                  - img "Six people are sitting in chairs around a rectangular table holding a conversation at a NASA Space Apps Challenge event." [ref=f28e188]
+                - generic [ref=f28e190]:
+                  - heading "Meet like-minded individuals" [level=3] [ref=f28e191]
+                  - paragraph [ref=f28e192]: When you participate in NASA Space Apps, you join a community that shares a desire to propel humanity forward through scientific and technological innovation.
+              - blockquote [ref=f28e197]:
+                - generic [ref=f28e198]: “The NASA Space Apps Challenge changed my perspective on NASA’s data. I realized there are so many different datasets, and we can use them to make solutions that matter here on Earth or even in space.” - Space Apps Participant
+          - generic [ref=f28e200]:
+            - generic [ref=f28e202]:
+              - heading "2025 NASA Space Apps Challenge Global Winners" [level=2] [ref=f28e203]
+              - paragraph [ref=f28e205]: Each year, thousands of teams submit projects that demonstrate collaboration, creativity, and address challenges we face on Earth and in space using NASA data. These projects undergo multiple rounds of judging to determine the 10 Global Winners, representing the most innovative projects submitted by participants.
+            - generic [ref=f28e207]:
+              - generic [ref=f28e208]:
+                - link [ref=f28e211] [cursor=pointer]:
+                  - /url: /2025/find-a-team/spacegenes/
+                  - generic [ref=f28e212]:
+                    - heading [level=3] [ref=f28e213]:
+                      - img "Award - Best Use of Science" [ref=f28e214]
+                      - text: Best Use of Science
+                    - img "spacegenes-blue-2025globalwinner" [ref=f28e215]
+                    - heading "SpaceGenes+" [level=2] [ref=f28e216]
+                    - paragraph [ref=f28e217]: "Local Event: Berlin, GermanyChallenge: Build a Space Biology Knowledge Engine"
+                - link [ref=f28e220] [cursor=pointer]:
+                  - /url: /2025/find-a-team/resonant-exoplanets/
+                  - generic [ref=f28e221]:
+                    - heading [level=3] [ref=f28e222]:
+                      - img "Award - Best Use of Data" [ref=f28e223]
+                      - text: Best Use of Data
+                    - img "Resonant Exoplanets-2025globalwinner" [ref=f28e224]
+                    - heading "Resonant Exoplanets" [level=2] [ref=f28e225]
+                    - paragraph [ref=f28e226]: "Local Event: Mountain View, CAChallenge: A World Away: Hunting for Exoplanets with AI"
+                - link [ref=f28e229] [cursor=pointer]:
+                  - /url: /2025/find-a-team/zumorroda-x/
+                  - generic [ref=f28e230]:
+                    - heading [level=3] [ref=f28e231]:
+                      - img "Award - Art & Technology" [ref=f28e232]
+                      - text: Art & Technology
+                    - img "zumorrodax-2025globalwinner" [ref=f28e233]
+                    - heading "Zumorroda-X" [level=2] [ref=f28e234]
+                    - paragraph [ref=f28e235]: "Local Event: Cairo, EgyptChallenge: NASA Farm Navigators: Using NASA Data Exploration in Agriculture"
+                - link [ref=f28e238] [cursor=pointer]:
+                  - /url: /2025/find-a-team/twisters/
+                  - generic [ref=f28e239]:
+                    - heading [level=3] [ref=f28e240]:
+                      - img "Award - Best Use of Technology" [ref=f28e241]
+                      - text: Best Use of Technology
+                    - img "twisters-2025globalwinner" [ref=f28e242]
+                    - heading "Twisters" [level=2] [ref=f28e243]
+                    - paragraph [ref=f28e244]: "Local Event: Monterrey, MexicoChallenge: Will It Rain On My Parade?"
+                - link [ref=f28e247] [cursor=pointer]:
+                  - /url: /2025/find-a-team/astro-sweepers-we-catch-what-space-leaves-behind/
+                  - generic [ref=f28e248]:
+                    - heading [level=3] [ref=f28e249]:
+                      - img "Award - Galactic Impact" [ref=f28e250]
+                      - text: Galactic Impact
+                    - img "astrosweepers-blue-2025globalwinner" [ref=f28e251]
+                    - heading "Astro Sweepers - We Catch What Space Leaves Behind" [level=2] [ref=f28e252]
+                    - paragraph [ref=f28e253]: "Local Event: Universal EventChallenge: Commercializing Low Earth Orbit (LEO)"
+                - link [ref=f28e256] [cursor=pointer]:
+                  - /url: /2025/find-a-team/pureflow2/
+                  - generic [ref=f28e257]:
+                    - heading [level=3] [ref=f28e258]:
+                      - img "Award - Best Mission Concept" [ref=f28e259]
+                      - text: Best Mission Concept
+                    - img "pureflow-2025globalwinner" [ref=f28e260]
+                    - heading "PureFlow" [level=2] [ref=f28e261]
+                    - paragraph [ref=f28e262]: "Local Event: Aracaju, BrazilChallenge: Your Home in Space: The Habitat Layout Creator"
+                - link [ref=f28e265] [cursor=pointer]:
+                  - /url: /2025/find-a-team/photonic-force/
+                  - generic [ref=f28e266]:
+                    - heading [level=3] [ref=f28e267]:
+                      - img "Award - Most Inspirational" [ref=f28e268]
+                      - text: Most Inspirational
+                    - img "Photonics Odyssey-2025globalwinner" [ref=f28e269]
+                    - heading "Photonics Odyssey" [level=2] [ref=f28e270]
+                    - paragraph [ref=f28e271]: "Local Event: Chennai, IndiaChallenge: Commercializing Low Earth Orbit (LEO)"
+                - link [ref=f28e274] [cursor=pointer]:
+                  - /url: /2025/find-a-team/hercode-space/
+                  - generic [ref=f28e275]:
+                    - heading [level=3] [ref=f28e276]:
+                      - img "Award - Best Use of Storytelling" [ref=f28e277]
+                      - text: Best Use of Storytelling
+                    - img "hercode space-2025globalwinner" [ref=f28e278]
+                    - heading "HerCode Space" [level=2] [ref=f28e279]
+                    - paragraph [ref=f28e280]: "Local Event: Universal EventChallenge: Stellar Stories: Space Weather Through the Eyes of Earthlings"
+                - link [ref=f28e283] [cursor=pointer]:
+                  - /url: /2025/find-a-team/gaialeo/
+                  - generic [ref=f28e284]:
+                    - heading [level=3] [ref=f28e285]:
+                      - img "Award - Global Connection" [ref=f28e286]
+                      - text: Global Connection
+                    - img "gaialeo-2025globalwinner" [ref=f28e287]
+                    - heading "Gaia+LEO" [level=2] [ref=f28e288]
+                    - paragraph [ref=f28e289]: "Local Event: Seattle, WAChallenge: Commercializing Low Earth Orbit (LEO)"
+                - link [ref=f28e292] [cursor=pointer]:
+                  - /url: /2025/find-a-team/watana-project/
+                  - generic [ref=f28e293]:
+                    - heading [level=3] [ref=f28e294]:
+                      - img "Award - Local Impact" [ref=f28e295]
+                      - text: Local Impact
+                    - img "quenaris-2025globalwinner" [ref=f28e296]
+                    - heading "QUEÑARIS" [level=2] [ref=f28e297]
+                    - paragraph [ref=f28e298]: "Local Event: Arequipa, PeruChallenge: BloomWatch: An Earth Observation Application for Global Flowering Phenology"
+              - generic [ref=f28e299]:
+                - button "Previous" [disabled]
+                - generic [ref=f28e300]: 1/4
+                - generic [ref=f28e301]:
+                  - generic [ref=f28e302] [cursor=pointer]
+                  - generic [ref=f28e303] [cursor=pointer]
+                  - generic [ref=f28e304] [cursor=pointer]
+                  - generic [ref=f28e305] [cursor=pointer]
+                - button "Next" [ref=f28e306] [cursor=pointer]
+          - generic [ref=f28e311]:
+            - img "binary" [ref=f28e313]
+            - generic [ref=f28e319]:
+              - heading "NASA SPACE APPS BY THE NUMBERS" [level=2] [ref=f28e320]
+              - paragraph [ref=f28e322]:
+                - text: Statistics are cumulative over the entire history of the NASA Space Apps Challenge.
+                - link "Click here" [ref=f28e323] [cursor=pointer]:
+                  - /url: https://www.spaceappschallenge.org/about/results-and-metrics/
+                - text: to see event-specific results and metrics.
+              - generic [ref=f28e324]:
+                - generic [ref=f28e325]:
+                  - heading "487k+" [level=3] [ref=f28e326]
+                  - heading "Registrations" [level=4] [ref=f28e327]
+                - generic [ref=f28e328]:
+                  - heading "3,400+" [level=3] [ref=f28e329]
+                  - heading "Local Events" [level=4] [ref=f28e330]
+                - generic [ref=f28e331]:
+                  - heading "190+" [level=3] [ref=f28e332]
+                  - heading "Countries / Territories" [level=4] [ref=f28e333]
+                - generic [ref=f28e334]:
+                  - heading "17" [level=3] [ref=f28e335]
+                  - heading "Space Agency Partners" [level=4] [ref=f28e336]
+      - generic [ref=f28e339]:
+        - paragraph [ref=f28e347]:
+          - text: NASA Space Apps is funded by NASA's
+          - link "Science Mission Directorate" [ref=f28e348] [cursor=pointer]:
+            - /url: https://science.nasa.gov/
+          - text: through a contract with
+          - link "Booz Allen Hamilton" [ref=f28e349] [cursor=pointer]:
+            - /url: https://www.boozallen.com/
+          - text: ","
+          - link "Mindgrub" [ref=f28e353] [cursor=pointer]:
+            - /url: https://www.mindgrub.com/
+          - text: ", and"
+          - link "SecondMuse" [ref=f28e354] [cursor=pointer]:
+            - /url: https://www.secondmuse.com/
+          - text: .Copyright ©2026 NASA |
+          - link "Privacy Policy" [ref=f28e355] [cursor=pointer]:
+            - /url: https://www.nasa.gov/about/highlights/HP_Privacy.html
+          - text: "|"
+          - link "Legal" [ref=f28e356] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/legal/
+          - text: "|"
+          - link "Contact" [ref=f28e357] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/contact-us/
+          - text: "|"
+          - link "Resources" [ref=f28e358] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/resources/
+        - generic [ref=f28e360]:
+          - 'heading "Connect with #SpaceApps" [level=2] [ref=f28e361]'
+          - list [ref=f28e362]:
+            - listitem [ref=f28e363]:
+              - link [ref=f28e364] [cursor=pointer]:
+                - /url: https://www.facebook.com/spaceappschallenge
+            - listitem [ref=f28e367]:
+              - link [ref=f28e368] [cursor=pointer]:
+                - /url: https://www.twitter.com/spaceapps
+            - listitem [ref=f28e371]:
+              - link [ref=f28e372] [cursor=pointer]:
+                - /url: https://www.instagram.com/nasa_spaceapps
+            - listitem [ref=f28e375]:
+              - link [ref=f28e376] [cursor=pointer]:
+                - /url: https://www.youtube.com/nasaspaceappschallenge
+  - alert [ref=f28e379]

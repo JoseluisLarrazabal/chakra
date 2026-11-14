@@ -1,0 +1,539 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e8]:
+          - button "📝Challenge Statements are now live!" [ref=f1e10]
+          - paragraph [ref=f1e14]:
+            - text: Review the full
+            - link "challenge statements" [ref=f1e15] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/challenges/
+            - text: and join a
+            - link "team" [ref=f1e16] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/find-a-team/
+            - text: "today.Reminder: Do not begin work on your projects until the hackathon begins."
+        - generic [ref=f1e18]:
+          - link [ref=f1e129] [cursor=pointer]:
+            - /url: /
+            - img "Space Apps Logo 2026 color" [ref=f1e130]
+          - navigation [ref=f1e20]:
+            - list [ref=f1e22]:
+              - listitem [ref=f1e23]:
+                - link "2025" [ref=f1e24] [cursor=pointer]:
+                  - /url: /2025/
+              - listitem [ref=f1e25]:
+                - link "2024" [ref=f1e26] [cursor=pointer]:
+                  - /url: /nasa-space-apps-2024/
+              - listitem [ref=f1e27]:
+                - link "2023" [ref=f1e28] [cursor=pointer]:
+                  - /url: /2023/
+            - list [ref=f1e30]:
+              - listitem [ref=f1e31]:
+                - link "Participant FAQs" [ref=f1e32] [cursor=pointer]:
+                  - /url: /resources/participant-faqs/
+              - listitem [ref=f1e33]:
+                - link "Participant Guides" [ref=f1e34] [cursor=pointer]:
+                  - /url: /resources/
+            - button [ref=f1e35] [cursor=pointer]
+      - generic [ref=f1e37]:
+        - list [ref=f1e40]:
+          - listitem [ref=f1e41]:
+            - link [ref=f1e42] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e45]:
+            - link "2026 NASA Space Apps Challenge" [ref=f1e46] [cursor=pointer]:
+              - /url: /2026/
+        - generic [ref=f1e51]:
+          - heading "2026 Challenges" [level=1] [ref=f1e52]
+          - paragraph [ref=f1e54]: Choose from 14 challenges for you and your team to address at this year's hackathon! You can use the search and filter features to quickly find a challenge that best matches your interests and skills.
+        - generic [ref=f1e56]:
+          - button [ref=f1e58] [cursor=pointer]
+          - generic [ref=f1e63]:
+            - generic [ref=f1e131]:
+              - generic [ref=f1e132]: Difficulty
+              - generic [ref=f1e133] [cursor=pointer]:
+                - checkbox "Beginner/Youth" [ref=f1e134]
+                - generic [ref=f1e135]: Beginner/Youth
+              - generic [ref=f1e136] [cursor=pointer]:
+                - checkbox "Intermediate" [ref=f1e137]
+                - generic [ref=f1e138]: Intermediate
+              - generic [ref=f1e139] [cursor=pointer]:
+                - checkbox "Advanced" [ref=f1e140]
+                - generic [ref=f1e141]: Advanced
+            - generic [ref=f1e142]:
+              - generic [ref=f1e143]: Subjects
+              - generic [ref=f1e144] [cursor=pointer]:
+                - checkbox "Agriculture" [ref=f1e145]
+                - generic [ref=f1e146]: Agriculture
+              - generic [ref=f1e147] [cursor=pointer]:
+                - checkbox "Animation" [ref=f1e148]
+                - generic [ref=f1e149]: Animation
+              - generic [ref=f1e150] [cursor=pointer]:
+                - checkbox "Artificial Intelligence & Machine Learning" [ref=f1e151]
+                - generic [ref=f1e152]: Artificial Intelligence & Machine Learning
+              - generic [ref=f1e153] [cursor=pointer]:
+                - checkbox "Arts & Multimedia" [ref=f1e154]
+                - generic [ref=f1e155]: Arts & Multimedia
+              - generic [ref=f1e156] [cursor=pointer]:
+                - checkbox "Astrophysics" [ref=f1e157]
+                - generic [ref=f1e158]: Astrophysics
+              - generic [ref=f1e159] [cursor=pointer]:
+                - checkbox "Business & Economics" [ref=f1e160]
+                - generic [ref=f1e161]: Business & Economics
+              - generic [ref=f1e162] [cursor=pointer]:
+                - checkbox "Coding" [ref=f1e163]
+                - generic [ref=f1e164]: Coding
+              - generic [ref=f1e165] [cursor=pointer]:
+                - checkbox "Data Analysis" [ref=f1e166]
+                - generic [ref=f1e167]: Data Analysis
+              - generic [ref=f1e168] [cursor=pointer]:
+                - checkbox "Data Management" [ref=f1e169]
+                - generic [ref=f1e170]: Data Management
+              - generic [ref=f1e171] [cursor=pointer]:
+                - checkbox "Data Visualization" [ref=f1e172]
+                - generic [ref=f1e173]: Data Visualization
+              - generic [ref=f1e174] [cursor=pointer]:
+                - checkbox "Design" [ref=f1e175]
+                - generic [ref=f1e176]: Design
+              - generic [ref=f1e177] [cursor=pointer]:
+                - checkbox "Disaster Response" [ref=f1e178]
+                - generic [ref=f1e179]: Disaster Response
+              - generic [ref=f1e180] [cursor=pointer]:
+                - checkbox "Earth Orbit" [ref=f1e181]
+                - generic [ref=f1e182]: Earth Orbit
+              - generic [ref=f1e183] [cursor=pointer]:
+                - checkbox "Earth Science" [ref=f1e184]
+                - generic [ref=f1e185]: Earth Science
+              - generic [ref=f1e186] [cursor=pointer]:
+                - checkbox "Education" [ref=f1e187]
+                - generic [ref=f1e188]: Education
+              - generic [ref=f1e189] [cursor=pointer]:
+                - checkbox "Ergonomics & Human Factors" [ref=f1e190]
+                - generic [ref=f1e191]: Ergonomics & Human Factors
+              - generic [ref=f1e192] [cursor=pointer]:
+                - checkbox "Extrasolar Objects" [ref=f1e193]
+                - generic [ref=f1e194]: Extrasolar Objects
+              - generic [ref=f1e195] [cursor=pointer]:
+                - checkbox "Flora & Fauna" [ref=f1e196]
+                - generic [ref=f1e197]: Flora & Fauna
+              - generic [ref=f1e198] [cursor=pointer]:
+                - checkbox "Forecasting" [ref=f1e199]
+                - generic [ref=f1e200]: Forecasting
+              - generic [ref=f1e201] [cursor=pointer]:
+                - checkbox "Games" [ref=f1e202]
+                - generic [ref=f1e203]: Games
+              - generic [ref=f1e204] [cursor=pointer]:
+                - checkbox "Graphic Design" [ref=f1e205]
+                - generic [ref=f1e206]: Graphic Design
+              - generic [ref=f1e207] [cursor=pointer]:
+                - checkbox "Habitats" [ref=f1e208]
+                - generic [ref=f1e209]: Habitats
+              - generic [ref=f1e210] [cursor=pointer]:
+                - checkbox "Hardware" [ref=f1e211]
+                - generic [ref=f1e212]: Hardware
+              - generic [ref=f1e213] [cursor=pointer]:
+                - checkbox "Human Exploration" [ref=f1e214]
+                - generic [ref=f1e215]: Human Exploration
+              - generic [ref=f1e216] [cursor=pointer]:
+                - checkbox "Manmade Satellites" [ref=f1e217]
+                - generic [ref=f1e218]: Manmade Satellites
+              - generic [ref=f1e219] [cursor=pointer]:
+                - checkbox "Mars" [ref=f1e220]
+                - generic [ref=f1e221]: Mars
+              - generic [ref=f1e222] [cursor=pointer]:
+                - checkbox "Moon" [ref=f1e223]
+                - generic [ref=f1e224]: Moon
+              - generic [ref=f1e225] [cursor=pointer]:
+                - checkbox "Planets & Moons" [ref=f1e226]
+                - generic [ref=f1e227]: Planets & Moons
+              - generic [ref=f1e228] [cursor=pointer]:
+                - checkbox "Pollution" [ref=f1e229]
+                - generic [ref=f1e230]: Pollution
+              - generic [ref=f1e231] [cursor=pointer]:
+                - checkbox "Satellites" [ref=f1e232]
+                - generic [ref=f1e233]: Satellites
+              - generic [ref=f1e234] [cursor=pointer]:
+                - checkbox "Software" [ref=f1e235]
+                - generic [ref=f1e236]: Software
+              - generic [ref=f1e237] [cursor=pointer]:
+                - checkbox "Space Exploration" [ref=f1e238]
+                - generic [ref=f1e239]: Space Exploration
+              - generic [ref=f1e240] [cursor=pointer]:
+                - checkbox "Space Weather" [ref=f1e241]
+                - generic [ref=f1e242]: Space Weather
+              - generic [ref=f1e243] [cursor=pointer]:
+                - checkbox "Statistics" [ref=f1e244]
+                - generic [ref=f1e245]: Statistics
+              - generic [ref=f1e246] [cursor=pointer]:
+                - checkbox "Storytelling" [ref=f1e247]
+                - generic [ref=f1e248]: Storytelling
+              - generic [ref=f1e249] [cursor=pointer]:
+                - checkbox "Sun" [ref=f1e250]
+                - generic [ref=f1e251]: Sun
+              - generic [ref=f1e252] [cursor=pointer]:
+                - checkbox "Videography/Photography" [ref=f1e253]
+                - generic [ref=f1e254]: Videography/Photography
+              - generic [ref=f1e255] [cursor=pointer]:
+                - checkbox "Virtual Reality" [ref=f1e256]
+                - generic [ref=f1e257]: Virtual Reality
+              - generic [ref=f1e258] [cursor=pointer]:
+                - checkbox "Waste & Resources" [ref=f1e259]
+                - generic [ref=f1e260]: Waste & Resources
+              - generic [ref=f1e261] [cursor=pointer]:
+                - checkbox "Weather" [ref=f1e262]
+                - generic [ref=f1e263]: Weather
+              - generic [ref=f1e264] [cursor=pointer]:
+                - checkbox "Web Development" [ref=f1e265]
+                - generic [ref=f1e266]: Web Development
+              - generic [ref=f1e267] [cursor=pointer]:
+                - checkbox "Writing & Communications" [ref=f1e268]
+                - generic [ref=f1e269]: Writing & Communications
+          - generic [ref=f1e64]:
+            - generic [ref=f1e270]:
+              - textbox "Search by challenge name" [ref=f1e271]
+              - button [ref=f1e272] [cursor=pointer]
+            - generic [ref=f1e66]:
+              - button [ref=f1e67] [cursor=pointer]
+              - button [ref=f1e70] [cursor=pointer]
+              - button [ref=f1e73] [cursor=pointer]
+          - paragraph [ref=f1e275]: Currently returning 14 challenges
+          - generic [ref=f1e276]:
+            - 'link "Three Mars rover designs positioned together on a rocky test terrain. Abandoned but not Forgotten: Storytelling about NASA''s Discarded Equipment on the Moon and Mars Event 2026 NASA Space Apps Challenge Difficulty Intermediate Beginner/Youth Subjects Astrophysics Planets & Moons Space Exploration Since the 1960s, NASA has left hardware across the solar system–on the Moon, on Mars, and in deep space. From rovers and instruments that completed their science missions to probes still traveling away from Earth this hardware varies widely in both its purpose and current level of functionality. Your challenge is to tell the story of some or all of this equipment that introduces school-age space enthusiasts to the hardware and the science it made possible." [ref=f1e277] [cursor=pointer]':
+              - /url: /2026/challenges/nasas-discarded-equipment-storytelling/
+              - generic [ref=f1e278]:
+                - img "Three Mars rover designs positioned together on a rocky test terrain." [ref=f1e279]
+                - generic [ref=f1e280]:
+                  - 'heading "Abandoned but not Forgotten: Storytelling about NASA''s Discarded Equipment on the Moon and Mars" [level=2] [ref=f1e281]'
+                  - generic [ref=f1e282]:
+                    - generic [ref=f1e283]:
+                      - heading "Event" [level=3] [ref=f1e284]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e285]:
+                      - heading "Difficulty" [level=3] [ref=f1e286]
+                      - generic [ref=f1e287]:
+                        - generic [ref=f1e288]: Intermediate
+                        - generic [ref=f1e289]: Beginner/Youth
+                    - generic [ref=f1e290]:
+                      - heading "Subjects" [level=3] [ref=f1e291]
+                      - generic [ref=f1e292]:
+                        - generic [ref=f1e293]: Astrophysics
+                        - generic [ref=f1e294]: Planets & Moons
+                        - generic [ref=f1e295]: Space Exploration
+                  - generic [ref=f1e296]: Since the 1960s, NASA has left hardware across the solar system–on the Moon, on Mars, and in deep space. From rovers and instruments that completed their science missions to probes still traveling away from Earth this hardware varies widely in both its purpose and current level of functionality. Your challenge is to tell the story of some or all of this equipment that introduces school-age space enthusiasts to the hardware and the science it made possible.
+            - link [ref=f1e297] [cursor=pointer]:
+              - /url: /2026/challenges/earth-system-trend-detective/
+              - generic [ref=f1e298]:
+                - img "Illustration of Earth with four quadrants showing different global data layers, including weather, precipitation, land surface, and atmospheric patterns." [ref=f1e299]
+                - generic [ref=f1e300]:
+                  - heading "Be An Earth System Trend Detective!" [level=2] [ref=f1e301]
+                  - generic [ref=f1e302]:
+                    - generic [ref=f1e303]:
+                      - heading "Event" [level=3] [ref=f1e304]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e305]:
+                      - heading "Difficulty" [level=3] [ref=f1e306]
+                      - generic [ref=f1e307]: Advanced
+                    - generic [ref=f1e309]:
+                      - heading "Subjects" [level=3] [ref=f1e310]
+                      - generic [ref=f1e311]:
+                        - generic [ref=f1e312]: Earth Science
+                        - generic [ref=f1e313]: Software
+                  - generic [ref=f1e314]: Change is always occurring in the Earth’s interconnected environmental system, and when it runs in a consistent direction – rising or falling, increasing or decreasing, thickening or thinning – measured variables reflect it. But a measured Earth science data variable can trend one way in one region and the opposite way in another, even when the same process drives both. The multitude of Earth science data variables makes it difficult to select variables that could indicate change, and to then perform an analysis on the selected variables. Your challenge is to create a tool that can select variables measured by Earth science missions or produced by Earth science models, visualize how they change over time, and determine what is changing, where it is changing, how much it is changing, and if these changes are what scientists call “significant.”
+            - link "NASA Astronaut Christina Koch looking out the window at Earth. Build a Junior Astronaut Mission Trainer Event 2026 NASA Space Apps Challenge Difficulty Intermediate Beginner/Youth Subjects Games Planets & Moons Software Space Exploration Sun Space-themed STEM content often oversimplifies the engineering trade-offs that define a real mission or presents them at a level too complex to hold a young learner's attention. Few tools make those trade-offs both tangible and fun. Your challenge is to design and build an interactive game or app that lets students run a lunar or Martian outpost, balancing competing demands like life support, radiation shielding, power, and food production, so they experience firsthand the decisions that determine whether a mission fails or succeeds." [ref=f1e315] [cursor=pointer]:
+              - /url: /2026/challenges/junior-astronaut-mission-trainer/
+              - generic [ref=f1e316]:
+                - img "NASA Astronaut Christina Koch looking out the window at Earth." [ref=f1e317]
+                - generic [ref=f1e318]:
+                  - heading "Build a Junior Astronaut Mission Trainer" [level=2] [ref=f1e319]
+                  - generic [ref=f1e320]:
+                    - generic [ref=f1e321]:
+                      - heading "Event" [level=3] [ref=f1e322]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e323]:
+                      - heading "Difficulty" [level=3] [ref=f1e324]
+                      - generic [ref=f1e325]:
+                        - generic [ref=f1e326]: Intermediate
+                        - generic [ref=f1e327]: Beginner/Youth
+                    - generic [ref=f1e328]:
+                      - heading "Subjects" [level=3] [ref=f1e329]
+                      - generic [ref=f1e330]:
+                        - generic [ref=f1e331]: Games
+                        - generic [ref=f1e332]: Planets & Moons
+                        - generic [ref=f1e333]: Software
+                        - generic [ref=f1e334]: Space Exploration
+                        - generic [ref=f1e335]: Sun
+                  - generic [ref=f1e336]: Space-themed STEM content often oversimplifies the engineering trade-offs that define a real mission or presents them at a level too complex to hold a young learner's attention. Few tools make those trade-offs both tangible and fun. Your challenge is to design and build an interactive game or app that lets students run a lunar or Martian outpost, balancing competing demands like life support, radiation shielding, power, and food production, so they experience firsthand the decisions that determine whether a mission fails or succeeds.
+            - link "An astronaut performs a leg exercise while health data displays on a nearby monitor, with Earth visible through the window behind them. Create Health Monitoring Software for Astronauts on Space Missions Event 2026 NASA Space Apps Challenge Difficulty Intermediate Subjects Human Exploration Software Space Exploration Long-duration missions expose astronauts to space radiation, isolation and confinement, altered gravity, and a hostile closed environment, which can bring immune changes, bone loss, cardiovascular events, and behavioral health problems. On long missions, astronauts carry much of the responsibility for spotting these changes in themselves. Your challenge is to build a health monitoring software that gathers health indicators and enables astronauts to evaluate and act on the status of their health." [ref=f1e337] [cursor=pointer]:
+              - /url: /2026/challenges/health-monitoring-software/
+              - generic [ref=f1e338]:
+                - img "An astronaut performs a leg exercise while health data displays on a nearby monitor, with Earth visible through the window behind them." [ref=f1e339]
+                - generic [ref=f1e340]:
+                  - heading "Create Health Monitoring Software for Astronauts on Space Missions" [level=2] [ref=f1e341]
+                  - generic [ref=f1e342]:
+                    - generic [ref=f1e343]:
+                      - heading "Event" [level=3] [ref=f1e344]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e345]:
+                      - heading "Difficulty" [level=3] [ref=f1e346]
+                      - generic [ref=f1e347]: Intermediate
+                    - generic [ref=f1e349]:
+                      - heading "Subjects" [level=3] [ref=f1e350]
+                      - generic [ref=f1e351]:
+                        - generic [ref=f1e352]: Human Exploration
+                        - generic [ref=f1e353]: Software
+                        - generic [ref=f1e354]: Space Exploration
+                  - generic [ref=f1e355]: Long-duration missions expose astronauts to space radiation, isolation and confinement, altered gravity, and a hostile closed environment, which can bring immune changes, bone loss, cardiovascular events, and behavioral health problems. On long missions, astronauts carry much of the responsibility for spotting these changes in themselves. Your challenge is to build a health monitoring software that gathers health indicators and enables astronauts to evaluate and act on the status of their health.
+            - link "NISAR satellite illustration showing Mount Rainier on Nov. 10, 2025, with L‑band SAR revealing the surface through clouds. Dancing with the SARs Event 2026 NASA Space Apps Challenge Difficulty Advanced Intermediate Subjects Earth Science Earth's surface is an endless dance of natural processes and human activities, but these changes are often difficult to visualize, understand, and communicate. From wetland loss to forest wildfires, earthquakes, farming activities, glacier movement, and more, Earth is in a constant waltz of surface changes. Your challenge is to build an interactive application that uses radar remote sensing data from the NASA-ISRO Synthetic Aperture Radar (NISAR) mission to track and visualize one or more types of surface change at locations around the world." [ref=f1e356] [cursor=pointer]:
+              - /url: /2026/challenges/dancing-with-the-sars/
+              - generic [ref=f1e357]:
+                - img "NISAR satellite illustration showing Mount Rainier on Nov. 10, 2025, with L‑band SAR revealing the surface through clouds." [ref=f1e358]
+                - generic [ref=f1e359]:
+                  - heading "Dancing with the SARs" [level=2] [ref=f1e360]
+                  - generic [ref=f1e361]:
+                    - generic [ref=f1e362]:
+                      - heading "Event" [level=3] [ref=f1e363]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e364]:
+                      - heading "Difficulty" [level=3] [ref=f1e365]
+                      - generic [ref=f1e366]:
+                        - generic [ref=f1e367]: Advanced
+                        - generic [ref=f1e368]: Intermediate
+                    - generic [ref=f1e369]:
+                      - heading "Subjects" [level=3] [ref=f1e370]
+                      - generic [ref=f1e371]: Earth Science
+                  - generic [ref=f1e373]: Earth's surface is an endless dance of natural processes and human activities, but these changes are often difficult to visualize, understand, and communicate. From wetland loss to forest wildfires, earthquakes, farming activities, glacier movement, and more, Earth is in a constant waltz of surface changes. Your challenge is to build an interactive application that uses radar remote sensing data from the NASA-ISRO Synthetic Aperture Radar (NISAR) mission to track and visualize one or more types of surface change at locations around the world.
+            - 'link "Nevada farmer Denise Moyle in her alfalfa fields. Field Shift: Adapting Farms with NASA Data Event 2026 NASA Space Apps Challenge Difficulty Advanced Intermediate Subjects Arts & Multimedia Earth Science Software Farmers around the world navigate shifting temperatures, changing rainfall patterns, water shortages, extreme weather, and declining soil health. These pressures make it difficult to choose crop rotations that protect fields, conserve water, and support long‑term resilience. Your challenge is to create a decision‑support tool that uses NASA Earth observations along with local soil information, crop characteristics, and farmer priorities to help farmers explore rotation strategies that could strengthen soil health and adapt their farms to changing conditions." [ref=f1e374] [cursor=pointer]':
+              - /url: /2026/challenges/adapting-farms-with-nasa-data/
+              - generic [ref=f1e375]:
+                - img "Nevada farmer Denise Moyle in her alfalfa fields." [ref=f1e376]
+                - generic [ref=f1e377]:
+                  - 'heading "Field Shift: Adapting Farms with NASA Data" [level=2] [ref=f1e378]'
+                  - generic [ref=f1e379]:
+                    - generic [ref=f1e380]:
+                      - heading "Event" [level=3] [ref=f1e381]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e382]:
+                      - heading "Difficulty" [level=3] [ref=f1e383]
+                      - generic [ref=f1e384]:
+                        - generic [ref=f1e385]: Advanced
+                        - generic [ref=f1e386]: Intermediate
+                    - generic [ref=f1e387]:
+                      - heading "Subjects" [level=3] [ref=f1e388]
+                      - generic [ref=f1e389]:
+                        - generic [ref=f1e390]: Arts & Multimedia
+                        - generic [ref=f1e391]: Earth Science
+                        - generic [ref=f1e392]: Software
+                  - generic [ref=f1e393]: Farmers around the world navigate shifting temperatures, changing rainfall patterns, water shortages, extreme weather, and declining soil health. These pressures make it difficult to choose crop rotations that protect fields, conserve water, and support long‑term resilience. Your challenge is to create a decision‑support tool that uses NASA Earth observations along with local soil information, crop characteristics, and farmer priorities to help farmers explore rotation strategies that could strengthen soil health and adapt their farms to changing conditions.
+            - 'link "Image of a flame burning one of the BASS tests on extinguishing burning fuels. Flame in Freefall: SI-Powered Fire Safety Insights from Microgravity Combustion Data Event 2026 NASA Space Apps Challenge Difficulty Advanced Intermediate Subjects Space Exploration For decades, NASA has studied how flames and fire behave in microgravity, gathering a trove of experimental data along the way. That knowledge matters more than ever as humans gear up to return to the Moon and press on to Mars, yet the volume of results makes them hard to find, compare, and understand. Your challenge is to create an interactive, super intelligence (SI) powered dashboard that summarizes, ranks, and interprets those findings to deliver fire safety insights for human space exploration." [ref=f1e394] [cursor=pointer]':
+              - /url: /2026/challenges/flame-in-freefall/
+              - generic [ref=f1e395]:
+                - img "Image of a flame burning one of the BASS tests on extinguishing burning fuels." [ref=f1e396]
+                - generic [ref=f1e397]:
+                  - 'heading "Flame in Freefall: SI-Powered Fire Safety Insights from Microgravity Combustion Data" [level=2] [ref=f1e398]'
+                  - generic [ref=f1e399]:
+                    - generic [ref=f1e400]:
+                      - heading "Event" [level=3] [ref=f1e401]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e402]:
+                      - heading "Difficulty" [level=3] [ref=f1e403]
+                      - generic [ref=f1e404]:
+                        - generic [ref=f1e405]: Advanced
+                        - generic [ref=f1e406]: Intermediate
+                    - generic [ref=f1e407]:
+                      - heading "Subjects" [level=3] [ref=f1e408]
+                      - generic [ref=f1e409]: Space Exploration
+                  - generic [ref=f1e411]: For decades, NASA has studied how flames and fire behave in microgravity, gathering a trove of experimental data along the way. That knowledge matters more than ever as humans gear up to return to the Moon and press on to Mars, yet the volume of results makes them hard to find, compare, and understand. Your challenge is to create an interactive, super intelligence (SI) powered dashboard that summarizes, ranks, and interprets those findings to deliver fire safety insights for human space exploration.
+            - link [ref=f1e412] [cursor=pointer]:
+              - /url: /2026/challenges/modis-and-viirs-hot-spots/
+              - generic [ref=f1e413]:
+                - img "15 - Harmonization of MODIS and VIIRS Hot Spots_4.3" [ref=f1e414]
+                - generic [ref=f1e415]:
+                  - heading "Harmonization of MODIS and VIIRS Hot Spots" [level=2] [ref=f1e416]
+                  - generic [ref=f1e417]:
+                    - generic [ref=f1e418]:
+                      - heading "Event" [level=3] [ref=f1e419]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e420]:
+                      - heading "Difficulty" [level=3] [ref=f1e421]
+                      - generic [ref=f1e422]:
+                        - generic [ref=f1e423]: Advanced
+                        - generic [ref=f1e424]: Intermediate
+                    - generic [ref=f1e425]:
+                      - heading "Subjects" [level=3] [ref=f1e426]
+                      - generic [ref=f1e427]:
+                        - generic [ref=f1e428]: Earth Science
+                        - generic [ref=f1e429]: Software
+                  - generic [ref=f1e430]: Understanding how burning activity is distributed across our planet over time, including wildfires and agricultural burns intense enough to be detected by satellite sensors, enables us to anticipate critical periods, guide monitoring efforts, and improve fire response. Satellites have tracked active fire hotspots for more than two decades, but the record is split across sensors whose data cannot be compared directly, leaving fire managers without a consistent picture of when and where burning has occurred. Your challenge is to build a web application that harmonizes these records into a burning activity calendar based on active fire hotspots, enabling early warning and emergency responders, scientists, and land managers to examine historical fire patterns, unusual conditions, and critical periods within a selected area of interest.
+            - link [ref=f1e431] [cursor=pointer]:
+              - /url: /2026/challenges/permanent-moon-base-locations-and-mars/
+              - generic [ref=f1e432]:
+                - img "A muted blue Earth with bright white clouds sets behind the cratered lunar surface." [ref=f1e433]
+                - generic [ref=f1e434]:
+                  - heading "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars" [level=2] [ref=f1e435]
+                  - generic [ref=f1e436]:
+                    - generic [ref=f1e437]:
+                      - heading "Event" [level=3] [ref=f1e438]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e439]:
+                      - heading "Difficulty" [level=3] [ref=f1e440]
+                      - generic [ref=f1e441]:
+                        - generic [ref=f1e442]: Advanced
+                        - generic [ref=f1e443]: Intermediate
+                        - generic [ref=f1e444]: Beginner/Youth
+                    - generic [ref=f1e445]:
+                      - heading "Subjects" [level=3] [ref=f1e446]
+                      - generic [ref=f1e447]:
+                        - generic [ref=f1e448]: Earth Science
+                        - generic [ref=f1e449]: Planets & Moons
+                        - generic [ref=f1e450]: Software
+                        - generic [ref=f1e451]: Space Exploration
+                  - generic [ref=f1e452]: Selecting future landing sites and lunar base locations depends on many factors, including topography, geology, environment, and available resources, to name a few. Places on Earth that have analogous characteristics to the Moon or Mars – the Atacama Desert, Haughton Crater, Death Valley – allow mission teams to test equipment and methods before they fly; however, such terrestrial analog sites are not entirely well characterized. Your challenge is to use open Earth, Moon, and Mars data from NASA and other space agencies to identify and characterize new terrestrial analogs for future bases or landing sites, drawing on deserts, polar regions, volcanic and arid terrains, caves, and other environments that share conditions with the lunar or Martian surface, then present your findings as a map, visualization, or other tool.
+            - link [ref=f1e453] [cursor=pointer]:
+              - /url: /2026/challenges/interplanetary-survival-guide-martian-map/
+              - generic [ref=f1e454]:
+                - img "NASA's Perseverance rover taking a selfie while exploring the Red Planet." [ref=f1e455]
+                - generic [ref=f1e456]:
+                  - 'heading "Interplanetary Survival Guide: Martian Map" [level=2] [ref=f1e457]'
+                  - generic [ref=f1e458]:
+                    - generic [ref=f1e459]:
+                      - heading "Event" [level=3] [ref=f1e460]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e461]:
+                      - heading "Difficulty" [level=3] [ref=f1e462]
+                      - generic [ref=f1e463]: Intermediate
+                    - generic [ref=f1e465]:
+                      - heading "Subjects" [level=3] [ref=f1e466]
+                      - generic [ref=f1e467]:
+                        - generic [ref=f1e468]: Human Exploration
+                        - generic [ref=f1e469]: Mars
+                        - generic [ref=f1e470]: Planets & Moons
+                        - generic [ref=f1e471]: Software
+                        - generic [ref=f1e472]: Space Exploration
+                  - generic [ref=f1e473]: NASA has explored Mars robotically for decades, studying its extreme environment, mapping its surface, and collecting many types of data. Far from home, the first astronauts to set foot on Mars will want the best map possible, with information on the details of their routes and destinations, updates on current conditions, and the data needed to complete their mission quickly and safely. Your challenge is to create a layered, integrated view of a location or route on the Martian surface that pulls together data from multiple NASA science missions and could help a human explorer plan and carry out a successful Marswalk while conducting new and exciting science along the way.
+            - link "10 - CLPS Lunar Landing Site Navigator Event 2026 NASA Space Apps Challenge Difficulty Advanced Intermediate Subjects Human Exploration Moon Software Space Exploration Missions to the Moon’s south pole face extreme lighting and communication constraints, and planning them takes careful coordination between science and engineering teams. Tools for determining Sun and Earth positions at candidate landing sites exist, but their complicated interfaces make it difficult to evaluate critical information with efficiency. Your challenge is to create an intuitive tool or application that lets mission planners, educators, and the public compare landing sites and dates quickly, visualizing Sun and Earth positions relative to the horizon to assess power generation potential and direct-to-Earth communication windows." [ref=f1e474] [cursor=pointer]:
+              - /url: /2026/challenges/lunar-landing-site-navigator/
+              - generic [ref=f1e475]:
+                - img "10 - CLPS" [ref=f1e476]
+                - generic [ref=f1e477]:
+                  - heading "Lunar Landing Site Navigator" [level=2] [ref=f1e478]
+                  - generic [ref=f1e479]:
+                    - generic [ref=f1e480]:
+                      - heading "Event" [level=3] [ref=f1e481]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e482]:
+                      - heading "Difficulty" [level=3] [ref=f1e483]
+                      - generic [ref=f1e484]:
+                        - generic [ref=f1e485]: Advanced
+                        - generic [ref=f1e486]: Intermediate
+                    - generic [ref=f1e487]:
+                      - heading "Subjects" [level=3] [ref=f1e488]
+                      - generic [ref=f1e489]:
+                        - generic [ref=f1e490]: Human Exploration
+                        - generic [ref=f1e491]: Moon
+                        - generic [ref=f1e492]: Software
+                        - generic [ref=f1e493]: Space Exploration
+                  - generic [ref=f1e494]: Missions to the Moon’s south pole face extreme lighting and communication constraints, and planning them takes careful coordination between science and engineering teams. Tools for determining Sun and Earth positions at candidate landing sites exist, but their complicated interfaces make it difficult to evaluate critical information with efficiency. Your challenge is to create an intuitive tool or application that lets mission planners, educators, and the public compare landing sites and dates quickly, visualizing Sun and Earth positions relative to the horizon to assess power generation potential and direct-to-Earth communication windows.
+            - link "Illustration of the SPHEREx spacecraft above Earth, set against a detailed cosmic background. Planet X and SPHEREx Event 2026 NASA Space Apps Challenge Difficulty Advanced Subjects Astrophysics Planets & Moons Software Since 2025, NASA’s SPHEREx mission has been mapping the entire sky every six months in 102 bands of near-infrared light, returning images of more than a billion objects. Comets, asteroids, stars, brown dwarfs, and even new planets reveal themselves by shifting position between images, but no one person can sift through all that data alone. Your challenge is to create a public-facing web tool to display images of the sky from SPHEREx mission, making it easy for anyone to quickly see how they change over time." [ref=f1e495] [cursor=pointer]:
+              - /url: /2026/challenges/planet-x-and-spherex/
+              - generic [ref=f1e496]:
+                - img "Illustration of the SPHEREx spacecraft above Earth, set against a detailed cosmic background." [ref=f1e497]
+                - generic [ref=f1e498]:
+                  - heading "Planet X and SPHEREx" [level=2] [ref=f1e499]
+                  - generic [ref=f1e500]:
+                    - generic [ref=f1e501]:
+                      - heading "Event" [level=3] [ref=f1e502]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e503]:
+                      - heading "Difficulty" [level=3] [ref=f1e504]
+                      - generic [ref=f1e505]: Advanced
+                    - generic [ref=f1e507]:
+                      - heading "Subjects" [level=3] [ref=f1e508]
+                      - generic [ref=f1e509]:
+                        - generic [ref=f1e510]: Astrophysics
+                        - generic [ref=f1e511]: Planets & Moons
+                        - generic [ref=f1e512]: Software
+                  - generic [ref=f1e513]: Since 2025, NASA’s SPHEREx mission has been mapping the entire sky every six months in 102 bands of near-infrared light, returning images of more than a billion objects. Comets, asteroids, stars, brown dwarfs, and even new planets reveal themselves by shifting position between images, but no one person can sift through all that data alone. Your challenge is to create a public-facing web tool to display images of the sky from SPHEREx mission, making it easy for anyone to quickly see how they change over time.
+            - link "An astronaut performs a spacewalk above Earth, holding a large circular equipment panel while attached to the spacecraft. Space Mission Design Game Event 2026 NASA Space Apps Challenge Difficulty Intermediate Beginner/Youth Subjects Games Designing a space mission requires careful consideration of competing demands, including mission objectives, spacecraft design, scientific instruments, launch vehicles, budgets, power, mass, communications, and orbital constraints. For students who rarely get to experiment with an entire mission from concept to operation, these trade-offs often remain abstract. Your challenge is to create an interactive game that allows participants to design, manage, and simulate a complete space mission while making engineering decisions, managing limited resources, and evaluating how each choice shapes the success of their mission." [ref=f1e514] [cursor=pointer]:
+              - /url: /2026/challenges/space-mission-design-game/
+              - generic [ref=f1e515]:
+                - img "An astronaut performs a spacewalk above Earth, holding a large circular equipment panel while attached to the spacecraft." [ref=f1e516]
+                - generic [ref=f1e517]:
+                  - heading "Space Mission Design Game" [level=2] [ref=f1e518]
+                  - generic [ref=f1e519]:
+                    - generic [ref=f1e520]:
+                      - heading "Event" [level=3] [ref=f1e521]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e522]:
+                      - heading "Difficulty" [level=3] [ref=f1e523]
+                      - generic [ref=f1e524]:
+                        - generic [ref=f1e525]: Intermediate
+                        - generic [ref=f1e526]: Beginner/Youth
+                    - generic [ref=f1e527]:
+                      - heading "Subjects" [level=3] [ref=f1e528]
+                      - generic [ref=f1e529]: Games
+                  - generic [ref=f1e531]: Designing a space mission requires careful consideration of competing demands, including mission objectives, spacecraft design, scientific instruments, launch vehicles, budgets, power, mass, communications, and orbital constraints. For students who rarely get to experiment with an entire mission from concept to operation, these trade-offs often remain abstract. Your challenge is to create an interactive game that allows participants to design, manage, and simulate a complete space mission while making engineering decisions, managing limited resources, and evaluating how each choice shapes the success of their mission.
+            - link "A person stands in Space for Earth, an immersive experience that is part of the Earth Information Center, surrounded by glowing digital projections of Earth and vibrant green foliage with flowing light patterns on the floor. The Earth Information Jukebox Event 2026 NASA Space Apps Challenge Difficulty Intermediate Beginner/Youth Subjects Arts & Multimedia Earth Science Software NASA’s Earth Information Center (EIC) produces stunning visualizations of our changing planet, but presenting Earth science through visualization alone limits who can reach it. We invite you to make this complex Earth science accessible, engaging, and multi-sensory by translating sight into sound. Your challenge is to build an \"Earth Jukebox\"—an interface, script, or application that pairs EIC visual frames with dynamic sonifications generated in real time." [ref=f1e532] [cursor=pointer]:
+              - /url: /2026/challenges/the-earth-information-jukebox/
+              - generic [ref=f1e533]:
+                - img "A person stands in Space for Earth, an immersive experience that is part of the Earth Information Center, surrounded by glowing digital projections of Earth and vibrant green foliage with flowing light patterns on the floor." [ref=f1e534]
+                - generic [ref=f1e535]:
+                  - heading "The Earth Information Jukebox" [level=2] [ref=f1e536]
+                  - generic [ref=f1e537]:
+                    - generic [ref=f1e538]:
+                      - heading "Event" [level=3] [ref=f1e539]
+                      - text: 2026 NASA Space Apps Challenge
+                    - generic [ref=f1e540]:
+                      - heading "Difficulty" [level=3] [ref=f1e541]
+                      - generic [ref=f1e542]:
+                        - generic [ref=f1e543]: Intermediate
+                        - generic [ref=f1e544]: Beginner/Youth
+                    - generic [ref=f1e545]:
+                      - heading "Subjects" [level=3] [ref=f1e546]
+                      - generic [ref=f1e547]:
+                        - generic [ref=f1e548]: Arts & Multimedia
+                        - generic [ref=f1e549]: Earth Science
+                        - generic [ref=f1e550]: Software
+                  - generic [ref=f1e551]: NASA’s Earth Information Center (EIC) produces stunning visualizations of our changing planet, but presenting Earth science through visualization alone limits who can reach it. We invite you to make this complex Earth science accessible, engaging, and multi-sensory by translating sight into sound. Your challenge is to build an "Earth Jukebox"—an interface, script, or application that pairs EIC visual frames with dynamic sonifications generated in real time.
+          - button [ref=f1e553] [cursor=pointer]
+      - generic [ref=f1e80]:
+        - paragraph [ref=f1e88]:
+          - text: NASA Space Apps is funded by NASA's
+          - link "Science Mission Directorate" [ref=f1e89] [cursor=pointer]:
+            - /url: https://science.nasa.gov/
+          - text: through a contract with
+          - link "Booz Allen Hamilton" [ref=f1e90] [cursor=pointer]:
+            - /url: https://www.boozallen.com/
+          - text: ","
+          - link "Mindgrub" [ref=f1e94] [cursor=pointer]:
+            - /url: https://www.mindgrub.com/
+          - text: ", and"
+          - link "SecondMuse" [ref=f1e98] [cursor=pointer]:
+            - /url: https://www.secondmuse.com/
+          - text: .Copyright ©2026 NASA |
+          - link "Privacy Policy" [ref=f1e102] [cursor=pointer]:
+            - /url: https://www.nasa.gov/about/highlights/HP_Privacy.html
+          - text: "|"
+          - link "Legal" [ref=f1e103] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/legal/
+          - text: "|"
+          - link "Contact" [ref=f1e104] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/contact-us/
+          - text: "|"
+          - link "Resources" [ref=f1e105] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/resources/
+        - generic [ref=f1e107]:
+          - 'heading "Connect with #SpaceApps" [level=2] [ref=f1e108]'
+          - list [ref=f1e109]:
+            - listitem [ref=f1e110]:
+              - link [ref=f1e111] [cursor=pointer]:
+                - /url: https://www.facebook.com/spaceappschallenge
+            - listitem [ref=f1e114]:
+              - link [ref=f1e115] [cursor=pointer]:
+                - /url: https://www.twitter.com/spaceapps
+            - listitem [ref=f1e118]:
+              - link [ref=f1e119] [cursor=pointer]:
+                - /url: https://www.instagram.com/nasa_spaceapps
+            - listitem [ref=f1e122]:
+              - link [ref=f1e123] [cursor=pointer]:
+                - /url: https://www.youtube.com/nasaspaceappschallenge
+  - alert [ref=f1e126]

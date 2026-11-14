@@ -1,0 +1,213 @@
+# Handoff — NASA Space Apps Cochabamba 2026
+
+Documento vivo. Última actualización: 2026-11-03 (vuelta al reto 03 por decisión del CTO).
+
+## Decisión vigente (2026-11-03, tarde)
+
+**Reto elegido:** 03 — Field Shift: Adapting Farms with NASA Data
+([README](../03-field-shift-adapting-farms-with-nasa-data/README.md) ·
+[investigación](../03-field-shift-adapting-farms-with-nasa-data/investigacion.md)).
+
+**Enfoque local:** sí, GAMC «Agrotecnología y Gestión del Agua para Agricultores» (Valles y zonas
+periurbanas: La Maica, Distrito 9, Distrito 13). Diseño funciona **solo con datos públicos**; lo
+GAMC (canales, parcelas) es extra.
+
+**Equipo:** 3 devs confirmados (CTO + 2). Máximo permitido: 6.
+
+**Idea (redefinida para 3 devs):** herramienta de apoyo a decisiones que compara **al menos 3
+rotaciones de cultivo** (incluida la que el agricultor ya usa) con un balance hídrico diario
+FAO-56 alimentado por datos NASA fusionados en una grilla común, con un **panel de validación**
+del modelo contra SMAP, y un módulo GAMC de riesgo hídrico 7–14 días + alertas a regantes por
+Telegram. Nombre: pendiente («Chakra» tiene reservas, ver Historial).
+
+### Cómo se llegó acá (registro honesto)
+
+- Mañana del 3-nov: re-evaluación con equipo 3+ devs y enunciados completos. Recomendación de
+  Claude: 04 (Validity defendible con números sin experto externo). El CTO eligió 04.
+- Tarde del 3-nov: el CTO preguntó si se podían hacer 03 y 04 a la vez. **No está permitido**
+  (FAQ oficial, ver Reglas). El CTO eligió **03**.
+- **Objeción registrada (Claude, una vez):** el 03 es más débil en Validity sin agrónomo y tiene
+  datos ráster más pesados. El CTO indicó que el agrónomo no es requisito. Se ejecuta el 03
+  completo; la mitigación de Validity está en el diseño de abajo.
+- Atenuante real: el propio enunciado pide que la herramienta **no reemplace** al experto y que
+  marque «risks that would need local review». Mostrar esos vacíos es parte del entregable, no
+  una debilidad escondida.
+
+## Enunciado oficial (resumen; completo en el README)
+
+- Herramienta de apoyo (app, modelo, mapa interactivo) con observaciones NASA + suelo local +
+  características de cultivos + **prioridades del agricultor** (agua, forraje, fijación de N,
+  erosión, materia orgánica, mercado).
+- Mostrar cuándo el campo queda **desnudo**, en qué estaciones el cultivo actual es más
+  **vulnerable**, y oportunidades de rotación (cortar plagas, bajar demanda de agua, infiltración,
+  ingreso extra).
+- **Comparar ≥3 estrategias, incluida la existente.** Por cada una: por qué se sugiere, qué
+  evidencia, beneficios, vacíos de información, riesgos que requieren revisión local.
+- Considerandos: técnicas SI/estadísticas, explicar incertidumbre, **armonizar resoluciones a una
+  grilla común**, mapas/timelines/sliders de escenario, lenguaje para agricultores sin formación
+  técnica.
+- Enfoque GAMC: DSS con SMAP + GPM IMERG + NASA POWER + pronóstico 7–14 días de fuentes abiertas;
+  balance hídrico y ET por cultivo local; **riesgo hídrico por parcela**; alertas a regantes y al
+  GAMC (canales, anegamiento).
+- **Resources oficiales: viernes 13-nov.**
+
+## Alcance del MVP (3 devs, ~30 h)
+
+1. **Cubo de datos fusionado (Python, al arrancar el evento):**
+   - AOI: valles de Cochabamba (Valle Central + Valle Alto), zonas GAMC La Maica, D9, D13.
+   - Grilla común 0,1° (resolución nativa de IMERG). POWER (0,5°) y SMAP (9 km) se remuestrean;
+     el DEM (30 m) se usa para corregir temperatura por elevación.
+   - Variables por celda-día: Tmax/Tmin, radiación, viento, humedad (POWER), lluvia (IMERG),
+     humedad de suelo (SMAP, 2015+), suelo (SoilGrids: textura → agua disponible TAW), elevación.
+   - Corrección de temperatura por elevación (−6,5 °C/km, declarado como supuesto).
+2. **Motor agroclimático (función pura en Python, compartida por web y bot):**
+   - ET0 **Penman-Monteith FAO-56** (POWER trae todo lo necesario); Hargreaves como cruce.
+   - ETc = Kc × ET0 con Kc por etapa de FAO-56 (tabla 12).
+   - **Balance diario** de la zona radicular (FAO-56 cap. 8): resuelve los veranillos que el paso
+     mensual escondía. Escorrentía: limitación declarada (CN como stretch).
+   - Climatología 2001–2025: probabilidad de helada por mes, de déficit hídrico, de lluvia extrema.
+   - **Componente SI explicable:** clustering de años (seco/normal/húmedo) sobre la serie de lluvia
+     y humedad; cada rotación se evalúa en los tres tipos de año → robustez, no un solo promedio.
+3. **Comparador de rotaciones (el corazón del enunciado):**
+   - El agricultor ingresa su rotación actual y sus prioridades (agua, ingreso, suelo).
+   - El motor puntúa la actual + ≥2 alternativas sobre: demanda vs oferta de agua, riesgo de
+     helada/calor por etapa, meses de suelo desnudo, fijación de N, cobertura/erosión, corte de
+     ciclo de plagas (reglas de familia botánica).
+   - **Tarjeta por estrategia:** por qué · evidencia (números del cubo) · beneficios · vacíos ·
+     «revisar con técnico local». Cada regla y cada parámetro de cultivo con **cita** (FAO-56,
+     FAO ECOCROP, guías INIAF/FAO; buscar y verificar en el evento).
+   - Cultivos: 6–8 del valle (p. ej. papa, maíz, haba, arveja, trigo, cebolla, alfalfa, tarwi) —
+     lista final según lo que se pueda citar.
+4. **Calendario visual:** año agrícola × cultivo con suelo desnudo, ventanas de helada y déficit.
+5. **Panel de validación (la respuesta a «¿por qué confiar?»):**
+   - Humedad modelada por el balance vs **SMAP** en años no usados para ajustar (correlación,
+     RMSE). Mismo espíritu de holdout que tenía el plan del 04.
+   - Lluvia POWER vs IMERG; efecto de la corrección por elevación.
+   - Límites a la vista: celda ≫ parcela (<1 ha), satélite ≠ estación.
+6. **Módulo GAMC:** riesgo hídrico por zona ahora + 7–14 días (Open-Meteo, fuente abierta
+   complementaria, declarada como no NASA) y alerta por **Telegram** a regantes cuando supera
+   umbral. Panel GAMC/canales como mock si no publican datos.
+
+**Stretch (en orden):** slider de escenario (lluvia −20 %, +1 °C) · explicación en lenguaje
+simple generada desde la salida estructurada (sin inventar números) · ECOSTRESS para estrés
+térmico · curva número para escorrentía · WhatsApp en hoja de ruta.
+**Descartado:** NDVI por parcela (MODIS 250 m no ve minifundios) · GEDI (biomasa forestal, no
+cultivos) · GRACE (resolución ~300 km, solo contexto) · ML de rendimiento (sin datos de verdad).
+
+## Stack (definido en papel; nada de código antes del 14-nov)
+
+- **Datos:** Python — `earthaccess` (Earthdata Login: IMERG, SMAP), `xarray`/`rioxarray`,
+  `numpy`/`scipy`/`scikit-learn` (clustering), API NASA POWER y SoilGrids REST (sin login,
+  verificados 8-oct). DEM: NASADEM/SRTM (vía Planetary Computer o OpenTopography — **no
+  verificado** cuál exige key). Salida: Parquet/JSON precalculado por celda.
+- **Motor + API:** Python (`FastAPI`) — el mismo motor sirve web y bot. Bot Telegram
+  (`python-telegram-bot`) en polling: corre desde una laptop en la demo.
+- **Web:** TypeScript + MapLibre GL + Observable Plot (calendario, curvas de balance).
+  El cubo histórico va precalculado → la demo no depende del wifi; solo el pronóstico es en vivo.
+- **Roles (a elegir entre los 3):**
+  - Dev 1 — datos y fusión: descarga/subset, grilla común, corrección por elevación, cubo.
+  - Dev 2 — motor y validación: FAO-56, balance diario, reglas con citas, clustering, panel de
+    validación vs SMAP, API.
+  - Dev 3 — producto: web (comparador, tarjetas, calendario, mapa), bot Telegram, pitch visual.
+  - Compartido: narrativa, citas agronómicas, QA, ensayo del pitch.
+
+## Diferenciadores
+
+- Validación cuantitativa del balance contra SMAP (pocos equipos validan algo).
+- Evaluación por tipo de año (seco/normal/húmedo) en vez de un promedio.
+- Corrección por elevación (celda POWER a 3 126 m vs valle ~2 550 m, ~3,7 °C de sesgo).
+- Tarjetas que dicen qué **no** sabemos y qué debe revisar un técnico (lo pide el enunciado).
+- Anclaje GAMC: zonas, regantes, canales, Telegram.
+
+## Datos (estado)
+
+| Fuente | Acceso | Estado |
+|---|---|---|
+| NASA POWER (diario, 0,5°) | API sin login | Verificado 8-oct |
+| SoilGrids (textura, 250 m) | REST sin login | Verificado 8-oct; devuelve null en zona urbana |
+| GPM IMERG (0,1°) | Earthdata Login | Documentado; volumen diario 25 años **no verificado** (usar subset espacial) |
+| SMAP L3/L4 (9 km, 2015+) | Earthdata Login | Documentado; volumen **no verificado**; plan B: GWETROOT de POWER |
+| DEM NASADEM/SRTM | Planetary Computer u OpenTopography | No verificado |
+| Open-Meteo (pronóstico 7–14 d) | Sin key | No verificado en 2026 |
+| Datos GAMC (canales, parcelas) | Sitio local | No publicados (3-nov) |
+| Límites de distritos | GAMC · OSM / GADM | No verificado |
+
+## Riesgos abiertos
+
+1. **Volumen/latencia de IMERG y SMAP vía Earthdata en el evento** → subset espacial al AOI,
+   IMERG mensual para climatología y diario solo para años de validación; plan B POWER
+   (PRECTOTCORR, GWETROOT). Primera tarea de Dev 1 a las 09:00 del 14.
+2. **Validity agronómica sin experto** → citas por regla/parámetro, «revisar con técnico» en cada
+   tarjeta, panel de validación numérico. Riesgo residual: un juez con base agronómica.
+3. **Escala:** celda 10 km vs parcela <1 ha → declarar que el riesgo es zonal; la «parcela» la
+   define el agricultor con su suelo/riego.
+4. **Alcance** (6 piezas para 30 h) → orden de corte: stretch → módulo GAMC en vivo (queda mock)
+   → clustering (queda promedio + seco/húmedo por percentil). Nunca cortar el comparador ni la
+   validación.
+5. Datos GAMC no publicados → OSM/GADM + mock declarado.
+
+## Reglas del evento a respetar
+
+- *«Teams are not allowed to begin working on the challenges prior to the hackathon.»* Antes del
+  14-nov: solo ideación, cuentas, equipo, entorno genérico. **Nada de código, pipelines ni datos
+  procesados específicos del reto.**
+- *«You may only be on one team and teams are only permitted to work on one challenge.»* Equipos
+  locales: mín. 1, máx. 6 miembros, todos en el mismo Local Event. Fuente:
+  https://www.spaceappschallenge.org/resources/participant-faqs/ (verificado 2026-11-03). **Hacer
+  03 y 04 a la vez no está permitido.**
+- Consulta enviada a la Local Lead el 2026-11-03. Esperando respuesta.
+
+## Próximos pasos
+
+- [x] Re-leer enunciado completo (14 README actualizados 2026-11-03).
+- [x] Re-evaluar reto con 3+ devs → 04 (mañana) → **03** (tarde, decisión del CTO).
+- [x] Escribir a Local Lead sobre reglas de trabajo previo (enviado 2026-11-03).
+- [x] Confirmar equipo: 3 devs.
+
+### Pendientes del CTO (los hace él; Claude no actúa en su nombre)
+
+Fechas = objetivo sugerido, no plazo oficial (salvo 13-nov y 14-nov).
+
+| # | Pendiente | Fecha objetivo | Notas |
+|---|---|---|---|
+| 1 | Revisar si el correo enviado a la Local Lead nombraba el 04; si es así, avisar que el equipo va por el 03 (enfoque agro+agua) | 4-nov | La pregunta de pedir el archivo FIRMS antes ya no aplica. Claude arma borrador si se pide. |
+| 2 | Nombres completos de los 3 para el registro | 5-nov | |
+| 3 | Registrar equipo: portal local + plataforma NASA, sede Cochabamba, reto 03 | 7-nov | Verificar cierre oficial del registro. |
+| 4 | Cuentas: Earthdata Login (al menos 1, ideal los 3) + bot Telegram (BotFather) + OpenTopography si hace falta | 10-nov | Crear cuentas no es trabajar el reto; no bajar ni procesar datos. FIRMS MAP_KEY ya no hace falta. |
+| 5 | (Opcional) Contacto con una asociación de regantes o un técnico agrícola para historia de usuario | 12-nov | No es requisito (decisión del CTO). |
+| 6 | Leer Resources oficiales del 03 + guía de juzgamiento (Claude puede extraerlos y ajustar handoff) | 13-nov | Fecha oficial de publicación. |
+| 7 | Decidir nombre del proyecto | 13-nov | |
+| 8 | Revisar la respuesta de la Local Lead | al llegar | |
+
+- [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7 · [ ] 8
+
+## Páginas compartidas
+
+- Resumen general: https://claude.ai/artifact/RTgEj7oSAQ8WmbrWxDPm67 (público con link)
+- Auditoría del diseño 03 original (1 dev): https://claude.ai/artifact/9y32C4rhgW8kP4vkzDtxaG
+  (público con link)
+- Plan para el equipo: https://claude.ai/artifact/4Y7E82HLF3NivZhrYaznHt (público con link; v2 = reto 03)
+
+## Plan en curso
+
+- 2026-11-03: [plan-pendientes.md](plan-pendientes.md) — resolver pendientes uno a uno.
+
+## Historial de decisiones
+
+- **2026-10-08 → 2026-11-03 (mañana): reto 03 «Chakra», diseño para 1 dev** — planificador de
+  rotación (A) + bot/alertas (B) sobre un motor único (Hargreaves + Kc FAO-56 + balance mensual),
+  simulador (C) stretch, vista por cuenca (D) mock, NDVI (E) descartado. La auditoría marcó: alcance
+  mayor que 1 dev, método de lluvia efectiva sin elegir, paso mensual esconde veranillos, nombre
+  «Chakra» choca con Chakra UI y se lee como término sánscrito. El rediseño de arriba resuelve
+  los tres primeros (3 devs, balance diario).
+- **2026-11-03 (mañana → tarde): reto 04 «con giro»** — calendario de quemas MODIS/VIIRS
+  armonizado para PN Tunari: FIRMS `*_SP`, grilla común + dedupe celda-día, calibración en solape
+  2012+ con banda bootstrap, holdout 2012–2019 / 2020–2025, Z-score robusto, web estática
+  DuckDB-WASM. Abandonado por decisión del CTO al confirmarse que no se pueden hacer dos retos.
+- Ranking original (1 dev): [ranking-fuente.md](ranking-fuente.md) / `ranking-dificultad.pdf`.
+
+## Notas
+
+- La carpeta del proyecto **no es un repo git** todavía. Inicializarlo cuando arranque el
+  hackathon.
+- `.playwright-mcp/` contiene la extracción cruda de los enunciados (`all.json`) del 2026-11-03.

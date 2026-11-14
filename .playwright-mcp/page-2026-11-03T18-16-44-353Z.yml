@@ -1,0 +1,97 @@
+- generic [active] [ref=f12e1]:
+  - main [ref=f12e2]:
+    - generic [ref=f12e3]:
+      - generic [ref=f12e5]:
+        - generic [ref=f12e8]:
+          - button "📝Challenge Statements are now live!" [ref=f12e10]
+          - paragraph [ref=f12e14]:
+            - text: Review the full
+            - link "challenge statements" [ref=f12e15] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/challenges/
+            - text: and join a
+            - link "team" [ref=f12e16] [cursor=pointer]:
+              - /url: https://www.spaceappschallenge.org/2026/find-a-team/
+            - text: "today.Reminder: Do not begin work on your projects until the hackathon begins."
+        - generic [ref=f12e18]:
+          - link [ref=f12e21] [cursor=pointer]:
+            - /url: /
+            - img "Space Apps Logo 2026 color" [ref=f12e22]
+          - navigation [ref=f12e24]:
+            - list [ref=f12e25]:
+              - listitem [ref=f12e26]:
+                - link "About Us" [ref=f12e27] [cursor=pointer]:
+                  - /url: /about/
+                - list [ref=f12e31]:
+                  - listitem [ref=f12e32]:
+                    - link "2025" [ref=f12e33] [cursor=pointer]:
+                      - /url: /2025/
+                  - listitem [ref=f12e34]:
+                    - link "2024" [ref=f12e35] [cursor=pointer]:
+                      - /url: /nasa-space-apps-2024/
+                  - listitem [ref=f12e36]:
+                    - link "2023" [ref=f12e37] [cursor=pointer]:
+                      - /url: /2023/
+              - listitem [ref=f12e38]:
+                - link "Awards" [ref=f12e39] [cursor=pointer]:
+                  - /url: /awards/
+              - listitem [ref=f12e42]:
+                - button "Explore the Hackathon" [ref=f12e43] [cursor=pointer]
+                - list [ref=f12e47]:
+                  - listitem [ref=f12e48]:
+                    - link "Participant FAQs" [ref=f12e49] [cursor=pointer]:
+                      - /url: /resources/participant-faqs/
+                  - listitem [ref=f12e50]:
+                    - link "Participant Guides" [ref=f12e51] [cursor=pointer]:
+                      - /url: /resources/
+              - listitem [ref=f12e52]:
+                - list [ref=f12e53]:
+                  - listitem [ref=f12e54]:
+                    - button "Login" [ref=f12e55] [cursor=pointer]
+                  - generic [ref=f12e56]: or
+                  - listitem [ref=f12e57]:
+                    - button "Sign Up" [ref=f12e58] [cursor=pointer]
+      - generic [ref=f12e65]:
+        - img "A muted blue Earth with bright white clouds sets behind the cratered lunar surface." [ref=f12e68]
+        - heading "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars" [level=1] [ref=f12e73]
+      - generic [ref=f12e82]:
+        - paragraph [ref=f12e90]:
+          - text: NASA Space Apps is funded by NASA's
+          - link "Science Mission Directorate" [ref=f12e91] [cursor=pointer]:
+            - /url: https://science.nasa.gov/
+          - text: through a contract with
+          - link "Booz Allen Hamilton" [ref=f12e92] [cursor=pointer]:
+            - /url: https://www.boozallen.com/
+          - text: ","
+          - link "Mindgrub" [ref=f12e93] [cursor=pointer]:
+            - /url: https://www.mindgrub.com/
+          - text: ", and"
+          - link "SecondMuse" [ref=f12e94] [cursor=pointer]:
+            - /url: https://www.secondmuse.com/
+          - text: .Copyright ©2026 NASA |
+          - link "Privacy Policy" [ref=f12e95] [cursor=pointer]:
+            - /url: https://www.nasa.gov/about/highlights/HP_Privacy.html
+          - text: "|"
+          - link "Legal" [ref=f12e96] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/legal/
+          - text: "|"
+          - link "Contact" [ref=f12e97] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/contact-us/
+          - text: "|"
+          - link "Resources" [ref=f12e98] [cursor=pointer]:
+            - /url: https://www.spaceappschallenge.org/resources/
+        - generic [ref=f12e100]:
+          - 'heading "Connect with #SpaceApps" [level=2] [ref=f12e101]'
+          - list [ref=f12e102]:
+            - listitem [ref=f12e103]:
+              - link [ref=f12e104] [cursor=pointer]:
+                - /url: https://www.facebook.com/spaceappschallenge
+            - listitem [ref=f12e107]:
+              - link [ref=f12e108] [cursor=pointer]:
+                - /url: https://www.twitter.com/spaceapps
+            - listitem [ref=f12e111]:
+              - link [ref=f12e112] [cursor=pointer]:
+                - /url: https://www.instagram.com/nasa_spaceapps
+            - listitem [ref=f12e115]:
+              - link [ref=f12e116] [cursor=pointer]:
+                - /url: https://www.youtube.com/nasaspaceappschallenge
+  - alert [ref=f12e119]
