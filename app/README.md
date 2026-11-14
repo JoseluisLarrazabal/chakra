@@ -14,3 +14,12 @@ Muestra la app web (`web/`) dentro de un `WebView`. No tiene pantallas propias.
 4. Escanea el QR con Expo Go.
 
 Si cambias `.env.local`, reinicia `expo start` (con `-c` si no lo toma).
+
+## APK (instalable en Android)
+Perfil `preview` de `eas.json`: genera un APK de distribución interna con `EXPO_PUBLIC_WEB_URL=https://chakra-wheat.vercel.app`. Hace falta una cuenta de Expo. Desde `app/`:
+
+1. `npx eas-cli login`
+2. `npx eas-cli init` (una sola vez; crea el proyecto en tu cuenta y escribe `extra.eas.projectId` en `app.json`, que se commitea)
+3. `npx eas-cli build --platform android --profile preview`
+
+Al terminar, el comando muestra un enlace al APK (también está en la página del build en expo.dev). Ábrelo en el celular, descarga e instala el APK (Android pedirá permitir instalar apps de esa fuente). Alternativa: `adb install archivo.apk` con el celular conectado por USB.
