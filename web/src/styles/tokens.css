@@ -1,0 +1,137 @@
+/* Tokens de CHAKRA. Fuente de verdad: docs/design/DESIGN.md. Solo tema claro (uso al sol). */
+:root {
+  color-scheme: light;
+
+  /* superficies */
+  --ground: #f7f5f0; /* fondo de pantalla: cálido (de A), decisión del CTO */
+  --surface: #ffffff;
+  /* tinta */
+  --ink: #14202b;
+  --ink-2: #3a4955;
+  /* marca */
+  --brand: #4a1942;
+  --brand-tint: #e9dde6;
+  --line: #5f6d7a;
+  --hair: #d3dae0;
+  /* riesgo */
+  --bajo-fg: #0b4f2c;
+  --bajo-bg: #e1f2e4;
+  --bajo-dot: #bfe0c6;
+  --bajo-solid: #17602f; /* verde: texto blanco encima (7,63:1) */
+  --medio-fg: #3a2a00;
+  --medio-bg: #ffe27a;
+  --medio-stripe: #f5c518;
+  --medio-solid: #f5c518; /* amarillo: texto --ink encima; necesita borde --medio-edge */
+  --medio-edge: #8a6a00;
+  --alto-fg: #ffffff;
+  --alto-bg: #8f1e13;
+  /* bandas de lluvia (falta de agua, helada) y foco */
+  --rain: #3f5666;
+  --focus: #0a5273;
+
+  /* tipografía */
+  --font-sans-stack: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono-stack: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace;
+  --fs-0: 1rem;
+  --fs-1: 1.125rem;
+  --fs-2: 1.25rem;
+  --fs-3: 1.5rem;
+  --fs-4: 2rem;
+  --fs-5: 2.75rem;
+  --lh: 1.45;
+
+  /* espaciado, radios, táctil */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 16px;
+  --tap: 44px;
+
+  /* variables de tema de shadcn/ui, mapeadas a los tokens */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-tint);
+  --secondary-foreground: var(--brand);
+  --muted: var(--ground);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--brand-tint);
+  --accent-foreground: var(--brand);
+  --destructive: var(--alto-bg);
+  --border: var(--hair);
+  --input: var(--line);
+  --ring: var(--focus);
+  --radius: var(--r-2);
+}
+
+/* Tailwind: los tokens pasan a utilidades (bg-ground, text-ink-2, rounded-r-3, text-fs-1...) */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-bajo-fg: var(--bajo-fg);
+  --color-bajo-bg: var(--bajo-bg);
+  --color-medio-fg: var(--medio-fg);
+  --color-medio-bg: var(--medio-bg);
+  --color-bajo-solid: var(--bajo-solid);
+  --color-medio-solid: var(--medio-solid);
+  --color-medio-edge: var(--medio-edge);
+  --color-alto-fg: var(--alto-fg);
+  --color-alto-bg: var(--alto-bg);
+  --color-rain: var(--rain);
+  --color-focus: var(--focus);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --text-fs-0: var(--fs-0);
+  --text-fs-1: var(--fs-1);
+  --text-fs-2: var(--fs-2);
+  --text-fs-3: var(--fs-3);
+  --text-fs-4: var(--fs-4);
+  --text-fs-5: var(--fs-5);
+
+  --radius-r-1: var(--r-1);
+  --radius-r-2: var(--r-2);
+  --radius-r-3: var(--r-3);
+  --radius-sm: var(--r-1);
+  --radius-md: var(--r-2);
+  --radius-lg: var(--r-3);
+
+  --spacing-tap: var(--tap);
+}

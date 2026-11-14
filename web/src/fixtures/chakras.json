@@ -1,0 +1,21 @@
+{
+  "zona": "La Maica",
+  "ultimoDato": "2026-11-13",
+  "esDatoDeEjemplo": true,
+  "filas": 3,
+  "columnas": 4,
+  "chakras": [
+    { "id": "c1", "numero": 1, "fila": 0, "columna": 0, "cultivo": "maiz", "etapaClave": "chk.etapa.siembra", "nivel": "alto", "motivo": "agua", "accionClave": "chk.do.agua.alto", "porQueClave": "chk.why.agua", "valor": 30, "fuentes": ["IMERG", "POWER"] },
+    { "id": "c2", "numero": 2, "fila": 0, "columna": 1, "cultivo": "papa", "etapaClave": "chk.etapa.brote", "nivel": "bajo", "motivo": "agua", "accionClave": "chk.do.agua.bajo", "porQueClave": "chk.why.agua", "fuentes": ["IMERG", "POWER"] },
+    { "id": "c3", "numero": 3, "fila": 0, "columna": 2, "cultivo": "haba", "etapaClave": "chk.etapa.flor", "nivel": "alto", "motivo": "helada", "accionClave": "chk.do.helada.alto", "porQueClave": "chk.why.helada", "fuentes": ["POWER"] },
+    { "id": "c4", "numero": 4, "fila": 0, "columna": 3, "cultivo": "arveja", "etapaClave": "chk.etapa.vaina", "nivel": "bajo", "motivo": "agua", "accionClave": "chk.do.agua.bajo", "porQueClave": "chk.why.agua", "fuentes": ["IMERG", "POWER"] },
+    { "id": "c5", "numero": 5, "fila": 1, "columna": 0, "cultivo": "maiz", "etapaClave": "chk.etapa.siembra", "nivel": "medio", "motivo": "agua", "accionClave": "chk.do.agua.medio", "porQueClave": "chk.why.agua", "valor": 15, "fuentes": ["IMERG", "POWER"] },
+    { "id": "c6", "numero": 6, "fila": 1, "columna": 1, "cultivo": "sin_cultivo", "etapaClave": "chk.etapa.descanso", "nivel": "medio", "motivo": "suelo", "accionClave": "chk.do.suelo.medio", "porQueClave": "chk.why.suelo", "fuentes": ["POWER"] },
+    { "id": "c7", "numero": 7, "fila": 1, "columna": 2, "cultivo": "papa", "etapaClave": "chk.etapa.brote", "nivel": "bajo", "motivo": "agua", "accionClave": "chk.do.agua.bajo", "porQueClave": "chk.why.agua", "fuentes": ["IMERG", "POWER"] },
+    { "id": "c8", "numero": 8, "fila": 1, "columna": 3, "cultivo": "haba", "etapaClave": "chk.etapa.vaina", "nivel": "bajo", "motivo": "helada", "accionClave": "chk.do.helada.bajo", "porQueClave": "chk.why.helada", "fuentes": ["POWER"] },
+    { "id": "c9", "numero": 9, "fila": 2, "columna": 0, "cultivo": "arveja", "etapaClave": "chk.etapa.flor", "nivel": "medio", "motivo": "helada", "accionClave": "chk.do.helada.medio", "porQueClave": "chk.why.helada", "fuentes": ["POWER"] },
+    { "id": "c10", "numero": 10, "fila": 2, "columna": 1, "cultivo": "sin_cultivo", "etapaClave": "chk.etapa.descanso", "nivel": "bajo", "motivo": "suelo", "accionClave": "chk.do.suelo.bajo", "porQueClave": "chk.why.suelo", "fuentes": ["POWER"] },
+    { "id": "c11", "numero": 11, "fila": 2, "columna": 2, "cultivo": "maiz", "etapaClave": "chk.etapa.brote", "nivel": "bajo", "motivo": "agua", "accionClave": "chk.do.agua.bajo", "porQueClave": "chk.why.agua", "fuentes": ["IMERG", "POWER"] },
+    { "id": "c12", "numero": 12, "fila": 2, "columna": 3, "cultivo": "papa", "etapaClave": "chk.etapa.brote", "nivel": "sin_dato", "motivo": "agua", "accionClave": "chk.do.sin", "porQueClave": "chk.why.sin", "fuentes": [] }
+  ]
+}

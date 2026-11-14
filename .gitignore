@@ -4,3 +4,5 @@ dist/
 .env.*
 *.log
 .DS_Store
+.playwright-mcp/page-2026-11-14*
+.playwright-mcp/console-2026-11-14*

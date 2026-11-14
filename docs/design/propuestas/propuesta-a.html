@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHAKRA Propuesta A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Direccion: "Papel de campo". Editorial, calida, plana. Titulares en serif de texto (Newsreader),
+   todo lo demas en Atkinson Hyperlegible. Sin sombras, sin degradados: separacion por lineas finas y patron. */
+:root{
+  /* --- Pagina (contrato artifact-design; cambia con el tema) --- */
+  --pg-bg:#E9E6DD; --pg-fg:#1D2A21; --pg-mute:#3A4739; --pg-line:#CBC6B6; --pg-panel:#F1EFE8;
+
+  /* --- Producto (siempre claro: uso al sol) --- */
+  --c-paper:#F7F5F0; --c-surface:#FFFFFF; --c-ink:#1D2A21; --c-ink-2:#3A4739; --c-line:#D9D4C6;
+  --c-water:#095069; --c-water-tint:#DCEBF1; --c-water-light:#A9D6E5;
+  --c-ok:#17562A; --c-ok-tint:#DDEBDD; --c-ok-line:#2E7D46;
+  --c-mid:#5F3B00; --c-mid-tint:#F6E7BF; --c-mid-line:#A8730A;
+  --c-hi:#7E1D0E; --c-hi-tint:#F3D6CF; --c-hi-line:#B3341F;
+  --c-maiz:#EBD9A0; --c-haba:#CFE3CC; --c-papa:#E3CDB5; --c-arveja:#D7E5B8;
+
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --t-body:1rem; --t-lead:1.25rem; --t-h3:1.5rem; --t-h2:2rem; --t-h1:2.75rem; --lh-body:1.55;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --r-1:4px; --r-2:8px; --r-device:28px; --tap:44px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg-bg:#14171A;--pg-fg:#E8E6DF;--pg-mute:#B4BBB0;--pg-line:#33393A;--pg-panel:#1B1F22;color-scheme:dark}}
+:root[data-theme="dark"]{--pg-bg:#14171A;--pg-fg:#E8E6DF;--pg-mute:#B4BBB0;--pg-line:#33393A;--pg-panel:#1B1F22;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg-bg);color:var(--pg-fg);font:400 var(--t-body)/var(--lh-body) var(--f-body);
+  padding-block:var(--s-6) var(--s-8);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s-8)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:var(--t-h1)} h2{font-size:var(--t-h2)} h3{font-size:var(--t-h3)}
+p{margin:0}
+.mute{color:var(--pg-mute)}
+section>header{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-5);max-width:65ch}
+.top{display:flex;flex-direction:column;gap:var(--s-3);max-width:70ch}
+:focus-visible{outline:3px solid var(--c-water);outline-offset:2px}
+.product :focus-visible{outline:3px solid var(--c-ink);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- Hoja de marca ---------- */
+.sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-5)}
+.panel{background:var(--c-paper);color:var(--c-ink);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-5);min-width:0}
+.panel h3{font-size:1.25rem;margin-bottom:var(--s-3)}
+.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-12{grid-column:span 12}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-8{grid-column:span 8}
+.wordmark{font-family:var(--f-display);font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1;color:var(--c-ink)}
+.wm-big{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
+.wm-big .wordmark{font-size:clamp(2.5rem,8vw,4.5rem)}
+.desc{margin-top:var(--s-3);max-width:46ch;color:var(--c-ink-2)}
+.marks{display:flex;align-items:flex-end;gap:var(--s-6);flex-wrap:wrap}
+.marks figure{margin:0;display:flex;flex-direction:column;gap:var(--s-2);align-items:flex-start}
+.marks figcaption{color:var(--c-ink-2)}
+.mk{color:var(--c-ink);--mk-dot:var(--c-water);display:block}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--c-ink);display:grid;place-items:center;color:var(--c-paper);--mk-dot:var(--c-water-light)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-3)}
+.sw{border:1px solid var(--c-line);border-radius:var(--r-2);overflow:hidden;background:var(--c-surface);display:flex;flex-direction:column;min-width:0}
+.sw .chip{height:64px;display:flex;align-items:flex-end;padding:var(--s-2);font-weight:700}
+.sw .meta{padding:var(--s-2) var(--s-3) var(--s-3);display:flex;flex-direction:column;gap:2px}
+.sw code{font-family:var(--f-body);font-weight:700}
+.sw small{font-size:1rem;color:var(--c-ink-2)}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
+.scale>div{display:flex;flex-direction:column;gap:var(--s-2)}
+.type-row{display:flex;flex-direction:column;gap:var(--s-1);padding-block:var(--s-3);border-top:1px solid var(--c-line)}
+.type-row:first-of-type{border-top:0;padding-top:0}
+.voice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.voice blockquote{margin:0;padding-left:var(--s-4);border-left:3px solid var(--c-water);font-family:var(--f-display);font-size:1.25rem;line-height:1.3;color:var(--c-ink)}
+.voice small{display:block;font-family:var(--f-body);font-size:1rem;color:var(--c-ink-2);margin-top:var(--s-2)}
+
+/* ---------- Riesgo: icono + palabra + patron ---------- */
+.risk{--rc:var(--c-ok-line);--rt:var(--c-ok-tint);--ri:var(--c-ok);display:inline-flex;align-items:center;gap:var(--s-2);min-height:32px;padding:2px 10px 2px 0;
+  border:2px solid var(--rc);background:var(--rt);color:var(--ri);font-weight:700;border-radius:var(--r-1);overflow:hidden;white-space:nowrap}
+.risk .sw-pt{align-self:stretch;width:14px;border-right:2px solid var(--rc);flex:none}
+.risk svg{flex:none}
+.r-medio{--rc:var(--c-mid-line);--rt:var(--c-mid-tint);--ri:var(--c-mid)}
+.r-alto{--rc:var(--c-hi-line);--rt:var(--c-hi-tint);--ri:var(--c-hi)}
+.r-bajo .sw-pt{background:var(--c-surface)}
+.r-medio .sw-pt{background:repeating-linear-gradient(45deg,var(--c-mid-line) 0 2px,var(--c-mid-tint) 2px 6px)}
+.r-alto .sw-pt{background:repeating-linear-gradient(45deg,var(--c-hi-line) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--c-hi-line) 0 2px,var(--c-hi-tint) 2px 5px)}
+.r-nodato{--rc:var(--c-ink-2);--rt:var(--c-surface);--ri:var(--c-ink);border-style:dashed;padding-left:10px}
+.pt-hatch{background:repeating-linear-gradient(45deg,var(--c-mid-line) 0 2px,var(--c-surface) 2px 7px)}
+.pt-dots{background-color:var(--c-surface);background-image:radial-gradient(var(--c-water) 1.6px,transparent 1.8px);background-size:8px 8px}
+.pt-vert{background:repeating-linear-gradient(90deg,var(--c-water) 0 2px,var(--c-water-tint) 2px 7px)}
+.legend-risk{display:flex;flex-direction:column;gap:var(--s-2)}
+.legend-risk .row{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.legend-risk .row span.t{color:var(--c-ink-2)}
+
+/* ---------- Escenarios ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:var(--s-6);align-items:start}
+.stage .note{display:flex;flex-direction:column;gap:var(--s-3);max-width:52ch}
+.stage .note ul{margin:0;padding-left:var(--s-5);display:flex;flex-direction:column;gap:var(--s-2)}
+.devnote{border-top:1px solid var(--pg-line);padding-top:var(--s-3);color:var(--pg-mute)}
+
+/* ---------- Marco de telefono ---------- */
+.phone{width:min(390px,100%);background:var(--c-ink);border-radius:var(--r-device);padding:10px;justify-self:end}
+.product{background:var(--c-paper);color:var(--c-ink);font:400 1rem/1.5 var(--f-body)}
+.phone .product{border-radius:calc(var(--r-device) - 10px);overflow:hidden;display:flex;flex-direction:column;min-height:640px}
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--c-line)}
+.brandline{display:flex;align-items:center;gap:var(--s-2)}
+.brandline .wordmark{font-size:1.25rem}
+.lang{display:inline-flex;border:1px solid var(--c-ink);border-radius:var(--r-1);overflow:hidden}
+.lang button{min-width:var(--tap);min-height:var(--tap);border:0;border-left:1px solid var(--c-ink);background:var(--c-surface);color:var(--c-ink);font-weight:700;padding:0 var(--s-2)}
+.lang button:first-child{border-left:0}
+.lang button[aria-pressed="true"]{background:var(--c-ink);color:var(--c-paper)}
+.app-body{padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-4);flex:1}
+.fb{border-bottom:2px dotted var(--c-ink-2)}
+.banner-qu{padding:var(--s-3);border:2px dashed var(--c-ink-2);border-radius:var(--r-1);background:var(--c-surface);color:var(--c-ink)}
+.meta-line{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);align-items:center;color:var(--c-ink-2)}
+.tag-ex{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:2px solid var(--c-ink);border-radius:var(--r-1);font-weight:700;color:var(--c-ink);background:var(--c-surface)}
+.lead{font-family:var(--f-display);font-size:1.5rem;line-height:1.15;letter-spacing:-.01em;font-weight:600}
+.sub{color:var(--c-ink-2)}
+.field{display:flex;flex-direction:column;gap:var(--s-2)}
+.field>span{font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--c-ink);border-radius:var(--r-1);overflow:hidden}
+.seg button{min-height:var(--tap);border:0;border-left:1px solid var(--c-ink);background:var(--c-surface);color:var(--c-ink);padding:var(--s-1) var(--s-2);font-weight:700;line-height:1.2}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--c-ink);color:var(--c-paper)}
+.notice{padding:var(--s-3);background:var(--c-water-tint);border-radius:var(--r-1);color:var(--c-ink)}
+.cards{display:flex;flex-direction:column;gap:var(--s-4)}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
+.card.reco{border:2px solid var(--c-ink)}
+.card .kicker{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;font-weight:700;color:var(--c-ink-2)}
+.card .kicker .pill{background:var(--c-ink);color:var(--c-paper);border-radius:var(--r-1);padding:0 10px;min-height:28px;display:inline-flex;align-items:center}
+.card h3{font-size:1.25rem;line-height:1.2}
+.crops{color:var(--c-ink-2)}
+.inds{display:flex;flex-direction:column}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-3);align-items:center;padding-block:var(--s-2);border-top:1px solid var(--c-line);min-height:var(--tap)}
+.ind .nm{display:flex;align-items:center;gap:var(--s-2);font-weight:700;min-width:0;flex-wrap:wrap}
+.ind .val{grid-column:1 / -1;color:var(--c-ink-2)}
+.term{background:none;border:0;border-bottom:2px dotted var(--c-ink);padding:0;min-height:var(--tap);display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--c-ink)}
+.help{grid-column:1 / -1;padding:var(--s-2) var(--s-3);background:var(--c-water-tint);border-radius:var(--r-1);color:var(--c-ink)}
+.more{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);width:100%;padding:0 var(--s-3);background:var(--c-paper);border:1px solid var(--c-ink);border-radius:var(--r-1);font-weight:700;color:var(--c-ink)}
+.more svg{transition:transform .2s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.det{display:flex;flex-direction:column;gap:var(--s-3)}
+.det h4{margin:0 0 2px;font-size:1rem;font-weight:700}
+.det section{padding-top:var(--s-3);border-top:1px solid var(--c-line)}
+.det p{color:var(--c-ink)}
+.tech{display:flex;gap:var(--s-2);align-items:flex-start;padding:var(--s-3);border:2px solid var(--c-ink);border-radius:var(--r-1)}
+.foot{border-top:1px solid var(--c-line);padding:var(--s-3) var(--s-4);display:flex;flex-direction:column;gap:var(--s-2);color:var(--c-ink-2);background:var(--c-paper)}
+.status{padding:var(--s-2) var(--s-4);background:var(--c-ink);color:var(--c-paper)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--c-ink);background:var(--c-surface)}
+.tabs button{min-height:60px;border:0;border-left:1px solid var(--c-line);background:transparent;color:var(--c-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:var(--s-1) 2px;font-size:1rem;line-height:1.1;min-width:0}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-current="page"]{background:var(--c-ink);color:var(--c-paper);font-weight:700}
+
+/* ---------- Calendario ---------- */
+.cal{display:flex;flex-direction:column;gap:var(--s-4)}
+.months,.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.months span{text-align:center;font-weight:700;color:var(--c-ink-2)}
+.track{position:relative;min-height:44px;background-image:linear-gradient(to right,var(--c-line) 1px,transparent 1px);background-size:calc(100%/12) 100%;border-right:1px solid var(--c-line);align-items:stretch}
+.band{min-height:28px}
+.bar{display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--c-ink);border-radius:var(--r-1);min-width:0;overflow:hidden;white-space:nowrap;color:var(--c-ink);margin:2px 1px}
+.bar.maiz{background:var(--c-maiz)}.bar.haba{background:var(--c-haba)}.bar.papa{background:var(--c-papa)}.bar.arveja{background:var(--c-arveja)}
+.bar.bare{background:var(--c-surface);border-style:dashed;border-color:var(--c-ink-2)}
+.bar.frost{border-color:var(--c-mid-line);margin:1px}
+.bar.water{border-color:var(--c-water);margin:1px}
+.bar.rain{border-color:var(--c-water);margin:1px}
+.rot{display:flex;flex-direction:column;gap:var(--s-2);padding-top:var(--s-3);border-top:1px solid var(--c-line)}
+.rot h3{font-family:var(--f-body);font-size:1rem;font-weight:700;letter-spacing:0;line-height:1.3}
+.bare-cap{display:flex;align-items:center;gap:var(--s-2);color:var(--c-ink);font-weight:700}
+.bandlab{display:flex;align-items:center;gap:var(--s-2);font-weight:700;margin-top:var(--s-1)}
+.bands{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-3);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2)}
+
+/* ---------- Escritorio ---------- */
+.deskscroll{overflow-x:auto;border-radius:var(--r-2);border:1px solid var(--pg-line)}
+.desk{min-width:980px;display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--c-paper);color:var(--c-ink);font:400 1rem/1.5 var(--f-body)}
+.desk-bar{grid-column:1 / -1;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-4);background:var(--c-ink);color:var(--c-paper)}
+.desk-bar i{width:12px;height:12px;border-radius:50%;background:var(--c-paper);opacity:.35;display:inline-block}
+.desk-bar span.url{margin-left:var(--s-3);padding:2px 12px;background:#2d3b31;border-radius:var(--r-1)}
+.side{border-right:1px solid var(--c-line);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-4);background:var(--c-surface)}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-1)}
+.side li a{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-3);border-radius:var(--r-1);color:var(--c-ink);text-decoration:none;font-weight:400}
+.side li a[aria-current="page"]{background:var(--c-ink);color:var(--c-paper);font-weight:700}
+.dmain{padding:var(--s-5);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s-5)}
+.dmain .full{grid-column:1 / -1}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);flex-wrap:wrap}
+.dhead h3{font-size:2rem;max-width:22ch}
+.col{display:flex;flex-direction:column;gap:var(--s-4);min-width:0}
+.box{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-4);min-width:0}
+.box h4{margin:0 0 var(--s-3);font-size:1.0625rem}
+.maplegend{display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-3);align-items:center}
+.alerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.alerts li{display:flex;flex-direction:column;gap:var(--s-2);padding-block:var(--s-3);border-top:1px solid var(--c-line)}
+.alerts li:first-child{border-top:0;padding-top:0}
+.alerts .h{display:flex;gap:var(--s-2);justify-content:space-between;align-items:center;flex-wrap:wrap}
+.alerts b{font-size:1.0625rem}
+.btn{min-height:var(--tap);padding:0 var(--s-4);background:var(--c-water);color:#fff;border:0;border-radius:var(--r-1);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:var(--c-ink-2)}
+.sent{display:inline-flex;align-items:center;gap:6px;color:var(--c-ink-2);font-weight:700}
+.chat{background:var(--c-water-tint);border-radius:var(--r-2);padding:var(--s-4);display:flex;gap:var(--s-3);align-items:flex-end}
+.chat .avatar{width:44px;height:44px;flex:none}
+.bubble{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2) var(--r-2) var(--r-2) 2px;padding:var(--s-3) var(--s-4);display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+.bubble b{color:var(--c-ink)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:var(--s-2) var(--s-2) var(--s-2) 0;border-top:1px solid var(--c-line);vertical-align:middle}
+.tbl thead th{border-top:0;color:var(--c-ink-2);font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.tbl th,.tbl td{padding-right:var(--s-1)}
+.tbl .risk{gap:4px;padding-right:6px}
+[hidden]{display:none !important}
+.chart svg{display:block;width:100%;height:auto;max-width:100%}
+.chart text{font-family:var(--f-body);fill:var(--c-ink);font-size:16px}
+.chart .ax{fill:var(--c-ink-2)}
+.chart rect.b{fill:transparent}
+.chart rect.b:hover,.chart rect.b:focus{fill:rgba(29,42,33,.14);outline:2px solid var(--c-ink)}
+.readout{min-height:1.5em;color:var(--c-ink-2)}
+details.alt summary{min-height:var(--tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
+
+/* ---------- Tokens ---------- */
+.tok{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5)}
+pre{margin:0;padding:var(--s-4);background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:var(--r-2);overflow-x:auto;font:400 1rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--pg-fg)}
+.idea{max-width:70ch;display:flex;flex-direction:column;gap:var(--s-2);padding-left:var(--s-5);margin:0}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .phone{justify-self:center}
+  .span-7,.span-5,.span-6,.span-4,.span-8{grid-column:span 12}
+  .voice,.scale{grid-template-columns:minmax(0,1fr)}
+  :root{--t-h1:2.1rem;--t-h2:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Sprite de iconos: un solo set, trazo 2, extremos redondeados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="chakra-mark" viewBox="0 0 32 32">
+      <circle class="mk-dot" cx="23" cy="7" r="4.5" fill="var(--mk-dot,#095069)"/>
+      <rect x="4" y="11" width="10" height="5" rx="1" fill="currentColor"/>
+      <rect x="4" y="18" width="18" height="5" rx="1" fill="currentColor"/>
+      <rect x="4" y="25" width="25" height="5" rx="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.5 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0c0-3 2.5-6 6-10.2z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></symbol>
+    <symbol id="i-soil" viewBox="0 0 24 24"><path d="M3 8h18M3 14h18M3 20h18" stroke-dasharray="3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></symbol>
+    <symbol id="i-tri" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-oct" viewBox="0 0 24 24"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M12 7.5v6M12 16.5h.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17.5h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
+    <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4L3 11l7 2.5L12.5 21zM10 13.5L21 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.2A3.4 3.4 0 0 1 17 18zM9 21l1-2M13 21l1-2"/></symbol>
+  </defs>
+</svg>
+<style>.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}</style>
+
+<div class="wrap">
+
+<header class="top">
+  <h1>CHAKRA, propuesta A: papel de campo</h1>
+  <p class="mute">Dirección editorial, cálida y plana, hecha con el skill minimalist-ui. Todo el contenido es dato de ejemplo. Los marcos del producto van en tema claro; esta página sigue el tema de su dispositivo.</p>
+</header>
+
+<!-- ========== 1. HOJA DE MARCA ========== -->
+<section id="marca" aria-labelledby="h-marca">
+  <header><h2 id="h-marca">Hoja de marca</h2></header>
+  <div class="sheet product">
+    <div class="panel span-7">
+      <h3>Wordmark y descriptor</h3>
+      <div class="wm-big">
+        <svg class="mk" width="72" height="72" role="img" aria-label="Símbolo CHAKRA"><use href="#chakra-mark"/></svg>
+        <span class="wordmark">Chakra</span>
+      </div>
+      <p class="desc">CHAKRA · rotaciones de cultivo con datos de la NASA</p>
+      <p class="desc" lang="en">Chakra, Quechua for a farm plot</p>
+    </div>
+
+    <div class="panel span-5">
+      <h3>Símbolo: terrazas y sol</h3>
+      <div class="marks">
+        <figure><svg class="mk" width="16" height="16" role="img" aria-label="Símbolo a 16 píxeles"><use href="#chakra-mark"/></svg><figcaption>16 px</figcaption></figure>
+        <figure><svg class="mk" width="32" height="32" role="img" aria-label="Símbolo a 32 píxeles"><use href="#chakra-mark"/></svg><figcaption>32 px</figcaption></figure>
+        <figure><svg class="mk" width="96" height="96" role="img" aria-label="Símbolo a 96 píxeles"><use href="#chakra-mark"/></svg><figcaption>96 px</figcaption></figure>
+        <figure><div class="avatar"><svg width="56" height="56" role="img" aria-label="Avatar del bot de Telegram"><use href="#chakra-mark"/></svg></div><figcaption>Avatar del bot</figcaption></figure>
+      </div>
+      <p class="desc">Tres bancales que suben hacia un sol o gota. Tres barras gruesas, sin detalle fino, para que aguante como favicon.</p>
+    </div>
+
+    <div class="panel span-12">
+      <h3>Paleta</h3>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div class="panel span-6">
+      <h3>Escala de riesgo: icono, palabra y patrón</h3>
+      <div class="legend-risk">
+        <div class="row"><span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span><span class="t">Liso, sin trama. Círculo con visto.</span></div>
+        <div class="row"><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span><span class="t">Rayas diagonales. Triángulo de aviso.</span></div>
+        <div class="row"><span class="risk r-alto"><i class="sw-pt"></i><svg class="ic"><use href="#i-oct"/></svg>Alto</span><span class="t">Trama cruzada. Octógono de alto.</span></div>
+        <div class="row"><span class="risk r-nodato"><svg class="ic"><use href="#i-help"/></svg>Sin dato</span><span class="t">Borde discontinuo. Sin color.</span></div>
+      </div>
+    </div>
+
+    <div class="panel span-6">
+      <h3>Tipografía</h3>
+      <div class="type-row"><span class="mute" style="color:var(--c-ink-2)">Titulares: Newsreader 600</span><span style="font-family:var(--f-display);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:-.02em">La más equilibrada para sus prioridades</span></div>
+      <div class="type-row"><span style="color:var(--c-ink-2)">Texto e interfaz: Atkinson Hyperlegible 400 y 700</span><span style="font-size:1.0625rem">Falta de agua en año seco: <b>210 mm</b>. Necesita riego en invierno.</span></div>
+      <div class="type-row"><span style="color:var(--c-ink-2)">Mínimo 16 px. Atkinson se diseñó para distinguir letras parecidas (1, l, I; 0, O).</span></div>
+    </div>
+
+    <div class="panel span-12">
+      <h3>Voz: usted, frases cortas, primero qué hacer</h3>
+      <div class="voice">
+        <blockquote>Revise el drenaje de su parcela esta semana. Se espera lluvia de 45 mm en 3 días.<small>Qué hacer, luego por qué.</small></blockquote>
+        <blockquote>No tenemos dato de su suelo. Pregunte a un técnico.<small>Se dice lo que no se sabe.</small></blockquote>
+        <blockquote>Esta rotación deja la tierra sin cultivo 6 meses.<small>Un dato por frase, con su unidad.</small></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. COMPARADOR ========== -->
+<section id="comparar" aria-labelledby="h-cmp">
+  <header><h2 id="h-cmp">Comparador (/comparar)</h2></header>
+  <div class="stage">
+    <div class="note">
+      <p class="mute">Orden de cada tarjeta: veredicto de una línea, tres indicadores con icono, palabra y patrón, y un desplegable con por qué, evidencia, beneficios, lo que no sabemos y revisión con técnico.</p>
+      <ul class="mute">
+        <li>Pruebe ES, EN y QU. El quechua cubre solo las cadenas de la tabla; el resto cae a español con subrayado de puntos.</li>
+        <li>Cambie el tipo de año: solo hay dato de ejemplo para año seco, y el resto muestra el estado sin dato.</li>
+        <li>Toque Helada o cuenta del agua para ver la ayuda de una frase.</li>
+      </ul>
+    </div>
+    <div class="phone" id="phone-cmp">
+      <div class="product" id="app-cmp">
+        <div class="app-head">
+          <div class="brandline"><svg class="mk" width="28" height="28" aria-hidden="true"><use href="#chakra-mark"/></svg><span class="wordmark">Chakra</span></div>
+          <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="qu" aria-pressed="false">QU</button></div>
+        </div>
+        <div class="app-body">
+          <p class="sub" data-i18n="head.desc"></p>
+          <div class="banner-qu" id="banner-qu" hidden></div>
+          <h3 class="lead" data-i18n="cmp.title"></h3>
+          <p data-i18n="cmp.promise"></p>
+          <div class="field">
+            <span id="lbl-anio" data-i18n="anio.label"></span>
+            <div class="seg" role="group" aria-labelledby="lbl-anio" id="seg-anio">
+              <button type="button" data-y="seco" aria-pressed="true"></button>
+              <button type="button" data-y="normal" aria-pressed="false"></button>
+              <button type="button" data-y="lluvioso" aria-pressed="false"></button>
+            </div>
+          </div>
+          <p class="notice" id="year-note" data-i18n="anio.note"></p>
+          <div class="cards" id="cards"></div>
+        </div>
+        <p class="status" id="status-cmp" role="status" hidden></p>
+        <div class="foot" data-foot></div>
+        <nav class="tabs" aria-label="Principal" data-tabs="cmp"></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. CALENDARIO ========== -->
+<section id="calendario" aria-labelledby="h-cal">
+  <header><h2 id="h-cal">Calendario (/calendario)</h2></header>
+  <div class="stage">
+    <div class="note">
+      <p class="mute">Año agrícola de julio a junio. Lo primero que se ve es la tierra sin cultivo: caja punteada con palabra y meses, nunca solo color. Helada y falta de agua usan trama distinta y llevan su nombre.</p>
+          </div>
+    <div class="phone" id="phone-cal">
+      <div class="product" id="app-cal">
+        <div class="app-head">
+          <div class="brandline"><svg class="mk" width="28" height="28" aria-hidden="true"><use href="#chakra-mark"/></svg><span class="wordmark">Chakra</span></div>
+          <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="qu" aria-pressed="false">QU</button></div>
+        </div>
+        <div class="app-body">
+          <h3 class="lead" data-i18n="cal.title"></h3>
+          <p class="sub" data-i18n="cal.sub"></p>
+          <div class="cal" id="cal"></div>
+        </div>
+        <p class="status" id="status-cal" role="status" hidden></p>
+        <div class="foot" data-foot></div>
+        <nav class="tabs" aria-label="Principal" data-tabs="cal"></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4. PANEL MUNICIPAL ========== -->
+<section id="municipio" aria-labelledby="h-mun">
+  <header>
+    <h2 id="h-mun">Panel municipal (/municipio)</h2>
+    <p class="mute">Marco de escritorio. En pantallas angostas se desplaza dentro de su propio contenedor. Solo en español: lo usa el técnico del GAMC.</p>
+  </header>
+  <div class="deskscroll" tabindex="0" role="region" aria-label="Panel municipal, desplazable">
+    <div class="desk">
+      <div class="desk-bar"><i></i><i></i><i></i><span class="url">chakra.example/municipio</span></div>
+      <aside class="side">
+        <div class="brandline"><svg class="mk" width="28" height="28" aria-hidden="true"><use href="#chakra-mark"/></svg><span class="wordmark">Chakra</span></div>
+        <nav aria-label="Municipio">
+          <ul>
+            <li><a href="#municipio" aria-current="page"><svg class="ic"><use href="#i-map"/></svg>Mapa de riesgo</a></li>
+            <li><a href="#municipio"><svg class="ic"><use href="#i-bell"/></svg>Alertas</a></li>
+            <li><a href="#municipio"><svg class="ic"><use href="#i-cloud"/></svg>Pronóstico</a></li>
+            <li><a href="#municipio"><svg class="ic"><use href="#i-send"/></svg>Mensajes</a></li>
+          </ul>
+        </nav>
+        <p class="sub">Esta herramienta apoya la decisión del técnico. No la reemplaza.</p>
+      </aside>
+      <div class="dmain">
+        <div class="full dhead">
+          <div class="col">
+            <h3>Una zona en riesgo alto: La Maica</h3>
+            <p class="sub">Anegamiento: lluvia prevista de 45 mm en 3 días. Dos alertas enviadas por Telegram hoy.</p>
+          </div>
+          <div class="meta-line"><span class="tag-ex">dato de ejemplo</span><span>Último dato: 12 nov 2026</span><span>Dato de la zona (~10 km), no de cada parcela</span></div>
+        </div>
+
+        <div class="col">
+          <div class="box">
+            <h4>Mapa de riesgo de hoy</h4>
+            <svg viewBox="0 0 560 340" width="100%" role="img" aria-labelledby="map-t map-d" style="display:block;max-width:100%;height:auto">
+              <title id="map-t">Mapa esquemático de riesgo por zona</title>
+              <desc id="map-d">La Maica: riesgo alto. Distrito 9: riesgo medio. Distrito 13: riesgo bajo. Esquema, no a escala.</desc>
+              <defs>
+                <pattern id="p-alto" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F3D6CF"/><path d="M0 0L8 8M8 0L0 8" stroke="#B3341F" stroke-width="2"/></pattern>
+                <pattern id="p-medio" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#F6E7BF"/><path d="M0 0H9" stroke="#A8730A" stroke-width="3"/></pattern>
+              </defs>
+              <rect x="0" y="0" width="560" height="340" fill="#FFFFFF"/>
+              <path d="M24 30 L250 18 L292 120 L258 214 L60 238 L20 130Z" fill="url(#p-alto)" stroke="#7E1D0E" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M292 120 L250 18 L520 36 L534 170 L420 214 L258 214Z" fill="url(#p-medio)" stroke="#5F3B00" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M60 238 L258 214 L420 214 L480 304 L150 322 L40 290Z" fill="#DDEBDD" stroke="#17562A" stroke-width="2" stroke-linejoin="round"/>
+              <g>
+                <rect x="52" y="82" width="170" height="60" rx="4" fill="#FFFFFF" stroke="#7E1D0E" stroke-width="2"/>
+                <text x="64" y="106" font-size="17" font-weight="700" fill="#1D2A21" font-family="Atkinson Hyperlegible, sans-serif">La Maica</text>
+                <g transform="translate(62,114)" fill="none" stroke="#7E1D0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-oct" width="22" height="22"/></g>
+                <text x="90" y="131" font-size="16" font-weight="700" fill="#7E1D0E" font-family="Atkinson Hyperlegible, sans-serif">Riesgo alto</text>
+              </g>
+              <g>
+                <rect x="336" y="66" width="170" height="60" rx="4" fill="#FFFFFF" stroke="#5F3B00" stroke-width="2"/>
+                <text x="348" y="90" font-size="17" font-weight="700" fill="#1D2A21" font-family="Atkinson Hyperlegible, sans-serif">Distrito 9</text>
+                <g transform="translate(346,98)" fill="none" stroke="#5F3B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tri" width="22" height="22"/></g>
+                <text x="374" y="115" font-size="16" font-weight="700" fill="#5F3B00" font-family="Atkinson Hyperlegible, sans-serif">Riesgo medio</text>
+              </g>
+              <g>
+                <rect x="170" y="246" width="170" height="60" rx="4" fill="#FFFFFF" stroke="#17562A" stroke-width="2"/>
+                <text x="182" y="270" font-size="17" font-weight="700" fill="#1D2A21" font-family="Atkinson Hyperlegible, sans-serif">Distrito 13</text>
+                <g transform="translate(180,278)" fill="none" stroke="#17562A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check" width="22" height="22"/></g>
+                <text x="208" y="295" font-size="16" font-weight="700" fill="#17562A" font-family="Atkinson Hyperlegible, sans-serif">Riesgo bajo</text>
+              </g>
+            </svg>
+            <div class="maplegend">
+              <span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span>
+              <span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span>
+              <span class="risk r-alto"><i class="sw-pt"></i><svg class="ic"><use href="#i-oct"/></svg>Alto</span>
+              <span class="sub">Esquema, no a escala. La tabla de abajo tiene los mismos datos.</span>
+            </div>
+          </div>
+
+          <div class="box">
+            <h4>Riesgo por zona y plazo (tabla alternativa al mapa)</h4>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th scope="col">Zona</th><th scope="col">Hoy</th><th scope="col">En 7 días</th><th scope="col">En 14 días</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">La Maica<br><span class="sub" style="font-weight:400">Anegamiento</span></th><td><span class="risk r-alto"><i class="sw-pt"></i><svg class="ic"><use href="#i-oct"/></svg>Alto</span></td><td><span class="risk r-alto"><i class="sw-pt"></i><svg class="ic"><use href="#i-oct"/></svg>Alto</span></td><td><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span></td></tr>
+                  <tr><th scope="row">Distrito 9<br><span class="sub" style="font-weight:400">Falta de agua</span></th><td><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span></td><td><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span></td><td><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span></td></tr>
+                  <tr><th scope="row">Distrito 13<br><span class="sub" style="font-weight:400">Sin alerta</span></th><td><span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span></td><td><span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span></td><td><span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sub" style="margin-top:var(--s-2)">Plazos de 7 y 14 días: dato de ejemplo.</p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="box">
+            <h4>Alertas, de mayor a menor severidad</h4>
+            <ol class="alerts">
+              <li>
+                <div class="h"><b>La Maica</b><span class="risk r-alto"><i class="sw-pt"></i><svg class="ic"><use href="#i-oct"/></svg>Alto</span></div>
+                <p>Anegamiento. Lluvia prevista de 45 mm en 3 días.</p>
+                <div class="h"><button type="button" class="btn" id="send-btn"><svg class="ic"><use href="#i-send"/></svg>Enviar aviso a La Maica</button><span class="sent" id="send-st" role="status">Enviada hoy por Telegram</span></div>
+              </li>
+              <li>
+                <div class="h"><b>Distrito 9</b><span class="risk r-medio"><i class="sw-pt"></i><svg class="ic"><use href="#i-tri"/></svg>Medio</span></div>
+                <p>Falta de agua.</p>
+                <span class="sent"><svg class="ic"><use href="#i-check"/></svg>Enviada hoy por Telegram</span>
+              </li>
+              <li>
+                <div class="h"><b>Distrito 13</b><span class="risk r-bajo"><i class="sw-pt"></i><svg class="ic"><use href="#i-check"/></svg>Bajo</span></div>
+                <p>Sin alerta.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="box">
+            <h4>Vista previa del mensaje de Telegram</h4>
+            <div class="chat">
+              <div class="avatar"><svg width="28" height="28" aria-hidden="true"><use href="#chakra-mark"/></svg></div>
+              <div class="bubble">
+                <b>CHAKRA · La Maica</b>
+                <p><b>Qué hacer:</b> revise el drenaje de su parcela esta semana.</p>
+                <p><b>Por qué:</b> se espera lluvia de 45 mm en 3 días. Es un dato de la zona (~10 km), no de su parcela.</p>
+                <p><b>[ALTO]</b> Riesgo alto de anegamiento.</p>
+                <p class="sub">Dato de ejemplo. Último dato: 12 nov 2026. Revise con un técnico local.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="full box chart">
+          <h4>Pronóstico de lluvia de 14 días: La Maica</h4>
+          <p class="readout" id="rain-readout" aria-live="polite">Pase el cursor o enfoque una barra para ver el día.</p>
+          <svg id="rain" viewBox="0 0 760 266" role="img" aria-label="Lluvia prevista por día durante 14 días en La Maica. Los primeros 3 días suman 45 milímetros."></svg>
+          <details class="alt"><summary>Ver como tabla</summary>
+            <div class="tbl-wrap"><table class="tbl" id="rain-tbl"></table></div>
+          </details>
+          <p class="sub" style="margin-top:var(--s-2)">Dato de ejemplo. Último dato: 12 nov 2026. Dato de la zona (~10 km), no de la parcela.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. TOKENS ========== -->
+<section id="tokens" aria-labelledby="h-tok">
+  <header><h2 id="h-tok">Tokens</h2></header>
+  <div class="tok">
+<pre>/* color */
+--c-paper:#F7F5F0;  --c-surface:#FFFFFF;
+--c-ink:#1D2A21;    --c-ink-2:#3A4739;
+--c-line:#D9D4C6;
+--c-water:#095069;  --c-water-tint:#DCEBF1;
+--c-water-light:#A9D6E5;
+--c-ok:#17562A;  --c-ok-tint:#DDEBDD;  --c-ok-line:#2E7D46;
+--c-mid:#5F3B00; --c-mid-tint:#F6E7BF; --c-mid-line:#A8730A;
+--c-hi:#7E1D0E;  --c-hi-tint:#F3D6CF;  --c-hi-line:#B3341F;
+--c-maiz:#EBD9A0; --c-haba:#CFE3CC;
+--c-papa:#E3CDB5; --c-arveja:#D7E5B8;</pre>
+<pre>/* tipografia */
+--f-display:"Newsreader",Georgia,serif;
+--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+--t-body:1rem;   /* 16px, minimo */
+--t-lead:1.25rem; --t-h3:1.5rem;
+--t-h2:2rem;      --t-h1:2.75rem;
+--lh-body:1.55;
+
+/* espaciado */
+--s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px;
+--s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+
+/* radios y objetivos */
+--r-1:4px;  --r-2:8px;  --r-device:28px;
+--tap:44px;</pre>
+  </div>
+  <ul class="idea" style="margin-top:var(--s-5)">
+    <li>Idea: una libreta de campo impresa. Papel cálido, tinta verde casi negra y un solo azul de agua para la acción.</li>
+    <li>El riesgo se lee por forma, palabra y trama (liso, rayas, cruz), así que sobrevive al sol, a la impresión y al daltonismo.</li>
+    <li>Todo es plano: líneas de 1 a 2 px, radios de 4 y 8 px, ninguna sombra ni degradado.</li>
+    <li>Un serif de texto solo para veredictos y títulos; todo lo demás en una tipografía diseñada para legibilidad.</li>
+    <li>Lo distinto frente a un panel genérico: jerarquía por veredicto y no por tarjetas KPI iguales, y avisos de escala y de dato de ejemplo siempre a la vista.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+/* ---------- Cadenas ---------- */
+const I={es:{
+ 'head.desc':'CHAKRA · rotaciones de cultivo con datos de la NASA',
+ 'cmp.title':'Compare su rotación','cmp.promise':'Antes de sembrar, compare su rotación con otras dos y vea cuál aguanta mejor un año seco.',
+ 'anio.label':'Tipo de año','anio.seco':'Año seco','anio.normal':'Año normal','anio.lluvioso':'Año lluvioso',
+ 'anio.note':'El veredicto y la falta de agua son de ejemplo solo para año seco.',
+ 'ex':'dato de ejemplo','last':'Último dato: 12 nov 2026','zone':'Zona: La Maica',
+ 'scale':'Dato de la zona (~10 km), no de su parcela','remind':'Esta herramienta apoya su decisión. No reemplaza su criterio ni el de un técnico.',
+ 'nav.chacra':'Mi chacra','nav.comparar':'Comparar','nav.calendario':'Calendario','nav.confianza':'Confianza','nav.soon':'Esta pantalla no está en esta propuesta.',
+ 'ind.agua':'Agua','ind.helada':'Helada','ind.suelo':'Tierra sin cultivo','suelo.l':'tierra sin cultivo',
+ 'cultivo.maiz':'Maíz','cultivo.papa':'Papa','cultivo.haba':'Haba','cultivo.arveja':'Arveja','then':'luego',
+ 'water.lack':'Falta de agua','nodata':'Sin dato','months':'meses','month':'mes','mm':'mm',
+ 'lvl.bajo':'Bajo','lvl.medio':'Medio','lvl.alto':'Alto',
+ 'tag.actual':'Su rotación actual','tag.reco':'Recomendada','A.name':'Su rotación actual',
+ 'A.v':'Aguanta un año seco, pero deja la tierra sola medio año','B.v':'La más equilibrada para sus prioridades','C.v':'Más ingreso, más riesgo de helada',
+ 'A.w':'','B.w':'La haba necesita riego','C.w':'',
+ 'A.f':'','B.f':'Haba en flor en junio–julio','C.f':'Papa temprana en octubre',
+ 'more':'Ver por qué y evidencia','less':'Ocultar detalle',
+ 'det.why':'Por qué','det.evid':'Evidencia','det.ben':'Beneficios','det.unk':'Lo que no sabemos','det.conf':'Qué tan seguros estamos',
+ 'A.why':'El maíz pide poca agua en un año seco. Entre mayo y octubre la tierra queda sin cultivo.',
+ 'B.why':'La haba cubre la tierra en invierno y la abona. Pide riego en esa época.',
+ 'C.why':'Son dos cosechas para vender. La papa temprana se siembra en octubre, con riesgo alto de helada.',
+ 'evid.src':'Fuente: cuenta del agua con datos de la NASA (ejemplo)','evid.of':'de falta de agua en año seco',
+ 'term.cuenta':'cuenta del agua',
+ 'help.helada':'Helada: noche en que la temperatura baja de 0 °C y daña la planta.',
+ 'help.cuenta':'Cuenta del agua: lo que llueve menos lo que el cultivo pide.',
+ 'A.ben':'Menos trabajo y menos agua','B.ben':'La haba abona la tierra; cubre el suelo en invierno','C.ben':'Dos cosechas para vender',
+ 'A.unk':'Tipo de suelo de su parcela','B.unk':'Si tiene turno de riego en invierno','C.unk':'Precio de venta de este año',
+ 'aviso.tecnico':'Revise con un técnico local',
+ 'A.tech':'Erosión por viento en invierno','B.tech':'Variedad de haba resistente a helada','C.tech':'Fecha de siembra de papa',
+ 'conf.txt':'El modelo siguió al satélite en 8 de cada 10 semanas (ejemplo). No es dato de su parcela.',
+ 'soil.nodata':'No tenemos dato de su suelo. Pregunte a un técnico.',
+ 'cal.title':'Año agrícola: julio a junio','cal.sub':'Mire primero las cajas punteadas: son los meses de tierra sin cultivo.',
+ 'cal.frost':'Helada','cal.dry':'Falta de agua','cal.rain':'Lluvias',
+ 'banner.qu':'Quechua por validar con un hablante. Lo subrayado con puntos está en español.',
+ 'lang':'Idioma'
+},en:{
+ 'head.desc':'CHAKRA · crop rotations with NASA data. Chakra, Quechua for a farm plot',
+ 'cmp.title':'Compare your rotation','cmp.promise':'Before planting, compare your rotation with two others and see which holds up best in a dry year.',
+ 'anio.label':'Year type','anio.seco':'Dry year','anio.normal':'Normal year','anio.lluvioso':'Wet year',
+ 'anio.note':'The verdict and water shortage are example values for a dry year only.',
+ 'ex':'example data','last':'Latest data: 12 Nov 2026','zone':'Zone: La Maica',
+ 'scale':'Zone data (~10 km), not your plot','remind':'This tool supports your decision. It does not replace your judgment or a technician’s.',
+ 'nav.chacra':'My farm','nav.comparar':'Compare','nav.calendario':'Calendar','nav.confianza':'Trust','nav.soon':'This screen is not part of this proposal.',
+ 'ind.agua':'Water','ind.helada':'Frost','ind.suelo':'Bare soil','suelo.l':'bare soil',
+ 'cultivo.maiz':'Maize','cultivo.papa':'Potato','cultivo.haba':'Broad bean','cultivo.arveja':'Pea','then':'then',
+ 'water.lack':'Water shortage','nodata':'No data','months':'months','month':'month','mm':'mm',
+ 'lvl.bajo':'Low','lvl.medio':'Medium','lvl.alto':'High',
+ 'tag.actual':'Your current rotation','tag.reco':'Recommended','A.name':'Your current rotation',
+ 'A.v':'Holds up in a dry year, but leaves the soil alone for half the year','B.v':'The most balanced for your priorities','C.v':'More income, more frost risk',
+ 'A.w':'','B.w':'Broad bean needs irrigation','C.w':'',
+ 'A.f':'','B.f':'Broad bean in flower in June–July','C.f':'Early potato in October',
+ 'more':'See why and evidence','less':'Hide details',
+ 'det.why':'Why','det.evid':'Evidence','det.ben':'Benefits','det.unk':'What we do not know','det.conf':'How sure we are',
+ 'A.why':'Maize needs little water in a dry year. From May to October the soil has no crop.',
+ 'B.why':'Broad bean covers the soil in winter and feeds it. It needs irrigation then.',
+ 'C.why':'Two harvests to sell. Early potato is planted in October, with a high frost risk.',
+ 'evid.src':'Source: water account with NASA data (example)','evid.of':'water shortage in a dry year',
+ 'term.cuenta':'water account',
+ 'help.helada':'Frost: a night when the temperature drops below 0 °C and damages the plant.',
+ 'help.cuenta':'Water account: what rains minus what the crop needs.',
+ 'A.ben':'Less work and less water','B.ben':'Broad bean feeds the soil; covers it in winter','C.ben':'Two harvests to sell',
+ 'A.unk':'Soil type of your plot','B.unk':'Whether you have an irrigation turn in winter','C.unk':'This year’s selling price',
+ 'aviso.tecnico':'Check with a local technician',
+ 'A.tech':'Wind erosion in winter','B.tech':'Frost-resistant broad bean variety','C.tech':'Potato planting date',
+ 'conf.txt':'The model followed the satellite in 8 of every 10 weeks (example). This is not data from your plot.',
+ 'soil.nodata':'We have no data on your soil. Ask a technician.',
+ 'cal.title':'Farming year: July to June','cal.sub':'Look at the dotted boxes first: they are the months of bare soil.',
+ 'cal.frost':'Frost','cal.dry':'Water shortage','cal.rain':'Rains',
+ 'banner.qu':'Quechua not yet validated with a speaker. Dotted underline means Spanish.',
+ 'lang':'Language'
+},qu:{
+ 'nav.comparar':'Tinkuchiy','nav.calendario':'Wata','ind.agua':'Yaku','ind.helada':'Qasa','ind.suelo':'Ch’usaq allpa','suelo.l':'ch’usaq allpa',
+ 'anio.seco':'Ch’aki wata','anio.lluvioso':'Paray wata','cultivo.maiz':'Sara','cultivo.papa':'Papa','cultivo.haba':'Hawas'
+}};
+const MO={es:['jul','ago','sep','oct','nov','dic','ene','feb','mar','abr','may','jun'],en:['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun']};
+let lang='es',year='seco';
+const open={A:false,B:true,C:false};
+const tx=k=>{const v=I[lang][k];if(v!==undefined)return v;const e=I.es[k]??k;return lang==='qu'?`<span class="fb" lang="es">${e}</span>`:(lang==='en'?(I.en[k]??e):e)};
+const ml=lang2=>MO[lang==='en'?'en':'es'];
+const mr=(a,b)=>a===b?ml()[a]:ml()[a]+'–'+ml()[b];
+const ic=(id,x='')=>`<svg class="ic" aria-hidden="true" ${x}><use href="#${id}"/></svg>`;
+const risk=l=>{const m={bajo:'i-check',medio:'i-tri',alto:'i-oct'};return `<span class="risk r-${l}"><i class="sw-pt"></i>${ic(m[l])}${tx('lvl.'+l)}</span>`};
+const nodata=()=>`<span class="risk r-nodato">${ic('i-help')}${tx('nodata')}</span>`;
+
+/* ---------- Datos de ejemplo (PRODUCT.md) ---------- */
+const S={
+ A:{mm:120,frost:'bajo',soil:6,soilL:'alto',waterL:'bajo',crops:()=>`${tx('cultivo.maiz')} (${mr(4,9)}), ${tx('then')} ${tx('suelo.l')}`},
+ B:{mm:210,frost:'medio',soil:1,soilL:'bajo',waterL:'alto',crops:()=>`${tx('cultivo.maiz')} (${mr(4,9)}) → ${tx('cultivo.haba')} (${mr(10,2)})`},
+ C:{mm:160,frost:'alto',soil:3,soilL:'medio',waterL:'medio',crops:()=>`${tx('cultivo.papa')} (${mr(3,7)}) → ${tx('cultivo.arveja')} (${mr(8,11)})`}
+};
+const title={A:()=>tx('A.name'),B:()=>`${tx('cultivo.maiz')} + ${tx('cultivo.haba')}`,C:()=>`${tx('cultivo.papa')} + ${tx('cultivo.arveja')}`};
+
+function foot(){return `<div class="meta-line"><span class="tag-ex">${tx('ex')}</span><span>${tx('last')}</span></div><p>${tx('zone')}. ${tx('scale')}</p><p>${tx('remind')}</p>`}
+function tabs(cur){const T=[['chacra','i-home'],['comparar','i-cmp'],['calendario','i-cal'],['confianza','i-shield']];
+ return T.map(([k,i])=>`<button type="button" data-tab="${k}" ${k===cur?'aria-current="page"':''}>${ic(i)}<span>${tx('nav.'+k)}</span></button>`).join('')}
+
+function cardHTML(id){const s=S[id],dry=year==='seco',reco=id==='B';
+ const soilTxt=`${s.soil} ${tx(s.soil===1?'month':'months')}`;
+ const water=dry?`<span class="val">${tx('water.lack')}: <b>${s.mm} ${tx('mm')}</b>${I.es[id+'.w']?'. '+tx(id+'.w'):''}</span>`:`<span class="val">${tx('water.lack')}</span>`;
+ const fr=I.es[id+'.f']?`<span class="val">${tx(id+'.f')}</span>`:'';
+ return `<article class="card ${reco?'reco':''}" aria-labelledby="t-${id}">
+ <div class="kicker">${id==='A'?`<span>${tx('tag.actual')}</span>`:''}${reco?`<span class="pill">${tx('tag.reco')}</span>`:''}</div>
+ <p class="lead" id="v-${id}">${tx(id+'.v')}</p>
+ <div><h3 id="t-${id}">${title[id]()}</h3><p class="crops">${s.crops()}</p></div>
+ <div class="inds">
+  <div class="ind"><span class="nm">${ic('i-drop')}${tx('ind.agua')}</span>${dry?risk(s.waterL):nodata()}${water}</div>
+  <div class="ind"><span class="nm">${ic('i-snow')}<button type="button" class="term" data-help="helada" aria-expanded="false">${tx('ind.helada')}${ic('i-help','width="18" height="18"')}</button></span>${risk(s.frost)}${fr}<p class="help" hidden>${tx('help.helada')}</p></div>
+  <div class="ind"><span class="nm">${ic('i-soil')}${tx('ind.suelo')}</span>${risk(s.soilL)}<span class="val"><b>${soilTxt}</b></span></div>
+ </div>
+ <button type="button" class="more" aria-expanded="${open[id]}" aria-controls="d-${id}" data-card="${id}"><span>${open[id]?tx('less'):tx('more')}</span>${ic('i-down')}</button>
+ <div class="det" id="d-${id}" ${open[id]?'':'hidden'}>
+  <section><h4>${tx('det.why')}</h4><p>${tx(id+'.why')}</p></section>
+  <section><h4>${tx('det.evid')}</h4><p>${dry?`<b>${s.mm} ${tx('mm')}</b> ${tx('evid.of')}. `:''}${soilTxt} ${tx('suelo.l')}. ${tx('evid.src')}. <button type="button" class="term" data-help="cuenta" aria-expanded="false">${tx('term.cuenta')}${ic('i-help','width="18" height="18"')}</button></p><p class="help" hidden style="margin-top:8px">${tx('help.cuenta')}</p></section>
+  <section><h4>${tx('det.ben')}</h4><p>${tx(id+'.ben')}</p></section>
+  <section><h4>${tx('det.unk')}</h4><p>${tx(id+'.unk')}${id==='A'?`</p><p style="margin-top:8px">${nodata()} ${tx('soil.nodata')}`:''}</p></section>
+  <section><h4>${tx('det.conf')}</h4><p>${tx('conf.txt')}</p></section>
+  <div class="tech">${ic('i-shield')}<div><b>${tx('aviso.tecnico')}</b><br>${tx(id+'.tech')}</div></div>
+ </div></article>`}
+
+function renderCmp(){
+ document.getElementById('cards').innerHTML=['A','B','C'].map(cardHTML).join('');
+ const yb=document.querySelectorAll('#seg-anio button');yb.forEach(b=>{b.innerHTML=tx('anio.'+b.dataset.y);b.setAttribute('aria-pressed',b.dataset.y===year)});
+}
+function calBars(segs){return segs.map(([k,s,n])=>`<div class="bar ${k}" style="grid-column:${s+1} / span ${n}" ${k==='bare'?`title="${tx('ind.suelo').replace(/<[^>]+>/g,'')}"`:''}>${k==='bare'?'':tx('cultivo.'+k)}</div>`).join('')}
+function renderCal(){
+ const R=[
+  ['A',[['maiz',4,6],['bare',10,2],['bare',0,4]],[[10,3]],6],
+  ['B',[['maiz',4,6],['haba',10,2],['haba',0,3],['bare',3,1]],[[3,3]],1],
+  ['C',[['papa',3,5],['arveja',8,4],['bare',0,3]],[[0,2]],3]];
+ const head=`<div class="months" aria-hidden="true">${ml().map(m=>`<span>${m[0].toUpperCase()}</span>`).join('')}</div>`;
+ const bands=`<div class="bands"><div class="bandlab">${ic('i-snow')}${tx('cal.frost')}: ${mr(11,11)}–${mr(1,1)}</div>
+  <div class="track band">${`<div class="bar frost pt-hatch" style="grid-column:1 / span 2"></div><div class="bar frost pt-hatch" style="grid-column:12 / span 1"></div>`}</div>
+  <div class="bandlab">${ic('i-drop')}${tx('cal.dry')}: ${mr(0,3)}</div>
+  <div class="track band"><div class="bar water pt-dots" style="grid-column:1 / span 4"></div></div>
+  <div class="bandlab">${ic('i-cloud')}${tx('cal.rain')}: ${mr(4,8)}</div>
+  <div class="track band"><div class="bar rain pt-vert" style="grid-column:5 / span 5"></div></div></div>`;
+ const rows=R.map(([id,segs,bare,n])=>`<div class="rot"><h3>${title[id]()}</h3>${head}<div class="track">${calBars(segs)}</div>
+  <p class="bare-cap">${ic('i-soil')}${tx('ind.suelo')}: ${mr(bare[0][0],bare[0][1])} (${n} ${tx(n===1?'month':'months')})</p></div>`).join('');
+ document.getElementById('cal').innerHTML=rows+bands;
+}
+function applyLang(){
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=tx(e.dataset.i18n));
+ document.querySelectorAll('.product[id^=app-]').forEach(p=>p.lang=lang);
+ document.querySelectorAll('[data-foot]').forEach(e=>e.innerHTML=foot());
+ document.querySelectorAll('[data-tabs]').forEach(e=>e.innerHTML=tabs(e.dataset.tabs==='cmp'?'comparar':'calendario'));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ const bq=document.getElementById('banner-qu');bq.hidden=lang!=='qu';bq.textContent=I.es['banner.qu'];
+ renderCmp();renderCal();
+}
+document.addEventListener('click',e=>{
+ const lb=e.target.closest('.lang button');if(lb){lang=lb.dataset.l;applyLang();return}
+ const yb=e.target.closest('#seg-anio button');if(yb){year=yb.dataset.y;renderCmp();return}
+ const mb=e.target.closest('.more');if(mb){const id=mb.dataset.card;open[id]=!open[id];mb.setAttribute('aria-expanded',open[id]);document.getElementById('d-'+id).hidden=!open[id];mb.querySelector('span').innerHTML=open[id]?tx('less'):tx('more');return}
+ const tm=e.target.closest('.term');if(tm){const h=tm.closest('.ind,section').querySelector('.help');const x=h.hidden;h.hidden=!x;tm.setAttribute('aria-expanded',x);return}
+ const tb=e.target.closest('.tabs button');if(tb){const k=tb.dataset.tab;
+  if(k==='comparar'){document.getElementById('phone-cmp').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(k==='calendario'){document.getElementById('phone-cal').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const st=tb.closest('.product').querySelector('.status');st.innerHTML=tx('nav.soon');st.hidden=false;setTimeout(()=>st.hidden=true,3000)}
+});
+applyLang();
+
+/* ---------- Hoja de marca: paleta con contraste medido ---------- */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2).replace('.',',')};
+const PAL=[
+ ['Papel','#F7F5F0','#1D2A21','Fondo de todas las pantallas'],
+ ['Superficie','#FFFFFF','#1D2A21','Tarjetas y campos'],
+ ['Tinta','#1D2A21','#F7F5F0','Texto principal y bordes'],
+ ['Tinta 2','#3A4739','#F7F5F0','Texto secundario'],
+ ['Agua','#095069','#FFFFFF','Acción principal y enlaces'],
+ ['Agua tenue','#DCEBF1','#1D2A21','Ayuda y avisos'],
+ ['Riesgo bajo','#17562A','#DDEBDD','Texto sobre fondo #DDEBDD'],
+ ['Riesgo medio','#5F3B00','#F6E7BF','Texto sobre fondo #F6E7BF'],
+ ['Riesgo alto','#7E1D0E','#F3D6CF','Texto sobre fondo #F3D6CF']];
+document.getElementById('swatches').innerHTML=PAL.map(([n,h,fg,u])=>{
+ const bg=n.startsWith('Riesgo')?fg:h, tf=n.startsWith('Riesgo')?h:fg;
+ return `<div class="sw"><div class="chip" style="background:${bg};color:${tf}">Aa ${n}</div><div class="meta"><code>${h}</code><small>${u}</small><small>Contraste ${cr(tf,bg)}:1</small></div></div>`}).join('');
+
+/* ---------- Gráfico de lluvia (una serie, una escala) ---------- */
+const RAIN=[18,15,12,2,0,0,1,0,3,6,9,4,0,0];
+(function(){
+ const W=760,H=266,L=48,T=52,B=44,iw=W-L-12,ih=H-T-B,max=20,bw=iw/RAIN.length,svg=document.getElementById('rain');
+ let o='';
+ [0,10,20].forEach(v=>{const y=T+ih-ih*v/max;o+=`<line x1="${L}" x2="${W-12}" y1="${y}" y2="${y}" stroke="#D9D4C6" stroke-width="1"/><text class="ax" x="${L-8}" y="${y+5}" text-anchor="end">${v}</text>`});
+ o+=`<text class="ax" x="${L}" y="16">mm por día</text>`;
+ RAIN.forEach((v,i)=>{const h=Math.max(v?ih*v/max:0,0),x=L+i*bw+1,y=T+ih-h;
+  if(v)o+=`<path d="M${x} ${T+ih}V${y+4}Q${x} ${y} ${x+4} ${y}H${x+bw-6}Q${x+bw-2} ${y} ${x+bw-2} ${y+4}V${T+ih}Z" fill="#095069"/>`;
+  o+=`<rect class="b" tabindex="0" data-i="${i}" x="${x}" y="${T}" width="${bw-2}" height="${ih}" aria-label="Día ${i+1}: ${v} mm"/>`;
+  o+=`<text class="ax" x="${x+(bw-2)/2}" y="${H-20}" text-anchor="middle">${i+1}</text>`});
+ o+=`<text class="ax" x="${L+iw/2}" y="${H-1}" text-anchor="middle">Día del pronóstico</text>`;
+ const x7=L+7*bw;o+=`<line x1="${x7}" x2="${x7}" y1="${T}" y2="${T+ih}" stroke="#1D2A21" stroke-width="2" stroke-dasharray="4 4"/><text x="${x7+6}" y="${T+14}">7 días</text>`;
+ o+=`<path d="M${L+1} ${T-8}H${L+3*bw-3}" stroke="#1D2A21" stroke-width="2"/><text x="${L+4}" y="${T-12}" style="font-weight:700">45 mm en 3 días</text>`;
+ svg.innerHTML=o;
+ const ro=document.getElementById('rain-readout'),show=i=>ro.textContent=`Día ${i+1}: ${RAIN[i]} mm de lluvia prevista (dato de ejemplo).`;
+ svg.querySelectorAll('rect.b').forEach(r=>{const i=+r.dataset.i;r.addEventListener('mouseenter',()=>show(i));r.addEventListener('focus',()=>show(i))});
+ document.getElementById('rain-tbl').innerHTML='<thead><tr><th scope="col">Día</th><th scope="col">Lluvia prevista (mm)</th></tr></thead><tbody>'+RAIN.map((v,i)=>`<tr><th scope="row">${i+1}</th><td>${v}</td></tr>`).join('')+'</tbody>';
+})();
+
+/* ---------- Envío simulado ---------- */
+document.getElementById('send-btn').addEventListener('click',e=>{e.currentTarget.disabled=true;document.getElementById('send-st').textContent='Simulado: no se envió nada. Dato de ejemplo.'});
+</script>
+</body>
+</html>
