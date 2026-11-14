@@ -7,7 +7,32 @@ Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-### Estado al 14-nov, 18:20 (manda sobre todo lo que sigue)
+### Estado al 14-nov, 18:30 (manda sobre todo lo que sigue)
+
+- **APK generado (NAS-40, PR 24):** EAS Build con la cuenta de Expo `shadow00` (sesión ya
+  abierta en esta máquina; el CTO aprobó usarla el 14-nov), proyecto `@shadow00/chakra`, perfil
+  `preview` de `app/eas.json`. Descarga, sin login:
+  https://expo.dev/artifacts/eas/luD_oVz0wp0eNK6H6_GU_0KiKqu7LZdKutwPrg2Ay5A.apk (65 MB).
+  Comprobado: baja, es un APK válido y el bundle lleva la URL pública. **No comprobado: instalarlo
+  en un teléfono.** No abre sin red (es un `WebView` de la web pública), aunque NAS-40 lo pedía.
+  EAS subió el repo entero (16,1 MB), no solo `app/`: no hay `.easignore`. Para repetir:
+  `cd app && npx eas-cli build --platform android --profile preview`.
+- **SMAP en cola (NAS-38):** tarea enviada a AppEEARS el 14-nov 18:15 con
+  `engine/descargar_smap.py enviar`; login y envío funcionaron. Id de la tarea en
+  `engine/data/.smap_tarea` (no versionado). Cuenta de Earthdata en `~/.netrc` de esta máquina
+  (la dio el CTO; es la de Pedro; **la clave quedó escrita en el chat: hay que cambiarla tras la
+  entrega**). **Para retomar:** `cd engine && .venv/bin/python descargar_smap.py estado`; con
+  `done`: `descargar_smap.py bajar`, luego `validacion.py`, pytest, y PR con los tres
+  `smap_<zona>.csv` y los tres `confianza_<zona>.json`; revisar `/confianza` en navegador (los
+  textos de SMAP ya existen: `conf.titular.SMAP`). El formato real del CSV de resultados no está
+  comprobado: si `bajar` falla, el error lista las columnas que llegaron.
+- **Cascarón:** la web pública es la dirección por defecto; `app/.env.local` ya no hace falta.
+- **Falsa alarma cerrada:** los botones de tipo de año miden 44 px o más; `shot.cjs` medía el
+  `input` interno.
+- **Ramas remotas ya mergeadas sin borrar** (el borrado en lote fue bloqueado por permisos).
+- **Pruebas en `main`:** 74 del motor, 66 de la web. Sin PR abiertos.
+
+### Estado al 14-nov, 18:20
 
 - **Validación en `main` y publicada (NAS-39, PR 19 y 20):** `engine/validacion.py` escribe
   `web/src/data/confianza_<zona>.json`. Resultado contra GWETROOT, 156 semanas (4-jul-2022 a
