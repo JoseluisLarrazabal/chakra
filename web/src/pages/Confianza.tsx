@@ -177,6 +177,7 @@ export function Confianza() {
       <Plegable className={plg} cabecera={() => <span className="text-fs-2 font-extrabold"><Tr k="conf.no.titulo" /></span>}>
         <ul className="m-0 flex list-disc flex-col gap-1.5 pb-3 pl-5 pt-1">
           {[1, 2, 3, 4, 5].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
+          {fuente === 'SMAP' && <li><Tr k="conf.no.6" /></li>}
         </ul>
       </Plegable>
 
