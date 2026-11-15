@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 11:10 (el repo de GitHub no se ve sin sesión; producción = `main` `c90292d`, desplegado con la CLI de Vercel; APK v5 por enlace de expo.dev; dato del 11-nov).
+Documento vivo. Última actualización: 2026-11-15, 12:35 (Chakarero ya no nombra IMERG; copia del proyecto en el repo de la organización del hackathon; chanchulla publicada; APK v5 por expo.dev y Drive; dato del 11-nov).
 
 ## Reanudación (leer primero)
 
@@ -12,6 +12,38 @@ de la entrega y APK v5. **Fases 1, 2, 3 (solo el punto 8) y 5 hechas; APK v5 com
 hizo: pantalla de entrada (`expo-splash-screen`, dependencia que el CTO no aprobó; eligió «punto
 8 y compilar») ni la fase 4 (el panel sube desde abajo, «solo si sobra tiempo»). El plan queda
 abierto solo por esas dos cosas; si el CTO no las pide, se cierra con la entrega.
+
+### Estado al 15-nov, 12:35: IMERG fuera del asistente, copia en el repo del hackathon, chanchulla y hallazgos
+
+- **Error corregido.** El bloque «About the app» del prompt (NAS-71, de hoy) nombraba IMERG como
+  fuente de lluvia. El motor no usa IMERG: no hay nada en `engine/` ni en los JSON; solo existe
+  la etiqueta `src.IMERG` y el tipo en `web/src/types.ts`. La lluvia sale de NASA POWER. El
+  prompt ahora dice POWER, SMAP (solo para Confianza), SRTM (altitud) y que la app no usa IMERG;
+  también dice que las chakras de la portada son de demostración. Desplegado: ver el commit de
+  producción en la cabecera de este bloque del PR. Sin `/code-review` (una línea de texto).
+- **Copia en el repo de la organización.** Pedido del CTO: subir el proyecto a
+  `https://github.com/HACKATON-SPACE-2026/mesa-52-2` (privado, estaba vacío). Va como copia
+  limpia sin historial: `README.md`, `.gitignore`, `web/`, `engine/`, `app/`, `docs/design/` (sin
+  `referencias/`, capturas de sitios de terceros) y `docs/reglas-rotacion.md`. Fuera: carpetas de
+  otros retos, PDF de ranking, `AGENTS.md`, `CLAUDE.md`, handoff, planes, pruebas,
+  `.playwright-mcp/`, `pitch/` (láminas viejas). No es un remoto de este repo: cada actualización
+  se copia a mano.
+- **Chanchulla** (hoja de estudio para el equipo): `https://claude.ai/artifact/2hAQt21PU4JvFGPGjastGT`,
+  privada en la cuenta del CTO. La escribió un subagente leyendo el repo; Claude revisó el texto
+  y comprobó contra el código las chakras de demostración, la regla de niveles, la ausencia de
+  IMERG y el periodo de Confianza. No se vio renderizada.
+- **Hallazgos de esa lectura, sin corregir (decide el CTO):**
+  1. Distrito 13 muestra «6 de cada 10» (104 de 150; la app redondea hacia abajo). El README, las
+     láminas y los formularios dicen «unas siete de cada diez», cierto para La Maica y Distrito 9
+     (108 de 150).
+  2. Los textos de la app dicen «unos 10 km» para la zona; la celda de POWER mide unos 50 km y
+     las tres zonas caen en la misma. Los 9 km son del píxel de SMAP.
+- **Entrega.** Landing de Pedro en `https://chakra-landing-ruddy.vercel.app` (abre sin sesión; su
+  botón a la app apunta a `?lang=e`, posible error de tipeo; el APK enlaza a Google Drive, no
+  comprobado sin sesión). Claude redactó los campos en español del formulario local (GAMC) y
+  recomendó dejar vacío «Repositorio». El CTO abrirá un ticket a GitHub con el texto que Claude
+  le dio; Claude no pudo abrirlo (pide sesión de navegador).
+- **Mascota:** la imagen se generó con ChatGPT (dicho por el CTO); README actualizado.
 
 ### Estado al 15-nov, 11:10: el repo de GitHub no se ve sin sesión; enlaces de la entrega
 
