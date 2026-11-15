@@ -102,15 +102,15 @@
 <!-- 4. NASA data -->
 <section class="slide">
   <div class="kicker">NASA data</div>
-  <h2>25 years of daily NASA POWER data, for three zones.</h2>
+  <h2>NASA POWER for the weather. SMAP for the check.</h2>
   <table>
     <tr><th>Data</th><th>What it is used for</th></tr>
-    <tr><td>Temperature, humidity, wind, solar radiation</td><td>How much water the crop needs each day (FAO-56 Penman-Monteith)</td></tr>
-    <tr><td>Precipitation</td><td>Daily soil water balance; dry, normal and wet years</td></tr>
-    <tr><td>Minimum temperature</td><td>Days with possible frost</td></tr>
-    <tr><td>Root zone soil wetness (GWETROOT)</td><td>The reference our model is checked against</td></tr>
+    <tr><td>POWER: temperature, humidity, wind, solar radiation</td><td>How much water the crop needs each day (FAO-56 Penman-Monteith)</td></tr>
+    <tr><td>POWER: precipitation</td><td>Daily soil water balance; dry, normal and wet years</td></tr>
+    <tr><td>POWER: minimum temperature</td><td>Days with possible frost</td></tr>
+    <tr><td>SMAP satellite soil moisture (SPL3SMP_E, 9 km)</td><td>The measurement our model is checked against</td></tr>
   </table>
-  <p class="note">Zones named by the municipality of Cochabamba: La Maica, Distrito 9 and Distrito 13. Period: 2001 to 2026. Crop values come from FAO Irrigation and Drainage Paper 56.</p>
+  <p class="note">Zones: La Maica, Distrito 9 and Distrito 13. POWER: daily, 2001 to 2026. SMAP: July 2022 to June 2025. Crop values come from FAO Irrigation and Drainage Paper 56.</p>
   <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
@@ -119,13 +119,13 @@
   <div class="cols">
     <div class="text">
       <div class="kicker">Trust</div>
-      <h2>The model against NASA's own soil moisture estimate.</h2>
-      <div class="big" style="margin-top:28px">8 of 10</div>
+      <h2>The model against the SMAP satellite.</h2>
+      <div class="big" style="margin-top:28px">7 of 10</div>
       <p style="margin-top:8px">weeks, both say the same thing: drier than usual, normal, or wetter than usual.</p>
-      <p class="note">156 weeks, July 2022 to June 2025. Correlation 0.94. The reference is itself a model estimate from the same weather service, so this shows that our model rises and falls at the right times. It does not show that the absolute level is right.</p>
+      <p class="note">La Maica: 108 of 150 weeks, July 2022 to June 2025. Correlation 0.68. The satellite senses the top 5 cm of soil; the model computes water in the root zone. This shows that our model rises and falls at the right times. It does not show that the absolute level is right.</p>
       <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
     </div>
-    <div class="phone"><img src="img/trust.png" alt="CHAKRA trust screen: in 8 out of every 10 weeks the model and NASA's estimate agreed"></div>
+    <div class="phone"><img src="img/trust.png" alt="CHAKRA trust screen: in 7 out of every 10 weeks the model and the satellite agreed"></div>
   </div>
 </section>
 
@@ -146,9 +146,9 @@
 <!-- 7. What is next -->
 <section class="slide dark">
   <div class="kicker">What is next</div>
-  <h2>Check it with people and with the satellite.</h2>
+  <h2>Check it with people and in the field.</h2>
   <ul>
-    <li>Validate against SMAP satellite soil moisture: the request is submitted.</li>
+    <li>Soil moisture measured in the field, to check the absolute level.</li>
     <li>Review of the crop values by a local agronomist.</li>
     <li>Review of the Quechua text by a speaker.</li>
   </ul>
