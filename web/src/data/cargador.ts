@@ -21,7 +21,8 @@ export function crearCargador(archivos: Archivos, fx: Fixtures) {
     const m = /(?:^|\/)estrategias_(.+)\.json$/.exec(k)
     if (m) zonas.push({ id: m[1], nombre: contenido<RespuestaEstrategias>(archivos[k]).zona })
   }
-  zonas.sort((a, b) => a.id.localeCompare(b.id))
+  // La zona por defecto primero; el resto por nombre con orden numérico (Distrito 9 antes que Distrito 13).
+  zonas.sort((a, b) => Number(b.id === ZONA_POR_DEFECTO) - Number(a.id === ZONA_POR_DEFECTO) || a.nombre.localeCompare(b.nombre, 'es', { numeric: true }))
   return {
     zonasDisponibles: (): Zona[] => (zonas.length ? zonas : [{ id: 'ejemplo', nombre: fx.estrategias.zona }]),
     cargarEstrategias: (z: string) => buscar<RespuestaEstrategias>(archivos, 'estrategias', z) ?? fx.estrategias,

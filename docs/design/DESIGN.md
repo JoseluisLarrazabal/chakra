@@ -69,7 +69,7 @@ Cada nivel usa los cuatro canales a la vez. Nunca solo color: el verde `#17602F`
 - **TechReviewCallout**: "revise con un técnico local" + el motivo concreto.
 - **YearTypeToggle**: seco / normal / lluvioso, grupo de radios de 3 segmentos.
 - **StrategyCard**: veredicto, posición, 3 indicadores con ayuda de una frase, desplegable (por qué, evidencia + fuente, beneficios, lo que no sabemos, técnico). La principal (variante `principal`) lleva borde de marca de 2 px (`border-2 border-brand`); las demás (variante `compacta`) son un `Plegable`.
-- **DataStamp**: zona (con selector si hay más de una), "dato de ejemplo", fecha del último dato, escala corta (~10 km) que despliega el aviso completo. Va justo bajo el `h1` en las cuatro pantallas.
+- **DataStamp**: zona (si hay más de una, un `<select>` nativo sin caja: texto en negrita con subrayado punteado y una flecha chica, 44 px de alto, nombre accesible «Elegir zona»), "dato de ejemplo", fecha del último dato, escala corta (~10 km) que despliega el aviso completo. Va justo bajo el `h1` en las cuatro pantallas.
 - **EmptyState / LoadingState / ErrorState**: estados de pantalla, con texto y `role` adecuado.
 - **Icon**: un solo set SVG inline, trazo 2 px, 16/20/24 px (`sm`/`md`/`lg`). `Logo` (mismo archivo) es el símbolo de marca (sección 13).
 - **Plegable / Colapso**: ver sección 11.
@@ -123,6 +123,10 @@ Decisión del CTO del 2026-11-14: la portada muestra las chakras «como las buta
 - **Técnica:** vista isométrica con transformaciones CSS 3D sobre botones reales del DOM. Sin WebGL ni librerías 3D: los bloques siguen siendo botones con nombre accesible, foco y teclado, y funciona en teléfonos modestos.
 - **Canales por bloque:** color de semáforo, altura (verde bajo, amarillo medio, rojo alto), patrón (puntos, rayas, sólido), icono (check, triángulo, octógono) y palabra en el panel de detalle.
 - **Orden en móvil:** primero el resumen en palabras («2 piden actuar ahora»), después el campo, después el detalle de la chakra tocada. El detalle nunca depende de pasar el cursor.
+- **Cambiar de zona desde el campo** (CTO, 2026-11-15, NAS-66): deslizar el dedo en horizontal sobre el campo pasa a la zona siguiente (dedo a la izquierda) o a la anterior, y de la última vuelve a la primera. Cuenta como gesto con 48 px o más de recorrido y al menos 1,5 veces más horizontal que vertical (`web/src/lib/zonas.ts`). El campo no sigue al dedo: el nuevo entra desde el lado (`.zona-next`, `.zona-prev`). Un gesto nunca elige además una chakra.
+- **Fila de control bajo el campo:** flecha «zona anterior», un punto por zona (el actual es más ancho y de color de marca; decorativos), nombre de la zona, flecha «zona siguiente». Es la vía para teclado y lector de pantalla, y lo que deja descubrir el gesto. El cambio se anuncia con `role="status"`. Solo sale si hay más de una zona.
+- **Al cambiar de zona** la ficha vuelve a la chakra más urgente de la zona nueva y se quita el filtro por nivel. La zona es de toda la app: cambia también en Comparar, Calendario y Confianza.
+- **Límite conocido del gesto:** `.chk-wrap` es un contenedor con desplazamiento horizontal de reserva; con el gesto activo lleva `touch-action: pan-y`, así que una rejilla más ancha que la pantalla no se podría desplazar con el dedo. Hoy todas las zonas son de 3 x 4 y caben.
 - **Límites:** bloque tocable de 44 px o más en pantalla; sin desborde a 320 px; el movimiento respeta `prefers-reduced-motion`; sin sombras ni brillos decorativos.
 
 ## 9. Movimiento
@@ -132,6 +136,7 @@ Corto, con propósito, nada en bucle. Fuente: `tokens.css` e `index.css`.
 - `--dur-1` 120ms (pulsar) · `--dur-2` 200ms (entradas, plegables) · `--dur-3` 320ms (sin uso hoy) · `--ease-out` `cubic-bezier(.2,.8,.2,1)`.
 - `.page-in`: sube 8 px y funde, `--dur-2`. Solo en el `<main>` de `AppShell` (se remonta por ruta).
 - `.fade-in`: solo opacidad, `--dur-2`. Para lo que aparece o cambia dentro de la pantalla (detalle de la chakra elegida, rotación elegida, aviso de escala de `DataStamp`, bloque de agua al cambiar el tipo de año).
+- `.zona-next` / `.zona-prev`: el campo entra 24 px desde la derecha o la izquierda y funde, `--dur-2`. Solo al cambiar de zona con el gesto o las flechas; desde el `<select>` no se anima.
 - `.press`: `scale(.97)` al pulsar (`:active:not(:disabled)`), `--dur-1`. En todo botón y enlace de acción.
 - Reduce-motion: `@media (prefers-reduced-motion: reduce)` en `index.css` pone `animation-duration` y `transition-duration` en `.01ms`, retardos en 0, una sola iteración y `scroll-behavior: auto`, sobre `*, *::before, *::after` con `!important`. Los valores de arriba solo existen en `no-preference`.
 - Plegable: el alto anima `grid-template-rows` de `0fr` a `1fr` en `--dur-2` (`pantallas.css`); `visibility` se retrasa `--dur-2` al cerrar.
@@ -141,7 +146,7 @@ Corto, con propósito, nada en bucle. Fuente: `tokens.css` e `index.css`.
 
 Todas: `h1` (`text-fs-3 font-extrabold`) → `DataStamp` → la respuesta → detalle. `AppShell` pone antes la cabecera y, en `/`, la descripción de marca; y después el recordatorio y la barra de pestañas.
 
-- **Mis chakras** (`MisChakras`). Respuesta: la frase de resumen (`text-fs-2`) y el campo 3D. Orden: frase, `ChakraField`, contadores por nivel (filtro, `aria-pressed`), tarjeta de la chakra elegida (la más urgente de entrada) con acción y enlace a Comparar. Plegado: leyenda (`<details>`).
+- **Mis chakras** (`MisChakras`). Respuesta: la frase de resumen (`text-fs-2`) y el campo 3D. Orden: frase, `ChakraField`, fila para cambiar de zona, contadores por nivel (filtro, `aria-pressed`), tarjeta de la chakra elegida (la más urgente de entrada) con acción y enlace a Comparar. Plegado: leyenda (`<details>`).
 - **Comparar** (`Comparar`). Respuesta: el veredicto de la estrategia mejor posicionada. Orden: `YearTypeToggle`, `StrategyCard` principal (abierta), etiqueta «otras», `StrategyCard` compactas. Plegado: el detalle de cada tarjeta y cada compacta entera.
 - **Calendario** (`Calendario`). Respuesta: cuánta tierra queda sin cultivo por rotación y el calendario de la elegida. Orden: lista de rotaciones (botones `aria-pressed` con `RiskBadge`), nota de año seco, `Rotacion` (rejilla de 12 meses + lista `sr-only`), leyenda. Plegado: leyenda (`Plegable`). La lista para lector de pantalla sale de los tramos reales (`tramosSembrados`), no de `segmentosAnio`, porque estos se parten en el corte de julio.
 - **Confianza** (`Confianza`). Respuesta: el titular «aciertos de cada 10». Orden: titular, gráfico (con tabla en `<details>`), aviso de fuente alternativa si aplica, «los números» y «lo que no sabemos» (`Plegable`), `TechReviewCallout`. Plegado: números, límites y tabla.
