@@ -70,6 +70,8 @@ Cada nivel usa los cuatro canales a la vez. Nunca solo color: el verde `#17602F`
 - **YearTypeToggle**: seco / normal / lluvioso, grupo de radios de 3 segmentos.
 - **StrategyCard**: veredicto, posición, 3 indicadores con ayuda de una frase, desplegable (por qué, evidencia + fuente, beneficios, lo que no sabemos, técnico). La principal (variante `principal`) lleva borde de marca de 2 px (`border-2 border-brand`); las demás (variante `compacta`) son un `Plegable`.
 - **DataStamp**: zona (si hay más de una, un `<select>` nativo sin caja: texto en negrita con subrayado punteado y una flecha chica, 44 px de alto, nombre accesible «Elegir zona»), "dato de ejemplo", fecha del último dato, escala corta (~10 km) que despliega el aviso completo. Va justo bajo el `h1` en las cuatro pantallas.
+- **AsistenteIA**: botón flotante de 48 px (fondo `--surface`, borde `--brand`) con la mascota; abre un panel inferior (`role="dialog"`) con cabecera (mascota, nombre «Chakarero», «Asistente de IA», etiqueta «Experimental», cerrar), aviso fijo de que responde una IA y puede equivocarse, preguntas sugeridas, conversación y campo. El nombre y la mascota los pidió el CTO el 2026-11-15 (NAS-68). El aviso y la etiqueta no se quitan: el personaje no convierte al asistente en consejero.
+- **Mascota**: agricultor con sombrero en pixel art, SVG en línea de 16 × 16 (`shape-rendering="crispEdges"`), dibujado como matriz de letras en `Mascota.tsx`. Decorativa (`aria-hidden`). Colores de tokens (`--medio-solid`, `--medio-edge`, `--brand`, `--brand-tint`, `--ink`); la piel es el único color fijo (`#e0ac82`), porque no hay token. Sobre el morado de marca no contrasta: va siempre sobre `--surface`.
 - **EmptyState / LoadingState / ErrorState**: estados de pantalla, con texto y `role` adecuado.
 - **Icon**: un solo set SVG inline, trazo 2 px, 16/20/24 px (`sm`/`md`/`lg`). `Logo` (mismo archivo) es el símbolo de marca (sección 13).
 - **Plegable / Colapso**: ver sección 11.
@@ -137,10 +139,11 @@ Corto, con propósito, nada en bucle. Fuente: `tokens.css` e `index.css`.
 - `.page-in`: sube 8 px y funde, `--dur-2`. Solo en el `<main>` de `AppShell` (se remonta por ruta).
 - `.fade-in`: solo opacidad, `--dur-2`. Para lo que aparece o cambia dentro de la pantalla (detalle de la chakra elegida, rotación elegida, aviso de escala de `DataStamp`, bloque de agua al cambiar el tipo de año).
 - `.zona-next` / `.zona-prev`: el campo entra 24 px desde la derecha o la izquierda y funde, `--dur-2`. Solo al cambiar de zona con el gesto o las flechas; desde el `<select>` no se anima.
+- `.mascota-salta`: la mascota de la cabecera del asistente sube 1,5 px y baja, a pasos, cada 500 ms. Solo mientras se espera una respuesta; el estado lo dice el texto «Pensando…», no la mascota.
 - `.press`: `scale(.97)` al pulsar (`:active:not(:disabled)`), `--dur-1`. En todo botón y enlace de acción.
 - Reduce-motion: `@media (prefers-reduced-motion: reduce)` en `index.css` pone `animation-duration` y `transition-duration` en `.01ms`, retardos en 0, una sola iteración y `scroll-behavior: auto`, sobre `*, *::before, *::after` con `!important`. Los valores de arriba solo existen en `no-preference`.
 - Plegable: el alto anima `grid-template-rows` de `0fr` a `1fr` en `--dur-2` (`pantallas.css`); `visibility` se retrasa `--dur-2` al cerrar.
-- Excepciones que hay hoy: `.chev` (0.18s) y `.seg-opt` (0.15s) usan valores sueltos, no tokens; `.spin` (`LoadingState`, 1s, infinito) es el único bucle. Lo nuevo usa los tokens.
+- Excepciones que hay hoy: `.chev` (0.18s) y `.seg-opt` (0.15s) usan valores sueltos, no tokens; `.spin` (`LoadingState`, 1s, infinito) y `.mascota-salta` son los únicos bucles, y los dos solo duran lo que dura una espera. Lo nuevo usa los tokens.
 
 ## 10. Jerarquía de pantalla: una respuesta primero, el detalle plegado
 

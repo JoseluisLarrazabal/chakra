@@ -59,5 +59,7 @@
   .chev { transition: transform 0.18s ease-out; }
   .seg-opt { transition: background 0.15s; }
   .spin { animation: spin 1s linear infinite; }
+  .mascota-salta { animation: mascota-salta .5s steps(1, end) infinite; }
 }
+@keyframes mascota-salta { 50% { transform: translateY(-1.5px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
