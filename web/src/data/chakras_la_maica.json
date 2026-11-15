@@ -1,6 +1,6 @@
 {
   "zona": "La Maica",
-  "ultimoDato": "2026-11-11",
+  "ultimoDato": "2026-11-12",
   "esDatoDeEjemplo": false,
   "filas": 3,
   "columnas": 4,
@@ -87,14 +87,13 @@
       "columna": 1,
       "cultivo": "arveja",
       "etapaClave": "chk.etapa.flor",
-      "nivel": "alto",
+      "nivel": "medio",
       "motivo": "agua",
-      "accionClave": "chk.do.agua.alto",
+      "accionClave": "chk.do.agua.medio",
       "porQueClave": "chk.why.agua",
       "fuentes": [
         "POWER"
-      ],
-      "valor": 54
+      ]
     },
     {
       "id": "c7",
