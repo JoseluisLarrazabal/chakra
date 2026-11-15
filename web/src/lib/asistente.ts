@@ -16,12 +16,12 @@ export function construirContexto(e: RespuestaEstrategias, c: RespuestaChakras, 
   const L: string[] = [`zona: ${e.zona}`, `ultimo dato de las rotaciones: ${e.ultimoDato}`, `dato de ejemplo: ${e.esDatoDeEjemplo ? 'si' : 'no'}`, '', 'ROTACIONES']
   for (const s of e.estrategias) {
     const cult = s.cultivos.map((x) => `${t(`cultivo.${x.cultivo}`)} (${t(`mes.${x.mesDesde}`)}-${t(`mes.${x.mesHasta}`)})`).join(', ')
-    const agua = ANIOS.flatMap((a) => (s.agua[a] ? [`${t(`anio.${a}`)} ${s.agua[a].faltaAguaMm} mm ${nivel(s.agua[a].nivel)}`] : [])).join('; ')
-    L.push(`rotacion ${s.letra}: actual: ${s.esActual ? 'si' : 'no'}; cultivos: ${cult}; falta de agua: ${agua || 'sin dato'}; helada: ${nivel(s.helada.nivel)}; meses sin cultivo: ${s.suelo.mesesSinCultivo}`)
+    const agua = ANIOS.flatMap((a) => (s.agua[a] ? [`${t(`anio.${a}`)} ${s.agua[a].faltaAguaMm} mm (riesgo ${nivel(s.agua[a].nivel)})`] : [])).join('; ')
+    L.push(`rotacion ${s.letra}: actual: ${s.esActual ? 'si' : 'no'}; cultivos: ${cult}; falta de agua: ${agua || 'sin dato'}; riesgo de helada: ${nivel(s.helada.nivel)}; meses sin cultivo: ${s.suelo.mesesSinCultivo}`)
   }
   L.push('', 'CHAKRAS', `ultimo dato de las chakras: ${c.ultimoDato}`)
   for (const k of c.chakras) {
-    L.push(`chakra ${k.numero}: ${t(`cultivo.${k.cultivo}`)}, ${t(k.etapaClave)}; nivel: ${nivel(k.nivel)}; aviso: ${t(ACCION_NIVEL[k.nivel])}; que hacer: ${t(claveAccion(k), { valor: k.valor ?? 0 })}; motivo: ${t(k.porQueClave)}`)
+    L.push(`chakra ${k.numero}: ${t(`cultivo.${k.cultivo}`)}, ${t(k.etapaClave)}; riesgo: ${nivel(k.nivel)}; aviso: ${t(ACCION_NIVEL[k.nivel])}; que hacer: ${t(claveAccion(k), { valor: k.valor ?? 0 })}; motivo: ${t(k.porQueClave)}`)
   }
   const n = v.serie.length
   const ac = aciertosDeCada10(v.serie), r = correlacion(v.serie), rmse = errorTipico(v.serie)

@@ -16,6 +16,8 @@ describe('construirContexto', () => {
     const c = ctx('es')
     for (const s of ['320', '620', '580', 'La Maica', E.ultimoDato, C.ultimoDato]) expect(c).toContain(s)
     expect(c.length).toBeLessThan(8000)
+    expect(c).toContain('riesgo: ')
+    expect(c).not.toContain('; nivel: ')
   })
   it('trae el aviso de cada chakra', () => {
     const c = ctx('es')
