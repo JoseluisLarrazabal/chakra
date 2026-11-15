@@ -6,7 +6,7 @@ import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from 
 import { t } from '@/i18n'
 import es from '@/i18n/es.json'
 import { limpiarContexto, limpiarRespuesta, validar } from '../../api/chat'
-import { construirContexto, recortarHistorial, type Mensaje } from './asistente'
+import { construirContexto, esEntradaAsistente, recortarHistorial, type Mensaje } from './asistente'
 
 const E = estrategias as RespuestaEstrategias, C = chakras as RespuestaChakras, V = confianza as RespuestaConfianza
 const ctx = (lang: 'es' | 'en') => construirContexto(E, C, V, (k, p) => t(lang, k, p))
@@ -83,5 +83,12 @@ describe('limpiarRespuesta', () => {
     expect(limpiarRespuesta('* uno\n- dos')).toBe('• uno\n• dos')
     expect(limpiarRespuesta('## Título\ntexto')).toBe('Título\ntexto')
     expect(limpiarRespuesta('riego - medio: 120-320 mm')).toBe('riego - medio: 120-320 mm')
+  })
+})
+
+describe('esEntradaAsistente', () => {
+  it('solo es cierta con { asistente: true }', () => {
+    expect(esEntradaAsistente({ asistente: true })).toBe(true)
+    for (const x of [null, undefined, 3, 'a', {}, { asistente: false }, { asistente: 1 }]) expect(esEntradaAsistente(x)).toBe(false)
   })
 })

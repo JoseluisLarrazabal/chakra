@@ -31,6 +31,11 @@ export function construirContexto(e: RespuestaEstrategias, c: RespuestaChakras, 
   return L.join('\n')
 }
 
+/** ¿La entrada actual del historial es la que se empujó al abrir el panel? */
+export function esEntradaAsistente(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && (state as { asistente?: unknown }).asistente === true
+}
+
 /** La API exige que el primer mensaje sea del usuario: tras recortar se descarta lo que sobre al inicio. */
 export function recortarHistorial(mensajes: Mensaje[], max = 8): Mensaje[] {
   const r = mensajes.slice(-max)
