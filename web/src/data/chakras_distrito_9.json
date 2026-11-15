@@ -74,7 +74,7 @@
       "etapaClave": "chk.etapa.flor",
       "nivel": "medio",
       "motivo": "agua",
-      "accionClave": "chk.do.agua.medio.sin",
+      "accionClave": "chk.do.agua.medio",
       "porQueClave": "chk.why.agua",
       "fuentes": [
         "POWER"

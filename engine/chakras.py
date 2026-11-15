@@ -21,7 +21,7 @@ OBLIGATORIAS = ("T2M_MAX", "T2M_MIN", "RH2M", "WS2M", "PRECTOTCORR")
 ETAPAS = {"inicial": "chk.etapa.siembra", "desarrollo": "chk.etapa.brote",
           "media": "chk.etapa.flor", "final": "chk.etapa.madura"}
 CLAVES_I18N = sorted(set(ETAPAS.values()) | {
-    "chk.etapa.descanso", "chk.do.agua.alto", "chk.do.agua.medio.sin", "chk.do.agua.bajo",
+    "chk.etapa.descanso", "chk.do.agua.alto", "chk.do.agua.medio", "chk.do.agua.bajo",
     "chk.why.agua", "chk.do.suelo.medio", "chk.do.suelo.bajo", "chk.why.suelo",
     "chk.do.sin", "chk.why.sin"})
 
@@ -85,7 +85,7 @@ def estado(chakra: dict, filas: list[dict], zona: dict, cultivos: dict) -> dict:
     nivel = nivel_agua(d["agotamiento"], d["etc"], afa)
     r = {"cultivo": chakra["cultivo"], "etapaClave": etapa(c, (hoy - siembra).days + 1), "nivel": nivel,
          "motivo": "agua",
-         "accionClave": {"alto": "chk.do.agua.alto", "medio": "chk.do.agua.medio.sin",
+         "accionClave": {"alto": "chk.do.agua.alto", "medio": "chk.do.agua.medio",
                          "bajo": "chk.do.agua.bajo"}[nivel],
          "porQueClave": "chk.why.agua", "fuentes": ["POWER"]}
     if nivel == "alto":
