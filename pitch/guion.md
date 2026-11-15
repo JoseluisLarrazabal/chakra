@@ -54,7 +54,7 @@ decisión, pero quien decide es el agricultor.
 
 Hoy CHAKRA lee el pasado. Mañana aprende de cada chakra. Cuando el agricultor registre lo que
 siembra, riega y cosecha, con su permiso, nacerá un dato local que hoy no existe. Con varias
-campañas de esos registros, CHAKRA podrá anticipar el año que viene, no solo comparar los
+campañas de esos registros, la meta es que CHAKRA anticipe el año que viene, no solo comparar los
 pasados. Y el municipio tendrá esa información ordenada por zona, cultivo y campaña, para
 llevar el agua y el apoyo adonde hacen falta. Eso todavía no está hecho: es hacia donde vamos.
 CHAKRA: que la próxima siembra no sea una apuesta a ciegas.
@@ -106,7 +106,7 @@ CHAKRA supports the decision, and the farmer decides.
 
 Today CHAKRA reads the past. Tomorrow it learns from every plot. When farmers record what they
 plant, water and harvest, with their consent, local data is born that does not exist today.
-With several seasons of those records, CHAKRA can forecast the coming year, not only compare
+With several seasons of those records, the goal is for CHAKRA to forecast the coming year, not only compare
 past ones. And the municipality gets that information organized by zone, crop and season, to
 bring water and support where they are needed. That is not built yet: it is where we are going.
 CHAKRA: so the next planting is not a blind bet.
