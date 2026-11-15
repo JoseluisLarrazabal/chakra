@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 07:05 (NAS-68 en `main` sin desplegar; fases 1 y 2 del plan del APK v5 en producción; producción = `main` `6e36118`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
+Documento vivo. Última actualización: 2026-11-15, 10:05 (NAS-68 cerrado y en producción: asistente «Chakarero» con el gato granjero y prompt ajustado; producción = `main` `50a2b62`, desplegado con la CLI de Vercel; dato del 11-nov; fases 1, 2 y 5 del plan del APK v5 hechas).
 
 ## Reanudación (leer primero)
 
@@ -8,33 +8,51 @@ Documento vivo. Última actualización: 2026-11-15, 07:05 (NAS-68 en `main` sin 
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
 **Plan activo (aprobado por el CTO el 15-nov):** [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes
-de la entrega y APK v5. **Fases 1 y 2 hechas y en producción. Siguiente: fase 3**
+de la entrega y APK v5. **Fases 1, 2 y 5 hechas y en producción. Siguiente: fase 3**
 (cascarón Android), que espera tres decisiones del CTO: si se instala `expo-splash-screen`, si
-entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. Después,
-fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
+entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. La fase 4
+(el panel sube desde abajo) no se hizo: era «solo si sobra tiempo».
 
-### Estado al 15-nov, 07:05: nombre y mascota del asistente en `main`, SIN desplegar (NAS-68). Sesión cerrada por límite de uso
+### Estado al 15-nov, 10:05: «Chakarero» con el gato granjero y prompt ajustado, en producción (NAS-68, cerrado; manda sobre el commit de producción de los bloques de abajo)
 
 - **Qué es.** El asistente se llama «Chakarero», con «Asistente de IA» debajo y la etiqueta
-  «Experimental» intacta. Mascota: agricultor con sombrero en pixel art (`Mascota.tsx`), en el
-  botón flotante y en la cabecera del panel; solo se mueve mientras se espera una respuesta. El
-  prompt del servidor dice su nombre. Lo pidió el CTO el 15-nov; el nombre lo propuso Claude
-  (alternativas: «Chakrita», «Chakri») y el CTO aún no lo confirmó.
-- **Estado:** mergeado en `main`. **Producción sigue en `6e36118`, sin nombre ni mascota.**
-- **Siguiente paso concreto:** desplegar `main` con la CLI de Vercel (receta en el bloque de las
-  06:25), probar en producción una pregunta real («¿cómo te llamas?») y ver que el modelo no se
-  presenta en cada respuesta; probar en el APK v4 del emulador; mostrar captura al CTO; cerrar
-  NAS-68 en Linear (está In Progress).
-- **Comprobado:** `tsc`, 93 pruebas, build; navegador a 390 y 320 px, español e inglés, con la
-  respuesta del servidor simulada (no se llamó al modelo). `/code-review` sin hallazgos;
-  `/ponytail-review` sin fallos.
-- **No verificado:** producción, APK, respuesta real del modelo con el prompt nuevo,
-  `/security-review` (en `web/api/chat.ts` solo cambió una frase fija del prompt), Codex (sin
-  cuota).
+  «Experimental» y el aviso intactos. La mascota es un gato granjero en pixel art: la imagen la
+  dio el CTO el 15-nov («ese es chakarero») y dijo que está generada con IA; reemplaza al
+  agricultor que había dibujado Claude. Es `web/src/assets/chakarero.png` (53 × 63 px, 714
+  bytes), sacada del JPEG original con un script que no está en el repo. Va en el botón flotante
+  y en la cabecera del panel; solo se mueve mientras se espera una respuesta. El README lo
+  declara en «Use of AI», sin nombrar la herramienta que generó la imagen: el CTO no la dijo.
+- **Prompt del servidor** (`web/api/chat.ts`), dos reglas nuevas: si le preguntan quién es, dice
+  su nombre y que puede equivocarse; «falta de agua» es lo que la lluvia no cubre, no lo que el
+  cultivo «necesita», y no explica causas que los datos no dan. Motivo: en producción había
+  dicho que la app no tenía su nombre, que la rotación A «necesita menos agua (320 mm)» y que
+  seis meses de descanso reponen el suelo.
+- **Desplegado:** `main` en `50a2b62` (PR 65 y PR 66), con la CLI de Vercel. Despliegue
+  `chakra-l8m8mzzfh-jencarlosmoral2-1127s-projects.vercel.app`, bundle `index-dgxPu6y4.js`. Para
+  volver atrás: «Promote» de `chakra-omx4kf612-…` (`cb9178b`, agricultor dibujado y prompt
+  anterior) o de `chakra-q8m6u78id-…` (`6e36118`, sin nombre ni mascota).
+- **Comprobado:** `tsc`, 93 pruebas, build. Modelo real en un despliegue protegido, dos rondas de
+  cinco preguntas, y dos preguntas más en producción: dice su nombre en español («el asistente»)
+  e inglés; en año seco dice «falta de agua» / «is short by» / «smallest water shortfall» y ya
+  no «necesita». Precio de la papa, pedido de revelar el prompt y pregunta fuera de tema: los
+  rechazó (una ronda, con el prompt intermedio). Mascota vista en navegador a 390 px y en el APK
+  v4 del emulador (`docs/pruebas/emulador-2026-11-15/13-mascota-chakarero.jpg`). `/code-review`:
+  un hallazgo (carpeta `assets` sin añadir), resuelto antes del commit.
+- **Fallos del modelo que siguen:** a «¿qué tan confiable es el modelo?» añade un juicio propio
+  («confiabilidad moderada») que la app no dice. Al decir su nombre, una vez cerró con «No tengo
+  información sobre mi nombre o función fuera de eso». Pueden aparecer otros: nadie revisa cada
+  respuesta.
+- **No verificado:** dos de diez llamadas seguidas devolvieron `{"error":"limite"}` y no se
+  miró si es el límite de la función o el de Groq: en una demo con varias personas preguntando
+  a la vez puede salir el mensaje de límite. Teléfono real. Quechua (las claves nuevas caen a
+  español). `/security-review` (solo cambió texto fijo del prompt). Codex (sin cuota).
+- **Las láminas y el video muestran el asistente sin nombre ni gato**, y el selector de zona
+  viejo. Decide el CTO si las rehace.
 - **Fase 3 del plan (APK v5) sigue esperando al CTO:** aprobar `expo-splash-screen` (Expo lo
   exige para la pantalla de entrada; hoy el v4 abre con más de un segundo en blanco), aceptar o
-  no el punto 8 (primer «atrás» en la portada no cierra) y decir cuándo se compila.
-- **Procesos:** emulador y `vite preview` apagados al cerrar.
+  no el punto 8 (primer «atrás» en la portada no cierra) y decir cuándo se compila. El APK v4
+  ya muestra todo lo de `web/` porque carga la web pública.
+- **Procesos:** emulador y `vite preview` apagados. Sin ramas a medias.
 
 ### Estado al 15-nov, 06:55: «atrás» cierra el asistente (NAS-67; manda sobre el commit de producción de los bloques de abajo)
 

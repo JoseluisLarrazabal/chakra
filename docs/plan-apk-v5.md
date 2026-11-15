@@ -139,6 +139,12 @@ pixelada […] puede ser un granjero […] pero para el final».
   `prefers-reduced-motion` y no es un bucle largo.
 - La etiqueta «Experimental» y el aviso de que es IA y puede equivocarse se quedan.
 
+**Resultado (15-nov, hecho, en producción en `50a2b62`).** Nombre: «Chakarero». Mascota: no quedó
+el dibujo en SVG. El CTO dio una imagen propia, un gato granjero en pixel art generado con IA, y
+va como PNG de 53 × 63 px en `web/src/assets/`. El README lo declara. El prompt del servidor se
+ajustó para que el modelo diga su nombre y no llame «necesidad» a la falta de agua. Detalle y
+lo no verificado: `docs/handoff.md`, bloque de las 10:05.
+
 ## Orden y cortes
 
 1. Fase 1, fase 2, y recién ahí la fase 3. Después la fase 5. La fase 4 es la primera que se cae.
