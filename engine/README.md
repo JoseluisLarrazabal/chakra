@@ -182,10 +182,14 @@ semana del año en el periodo; no va en el JSON). Decisiones del equipo, sin fue
 - **Escala:** la referencia se lleva a la media y la desviación del modelo con un ajuste lineal, así
   se compara cuándo sube y baja el agua, no su nivel.
 
-Límites: es una comparación entre dos modelos, no hay medición. El ajuste de escala quita el sesgo,
-así que no se evalúa el nivel absoluto. Buena parte de la coincidencia viene de la estación de
-lluvias. La celda de la referencia mide unos 50 km. El modelo supone la rotación A sin riego en toda
-la zona. Las tres zonas dan casi lo mismo porque comparten la lluvia y la referencia.
+Límites: con SMAP (lo que usa `main`) se compara una medición de satélite de la capa de arriba del
+suelo, unos 5 cm, en un píxel de unos 9 km, contra el agua que el modelo calcula en la zona de
+raíces; la descarga no filtra por la bandera de calidad. Con `GWETROOT` es una comparación entre dos
+modelos, sin medición, y la celda mide unos 50 km. En los dos casos el ajuste de escala quita el
+sesgo, así que no se evalúa el nivel absoluto. Una parte de la coincidencia viene de la estación de
+lluvias: con SMAP la correlación de las anomalías es 0,63 a 0,65 y la semanal 0,68 a 0,69. El modelo
+supone la rotación A sin riego en toda la zona. Las tres zonas dan casi lo mismo: comparten la
+lluvia de POWER; no se comprobó si comparten el píxel de SMAP.
 
 ## SMAP
 
