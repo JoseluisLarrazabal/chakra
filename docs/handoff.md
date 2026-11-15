@@ -1,11 +1,15 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 06:30 (producción = `main` `333236f`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
+Documento vivo. Última actualización: 2026-11-15, 06:40 (plan del APK v5 propuesto; producción = `main` `333236f`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+**Plan propuesto, sin aprobar (15-nov, 06:35):** [plan-apk-v5.md](plan-apk-v5.md) — deslizar el
+campo entre zonas, selector de zona discreto, «atrás» que cierra el asistente, pantalla de
+entrada y APK v5. Lo pidió el CTO; falta su visto bueno. No se ha tocado código.
 
 ### Estado al 15-nov, 06:25: asistente de IA experimental en producción (NAS-65; manda sobre el commit de producción del bloque de las 06:10)
 
@@ -974,6 +978,8 @@ Fechas = objetivo sugerido, no plazo oficial (salvo 13-nov y 14-nov).
 
 ## Plan en curso
 
+- 2026-11-15: [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes de la entrega y APK v5.
+  **Propuesto, sin aprobar.**
 - 2026-11-14: [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. **Activo**
   (estado en «Reanudación», arriba).
 - 2026-11-03: [plan-pendientes.md](plan-pendientes.md) — resolver pendientes uno a uno.
