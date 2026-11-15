@@ -18,12 +18,12 @@ export function DataStamp({ zona, ultimoDato, esEjemplo = true }: { zona: string
       <p className="m-0 flex flex-wrap items-center gap-x-2">
         <Icon name="map" size="sm" />
         {zonas.length > 1 ? (
-          <label className="inline-flex items-center gap-2 font-bold text-ink">
-            {t('zone.pick')}
-            <select value={zonaId} onChange={(e) => setZonaId(e.target.value)} className="min-h-11 max-w-full rounded-r-1 border border-line bg-surface px-3 text-base font-bold text-ink">
+          <span className="relative inline-flex items-center font-bold text-ink">
+            <select aria-label={t('zone.pick')} value={zonaId} onChange={(e) => setZonaId(e.target.value)} className="min-h-11 max-w-full cursor-pointer appearance-none rounded-r-1 bg-transparent py-0 pl-1 pr-6 text-base font-bold text-ink underline decoration-dotted underline-offset-4">
               {zonas.map((z) => <option key={z.id} value={z.id}>{z.nombre}</option>)}
             </select>
-          </label>
+            <Icon name="chev" size="sm" className="pointer-events-none absolute right-1" />
+          </span>
         ) : <b className="text-ink">{t('zone', { zona })}</b>}
         <button type="button" aria-expanded={abierto} aria-label={t('scale.more')} onClick={() => setAbierto(!abierto)}
           className="press inline-flex min-h-11 items-center rounded-r-1 bg-transparent px-1 font-bold text-ink-2 underline decoration-dotted underline-offset-4">

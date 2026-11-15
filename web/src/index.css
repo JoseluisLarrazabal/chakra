@@ -41,9 +41,13 @@
 /* Movimiento base. Nada en bucle ni de más de 500 ms. */
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade-in { from { opacity: 0; } }
+@keyframes zona-next { from { opacity: 0; transform: translateX(24px); } }
+@keyframes zona-prev { from { opacity: 0; transform: translateX(-24px); } }
 @media (prefers-reduced-motion: no-preference) {
   .page-in { animation: page-in var(--dur-2) var(--ease-out) backwards; }
   .fade-in { animation: fade-in var(--dur-2) var(--ease-out) backwards; }
+  .zona-next { animation: zona-next var(--dur-2) var(--ease-out) backwards; }
+  .zona-prev { animation: zona-prev var(--dur-2) var(--ease-out) backwards; }
   .press { transition: transform var(--dur-1) var(--ease-out); }
   .press:active:not(:disabled) { transform: scale(.97); }
 }

@@ -21,8 +21,16 @@ describe('crearCargador', () => {
   })
   it('con archivos: lista las zonas y devuelve los de la zona pedida', () => {
     const c = crearCargador({ './estrategias_la_maica.json': falso('La Maica'), './estrategias_distrito_9.json': falso('Distrito 9') }, fx)
-    expect(c.zonasDisponibles()).toEqual([{ id: 'distrito_9', nombre: 'Distrito 9' }, { id: 'la_maica', nombre: 'La Maica' }])
+    expect(c.zonasDisponibles()).toEqual([{ id: 'la_maica', nombre: 'La Maica' }, { id: 'distrito_9', nombre: 'Distrito 9' }])
     expect(c.cargarEstrategias('distrito_9').zona).toBe('Distrito 9')
+  })
+  it('orden: la zona por defecto primero y el resto por nombre numérico', () => {
+    const c = crearCargador({ './estrategias_distrito_13.json': falso('Distrito 13'), './estrategias_distrito_9.json': falso('Distrito 9'), './estrategias_la_maica.json': falso('La Maica') }, fx)
+    expect(c.zonasDisponibles().map((z) => z.nombre)).toEqual(['La Maica', 'Distrito 9', 'Distrito 13'])
+  })
+  it('orden sin la zona por defecto: Distrito 9 antes que Distrito 13', () => {
+    const c = crearCargador({ './estrategias_distrito_13.json': falso('Distrito 13'), './estrategias_distrito_9.json': falso('Distrito 9') }, fx)
+    expect(c.zonasDisponibles().map((z) => z.nombre)).toEqual(['Distrito 9', 'Distrito 13'])
   })
   it('zona sin archivo de chakras o confianza cae al fixture', () => {
     const c = crearCargador({ './estrategias_la_maica.json': falso('La Maica') }, fx)

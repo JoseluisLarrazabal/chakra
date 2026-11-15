@@ -2,6 +2,8 @@
    Geometría: el plano de c x r bloques de lado L y separación .1L, girado rotateX(52) rotateZ(-45),
    mide (c + r + (c + r - 2) * .1) * L / sqrt(2) de ancho. L sale del ancho del contenedor. */
 .chk-wrap { container-type: inline-size; overflow-x: auto; } /* red de seguridad: una rejilla distinta de 3 x 4 que no quepa se desplaza en vez de desbordar la página */
+/* shortcut: con el gesto activo, una rejilla más ancha que la pantalla no se desplaza con el dedo; hoy todas las zonas son 3 x 4 y caben */
+.chk-swipe .chk-wrap { touch-action: pan-y; }
 .chk-stage {
   --u: calc(var(--cols) + var(--rows) + (var(--cols) + var(--rows) - 2) * 0.1);
   /* 1,4142 = sqrt(2); 1,01 = holgura. min 52 px: con rotateX(52) el rombo mide .87 L de alto, o sea 45 px o más */
