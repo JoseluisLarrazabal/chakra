@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, ToastAndroid, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import WebView from 'react-native-webview/lib/WebView.android'; // shortcut: los tipos de la raíz de la librería no compilan; solo Android.
@@ -10,6 +10,7 @@ const TEXTS = {
   enTitle: 'CHAKRA could not open',
   enBody: 'Check your internet connection and try again.',
   retry: 'Reintentar · Retry',
+  exitHint: 'Presione atrás otra vez para salir · Press back again to exit',
 };
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL || 'https://chakra-wheat.vercel.app';
@@ -26,12 +27,19 @@ export default function App() {
 function Screen() {
   const web = useRef<any>(null);
   const canGoBack = useRef(false);
+  const lastBackAt = useRef(0);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (!canGoBack.current) return false;
+      if (!canGoBack.current) {
+        const now = Date.now();
+        if (now - lastBackAt.current < 2000) return false;
+        lastBackAt.current = now;
+        ToastAndroid.show(TEXTS.exitHint, ToastAndroid.SHORT);
+        return true;
+      }
       web.current?.goBack();
       return true;
     });
