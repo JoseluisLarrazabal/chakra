@@ -1,11 +1,59 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-14, 23:40 (SMAP real en Confianza; marca elegida, portada nueva en producción).
+Documento vivo. Última actualización: 2026-11-14, 23:50 (NAS-59 cerrado; SMAP real en Confianza).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 14-nov, 23:50: NAS-59 cerrado (manda sobre el punto 1 de «Siguiente paso» del bloque de las 23:00)
+
+Lo que quedó sin verificar del pulido y de la marca ya se comprobó contra producción (Chrome
+sin cabeza, 320 y 412 px) y los fallos se arreglaron en el PR de la rama
+`nas-59-arreglos-pulido`.
+
+- **Pasa:** teclado y foco en las cuatro pantallas (orden lógico, contenido plegado sin paradas
+  de tabulación ni expuesto al árbol de accesibilidad, objetivos de 44 px o más); cambio de
+  ruta (el foco va a `main`, el título de la página cambia, hay enlace «Ir al contenido»);
+  movimiento reducido (0 animaciones en las cuatro pantallas; sin la preferencia la misma
+  medición detecta 46); Distrito 9 y Distrito 13 en Comparar, Calendario y Confianza, en
+  español e inglés (24 combinaciones sin desborde, sin errores de consola, sin claves crudas);
+  el anillo como favicon a 16 y 32 px (en fondo oscuro la baldosa casi se funde, contraste
+  1,16, pero la «C» se lee).
+- **Arreglado:**
+  1. Calendario, lista para lector de pantalla: la rotación B decía «Haba: de jul a ago» y
+     «Haba: de jun a jun»; ahora dice «Haba: de jun a ago». La lista sale de los tramos reales
+     (`tramosSembrados` en `web/src/lib/calendario.ts`), no de los segmentos visuales. Prueba
+     nueva con los datos reales; falla sin el arreglo.
+  2. Calendario: el tinte del botón de rotación elegido no se veía (`bg-surface` tapaba a
+     `bg-brand-tint`).
+  3. Portada: la píldora de filtro pulsada perdía el anillo de foco. El estado pulsado es ahora
+     un anillo interior (marca y blanco) y el `outline` queda para el foco. Comprobado en los
+     cuatro niveles.
+  4. El anillo de foco se recortaba 1 px dentro de los plegables (`.plg-inner`, de 4 a 6 px).
+  5. Claves sin uso borradas: `prio` y `cal.intro`. `rank` se queda: la usa
+     `web/src/lib/estrategias.test.ts`.
+- **Decidido no tocar (chairman, 14-nov):** `aria-controls` en el botón de escala de
+  `DataStamp` (`aria-expanded` solo es válido); mover el foco al `h1` al cambiar de ruta (hoy
+  va a un `main` sin nombre accesible: mejora opcional, falta probarla con lector real, NAS-51);
+  el orden de los meses de helada en la lista («jul, ago, jun», orden de año agrícola).
+- **Verificado en la rama:** `tsc -b` limpio, 69 de 69 pruebas de la web, build correcto;
+  `/code-review low` sin hallazgos (también sobre el rango `1d188a3^..fe66501`: de ahí salieron
+  los puntos 2 y 5); revisión ponytail sin hallazgos.
+- **No verificado:** lector de pantalla real; pestaña real del navegador; WebView de Android,
+  Safari y Firefox; quechua. Producción igual a `main` solo por nombre de bundle. La lista
+  para lector de pantalla ya no descarta tramos con meses fuera de 1 a 12 (los datos de hoy
+  no tienen ninguno).
+- **Codex: no verificado (sin cuota).** `/codex-debug verify-fix` salió con exit 3: límite de
+  uso hasta el 3-dic-2026. El mensaje ofrece «free trial of Plus»: puede que la sesión de
+  Codex de esta máquina no esté en la cuenta con Plus. Pendiente correrlo sobre los PR 38 y
+  el de NAS-59 cuando haya cuota.
+- **Pendiente que no es de Claude:** los PR 36 (README en inglés) y 37 (formulario de envío),
+  de Pedro y abiertos, citan GWETROOT, «8 de 10», 0,94 y «SMAP is not in the app yet». Ya no
+  es cierto (ver bloque de las 23:40). Aviso dejado en NAS-39; en los PR no se comentó.
+- **Siguiente paso concreto:** NAS-60 (`docs/design/DESIGN.md`), luego NAS-61 el domingo por
+  la mañana (refrescar datos antes de las 12:00), y lo del teléfono real (punto 6 de abajo).
 
 ### Estado al 14-nov, 23:40: SMAP real en Confianza (manda sobre lo que el bloque de las 23:00 dice de SMAP)
 
@@ -88,12 +136,12 @@ Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
 
 **Siguiente paso concreto, en orden (cada uno tiene su issue en Linear)**
 
-1. **NAS-59, lo no verificado del pulido y de la marca:** `/code-review low` sobre los PR 28,
+1. **HECHO (ver bloque de las 23:50).** NAS-59, lo no verificado del pulido y de la marca: `/code-review low` sobre los PR 28,
    31 y 32 (rango `1d188a3^..fe66501`); teclado y foco en los plegables; lector de pantalla
    con el `main` que se vuelve a montar al cambiar de ruta; movimiento reducido; Distrito 9 y
    Distrito 13 en Comparar, Calendario y Confianza; el anillo como icono de pestaña en un
    navegador real. Los arreglos, a un subagente Sonnet.
-2. **NAS-38 y NAS-39, SMAP** (abajo).
+2. **HECHO (ver bloque de las 23:40).** NAS-38 y NAS-39, SMAP.
 3. **PR 29 de Pedro (NAS-57): mergeado por él a las 23:17 y revisado después por el CTO
    (14-nov, 23:25). Sin hallazgos que arreglar.** La arveja de la rotación C pasa de 1-abr a
    1-jul. Comprobado: la cita es exacta (FAO, «Calendario de cultivos – América Latina y el

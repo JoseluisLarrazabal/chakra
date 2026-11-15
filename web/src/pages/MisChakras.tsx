@@ -53,7 +53,7 @@ export function MisChakras() {
             {CONTADORES.filter(({ nivel }) => nivel !== 'sin_dato' || conteo.sin_dato > 0).map(({ nivel, k, corto }) => (
               <button key={nivel} type="button" aria-pressed={filtro === nivel} disabled={conteo[nivel] === 0} onClick={() => setFiltro(filtro === nivel ? null : nivel)}
                 aria-label={t(conteo[nivel] === 1 ? 'chk.cnt.aria.1' : 'chk.cnt.aria', { palabra: t(k), n: conteo[nivel] })}
-                className={`press inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${FRANJA[nivel]} aria-pressed:outline-4 aria-pressed:outline-offset-2 aria-pressed:outline-brand`}>
+                className={`press inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${FRANJA[nivel]} aria-pressed:shadow-[inset_0_0_0_3px_var(--brand),inset_0_0_0_5px_var(--surface)]`}>
                 <Icon name={ICONO_NIVEL[nivel]} size="sm" /><span aria-hidden="true">{conteo[nivel]}</span><span aria-hidden="true"><Tr k={corto} /></span>
               </button>
             ))}

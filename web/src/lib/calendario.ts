@@ -41,6 +41,9 @@ export function segmentosAnio(tramos: readonly TramoCultivo[]): Segmento[] {
   return out
 }
 
+/** Tramos reales con cultivo (sin `sin_cultivo`), con su mes de inicio y fin: para la lista de lector de pantalla. */
+export const tramosSembrados = (tramos: readonly TramoCultivo[]): TramoCultivo[] => tramos.filter((t) => t.cultivo !== 'sin_cultivo')
+
 /** Meses de riesgo (1-12) -> tramos contiguos de filas, para dibujar las franjas. */
 export function rangosDeMeses(meses: readonly number[]): { fila: number; largo: number }[] {
   const set = new Set(meses.filter(esMes).map(filaDeMes))
