@@ -25,7 +25,7 @@ export function Plegable({ cabecera, children, abierto: inicial = false, classNa
     <div className={className}>
       <h2 className="m-0 text-base font-normal">
         <button type="button" aria-expanded={abierto} aria-controls={id} onClick={() => setAbierto(!abierto)}
-          className={`plg-btn pulsa flex min-h-tap w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-ink ${botonClass}`}>
+          className={`plg-btn press flex min-h-tap w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-ink ${botonClass}`}>
           <span className="min-w-0 flex-1">{cabecera(abierto)}</span>
           <Icon name="chev" size="md" className={`chev flex-none text-ink-2 ${abierto ? 'rotate-180' : ''}`} />
         </button>

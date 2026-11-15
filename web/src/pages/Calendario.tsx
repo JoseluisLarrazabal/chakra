@@ -98,7 +98,7 @@ export function Calendario() {
             return (
               <li key={e.id}>
                 <button type="button" aria-pressed={on} onClick={() => setElegida(e.id)}
-                  className={`pulsa flex min-h-tap w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-r-3 border bg-surface px-3 py-2 text-left font-bold text-ink ${on ? 'border-brand bg-brand-tint' : 'border-hair'}`}>
+                  className={`press flex min-h-tap w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-r-3 border bg-surface px-3 py-2 text-left font-bold text-ink ${on ? 'border-brand bg-brand-tint' : 'border-hair'}`}>
                   <span className="sr-only"><Tr k="cal.rot.sr" p={{ letra: e.letra }} /></span>
                   <span aria-hidden="true" className={`inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 text-white ${on ? 'bg-brand' : 'bg-ink'}`}>{e.letra}</span>
                   <RiskBadge nivel={e.suelo.nivel} />

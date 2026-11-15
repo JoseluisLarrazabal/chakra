@@ -16,7 +16,7 @@ export function YearTypeToggle({ value, onChange }: { value: TipoAnio; onChange:
       <legend className="mb-2 p-0 font-bold"><Tr k="year.label" /></legend>
       <div className="grid grid-cols-3 gap-2">
         {OPTS.map((o) => (
-          <label key={o.v} className="seg-opt pulsa">
+          <label key={o.v} className="seg-opt press">
             <input type="radio" name={name} value={o.v} checked={value === o.v} onChange={() => onChange(o.v)} className="absolute inset-0 cursor-pointer opacity-0" />
             <span><Tr k={o.k} /></span>
           </label>

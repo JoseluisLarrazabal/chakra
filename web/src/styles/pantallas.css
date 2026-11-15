@@ -1,4 +1,4 @@
-/* Comparar, Calendario y Confianza: plegables, fundidos y respuesta al toque. CSS puro. */
+/* Comparar, Calendario y Confianza: plegables, altura animada (los fundidos y .press vienen de index.css). CSS puro. */
 
 /* Plegable: el alto anima con grid-template-rows; cerrado se oculta con visibility (fuera del foco y de lectores). */
 .plg-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; }
@@ -9,15 +9,9 @@
 /* Insignia chica de nivel (indicador + palabra) */
 .lv-sm { min-height: 28px; gap: 4px; padding: 2px 6px; }
 
-.plg-btn:focus-visible, .pulsa:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.plg-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .plg-cuerpo { transition: grid-template-rows var(--dur-2, 200ms) var(--ease-out, ease-out), visibility 0s linear var(--dur-2, 200ms); }
   .plg-cuerpo[data-abierto="true"] { transition: grid-template-rows var(--dur-2, 200ms) var(--ease-out, ease-out), visibility 0s linear 0s; }
-  .pulsa { transition: transform var(--dur-1, 120ms) var(--ease-out, ease-out); }
-  .seg-opt.pulsa { transition: transform var(--dur-1, 120ms) var(--ease-out, ease-out), background 0.15s; }
-  /* al cambiar de año o de rotación, lo nuevo entra con un fundido corto */
-  .fade-in { animation: pant-fade var(--dur-2, 200ms) var(--ease-out, ease-out) both; }
 }
-.pulsa:active { transform: scale(0.97); }
-@keyframes pant-fade { from { opacity: 0; } to { opacity: 1; } }

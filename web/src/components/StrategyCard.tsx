@@ -50,7 +50,7 @@ function Cuerpo({ e, anio }: { e: Estrategia; anio: TipoAnio }) {
           <li key={r.k} className="grid grid-cols-[1fr_auto] items-center gap-x-2 border-t border-hair py-2 first:border-t-0">
             <button type="button" aria-expanded={help === r.k} aria-controls={`${uid}-help-${r.k}`} aria-label={t('help.toggle', { indicador: t(`ind.${r.k}`) })}
               onClick={() => setHelp(help === r.k ? null : r.k)}
-              className="plg-btn pulsa inline-flex min-h-tap cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-fs-1 font-bold text-ink">
+              className="plg-btn press inline-flex min-h-tap cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left text-fs-1 font-bold text-ink">
               <Icon name={IND_ICON[r.k]} size="lg" />
               <span><Tr k={`ind.${r.k}`} /></span>
               <Icon name="help" size="sm" className="text-ink-2" />
@@ -67,7 +67,7 @@ function Cuerpo({ e, anio }: { e: Estrategia; anio: TipoAnio }) {
         ))}
       </ul>
       <button type="button" aria-expanded={open} aria-controls={detId} onClick={() => setOpen(!open)}
-        className="plg-btn pulsa flex min-h-tap w-full cursor-pointer items-center justify-between gap-2 border-0 border-t border-hair bg-transparent px-0 font-bold text-brand">
+        className="plg-btn press flex min-h-tap w-full cursor-pointer items-center justify-between gap-2 border-0 border-t border-hair bg-transparent px-0 font-bold text-brand">
         <span><Tr k={open ? 'more.close' : 'more.open'} /></span>
         <Icon name="chev" size="sm" className={`chev ${open ? 'rotate-180' : ''}`} />
       </button>
