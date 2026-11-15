@@ -184,20 +184,26 @@
           "mesHasta": 3
         },
         {
-          "cultivo": "arveja",
+          "cultivo": "sin_cultivo",
           "mesDesde": 4,
           "mesHasta": 6
         },
         {
-          "cultivo": "sin_cultivo",
+          "cultivo": "arveja",
           "mesDesde": 7,
+          "mesHasta": 9
+        },
+        {
+          "cultivo": "sin_cultivo",
+          "mesDesde": 10,
           "mesHasta": 10
         }
       ],
       "riesgosMes": {
         "helada": [
-          5,
-          6
+          7,
+          8,
+          9
         ],
         "faltaAguaSeco": [
           11,
@@ -205,23 +211,23 @@
           1,
           2,
           3,
-          4,
-          5,
-          6
+          7,
+          8,
+          9
         ]
       },
       "agua": {
         "seco": {
           "nivel": "alto",
-          "faltaAguaMm": 490
+          "faltaAguaMm": 580
         },
         "normal": {
           "nivel": "alto",
-          "faltaAguaMm": 410
+          "faltaAguaMm": 530
         },
         "lluvioso": {
           "nivel": "alto",
-          "faltaAguaMm": 320
+          "faltaAguaMm": 440
         }
       },
       "helada": {
@@ -235,7 +241,7 @@
       "evidencia": [
         {
           "textoClave": "ev.agua",
-          "valor": 490,
+          "valor": 580,
           "fuentes": [
             "POWER"
           ],
