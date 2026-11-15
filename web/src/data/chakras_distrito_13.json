@@ -1,6 +1,6 @@
 {
   "zona": "Distrito 13",
-  "ultimoDato": "2026-11-12",
+  "ultimoDato": "2026-11-11",
   "esDatoDeEjemplo": false,
   "filas": 3,
   "columnas": 4,
@@ -87,13 +87,14 @@
       "columna": 1,
       "cultivo": "arveja",
       "etapaClave": "chk.etapa.flor",
-      "nivel": "medio",
+      "nivel": "alto",
       "motivo": "agua",
-      "accionClave": "chk.do.agua.medio",
+      "accionClave": "chk.do.agua.alto",
       "porQueClave": "chk.why.agua",
       "fuentes": [
         "POWER"
-      ]
+      ],
+      "valor": 52
     },
     {
       "id": "c7",
