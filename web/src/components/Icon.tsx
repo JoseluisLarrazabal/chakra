@@ -30,15 +30,12 @@ export function Icon({ name, size = 'md', className = '' }: { name: IconName; si
   )
 }
 
-/** Símbolo de marca: parcela con tres terrazas y un círculo de sol o agua. Legible a 16 px. */
+/** Símbolo de marca «Anillo de rotación»: tres arcos y un punto en la abertura. Sin contenedor; hereda el color de marca. */
 export function Logo({ size = 32 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="flex-none">
-      <rect width="24" height="24" rx="5" fill="var(--brand)" />
-      <rect x="4" y="15.5" width="16" height="3.2" fill="var(--ground)" />
-      <rect x="4" y="10.8" width="11" height="3.2" fill="var(--ground)" />
-      <rect x="4" y="6.1" width="6" height="3.2" fill="var(--ground)" />
-      <circle cx="17.2" cy="7.2" r="2.6" fill="var(--ground)" />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="flex-none text-brand">
+      <path d="M17.95 17.35A8 8 0 0 1 7.53 18.63M6.05 17.35A8 8 0 0 1 5.87 6.86M7.3 5.53A8 8 0 0 1 17.75 6.44" fill="none" stroke="currentColor" strokeWidth="4" />
+      <circle cx="20" cy="12" r="2.4" fill="currentColor" />
     </svg>
   )
 }
