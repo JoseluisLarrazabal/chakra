@@ -100,3 +100,7 @@ We declare our use of AI tools as the event rules ask.
 | `docs/` | Design system, plan, working notes (in Spanish) |
 
 Working notes and research from before the hackathon are in Spanish. The folders `01-…` to `14-…` hold our reading notes on the fourteen challenges, written before choosing one.
+
+## Team
+
+Jaguar Code: Pedro Rolon Fenalti and Jose Luis Larrazabal.
