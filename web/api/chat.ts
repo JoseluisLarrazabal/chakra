@@ -5,7 +5,8 @@ interface Datos { lang: Lang; contexto: string; mensajes: Mensaje[] }
 const LANGS: readonly string[] = ['es', 'en', 'qu']
 const MAX_CONTEXTO = 12_000
 const MAX_MENSAJES = 8
-const MAX_CONTENIDO = 600
+const MAX_CONTENIDO_USUARIO = 600
+const MAX_CONTENIDO_ASISTENTE = 4000
 
 const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -22,7 +23,7 @@ export function validar(cuerpo: unknown): { ok: true; datos: Datos } | { ok: fal
   const limpios: Mensaje[] = []
   for (const m of mensajes) {
     if (!esObjeto(m) || (m.role !== 'user' && m.role !== 'assistant')) return { ok: false, error: 'mensajes' }
-    if (typeof m.content !== 'string' || m.content.length < 1 || m.content.length > MAX_CONTENIDO) return { ok: false, error: 'mensajes' }
+    if (typeof m.content !== 'string' || m.content.length < 1 || m.content.length > (m.role === 'user' ? MAX_CONTENIDO_USUARIO : MAX_CONTENIDO_ASISTENTE)) return { ok: false, error: 'mensajes' }
     limpios.push({ role: m.role, content: m.content })
   }
   if (limpios[0].role !== 'user' || limpios[limpios.length - 1].role !== 'user') return { ok: false, error: 'mensajes' }
@@ -87,7 +88,7 @@ export async function POST(request: Request): Promise<Response> {
       headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'openai/gpt-oss-120b',
-        max_completion_tokens: 1500,
+        max_completion_tokens: 700,
         reasoning_effort: 'low',
         messages: [{ role: 'system', content: SISTEMA(lang, contexto) }, ...mensajes],
       }),

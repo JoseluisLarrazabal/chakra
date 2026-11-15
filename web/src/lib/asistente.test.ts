@@ -4,6 +4,7 @@ import chakras from '@/data/chakras_la_maica.json'
 import confianza from '@/data/confianza_la_maica.json'
 import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
 import { t } from '@/i18n'
+import es from '@/i18n/es.json'
 import { limpiarContexto, validar } from '../../api/chat'
 import { construirContexto, recortarHistorial, type Mensaje } from './asistente'
 
@@ -15,6 +16,10 @@ describe('construirContexto', () => {
     const c = ctx('es')
     for (const s of ['320', '620', '580', 'La Maica', E.ultimoDato, C.ultimoDato]) expect(c).toContain(s)
     expect(c.length).toBeLessThan(8000)
+  })
+  it('trae el aviso de cada chakra', () => {
+    const c = ctx('es')
+    expect(c).toContain((es as Record<string, string>)['chk.accion.alto'])
   })
   it('no deja frases rotas sin cifra', () => {
     for (const l of ['es', 'en'] as const) expect(ctx(l)).not.toMatch(/faltar?n?\s+mm/)
@@ -39,6 +44,12 @@ describe('validar', () => {
       { ...ok, mensajes: [{ role: 'assistant', content: 'a' }, { role: 'user', content: 'b' }] },
     ]
     for (const m of malos) expect(validar(m).ok).toBe(false)
+  })
+  it('el límite de 600 es solo del usuario; el asistente admite 4000', () => {
+    const h = (a: number) => ({ ...ok, mensajes: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'x'.repeat(a) }, { role: 'user', content: 'b' }] })
+    expect(validar(h(601)).ok).toBe(true)
+    expect(validar(h(4000)).ok).toBe(true)
+    expect(validar(h(4001)).ok).toBe(false)
   })
   it('no pasa campos extra', () => {
     const r = validar({ ...ok, extra: 1, mensajes: [{ role: 'user', content: 'a', x: 1 }] })

@@ -1,6 +1,6 @@
 import type { Lang } from '@/i18n'
 import type { NivelRiesgo, RespuestaChakras, RespuestaConfianza, RespuestaEstrategias, TipoAnio } from '@/types'
-import { claveAccion } from './chakras'
+import { ACCION_NIVEL, claveAccion } from './chakras'
 import { aciertosDeCada10, correlacion, errorTipico } from './confianza'
 
 type T = (key: string, params?: Record<string, string | number>) => string
@@ -21,7 +21,7 @@ export function construirContexto(e: RespuestaEstrategias, c: RespuestaChakras, 
   }
   L.push('', 'CHAKRAS', `ultimo dato de las chakras: ${c.ultimoDato}`)
   for (const k of c.chakras) {
-    L.push(`chakra ${k.numero}: ${t(`cultivo.${k.cultivo}`)}, ${t(k.etapaClave)}; nivel: ${nivel(k.nivel)}; ${t(claveAccion(k), { valor: k.valor ?? 0 })}`)
+    L.push(`chakra ${k.numero}: ${t(`cultivo.${k.cultivo}`)}, ${t(k.etapaClave)}; nivel: ${nivel(k.nivel)}; aviso: ${t(ACCION_NIVEL[k.nivel])}; que hacer: ${t(claveAccion(k), { valor: k.valor ?? 0 })}; motivo: ${t(k.porQueClave)}`)
   }
   const n = v.serie.length
   const ac = aciertosDeCada10(v.serie), r = correlacion(v.serie), rmse = errorTipico(v.serie)

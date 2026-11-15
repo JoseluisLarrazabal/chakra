@@ -57,8 +57,8 @@ export function AsistenteIA() {
         <Icon name="chat" size="lg" />
       </button>
       {abierto && (
-        <div id={id} ref={panel} role="dialog" aria-modal="true" aria-labelledby={`${id}-t`} onKeyDown={onKey}
-          className="fade-in fixed inset-x-0 bottom-0 z-40 flex max-h-[75dvh] flex-col gap-3 rounded-t-r-3 border-2 border-b-0 border-hair bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-3 sm:right-3 sm:w-[26rem] sm:rounded-b-r-3 sm:border-b-2">
+        <div id={id} ref={panel} role="dialog" tabIndex={-1} aria-modal="true" aria-labelledby={`${id}-t`} onKeyDown={onKey}
+          className="fade-in outline-none fixed inset-x-0 bottom-0 z-40 flex max-h-[75dvh] flex-col gap-3 rounded-t-r-3 border-2 border-b-0 border-hair bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-3 sm:right-3 sm:w-[26rem] sm:rounded-b-r-3 sm:border-b-2">
           <div className="flex items-center gap-2">
             <h2 id={`${id}-t`} className="m-0 text-fs-2 font-extrabold"><span>{t('ia.titulo')}</span></h2>
             <span className="rounded-r-1 border-2 border-medio-edge bg-medio-bg px-2 text-medio-fg font-bold">{t('ia.exp')}</span>
