@@ -5,9 +5,11 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import WebView from 'react-native-webview/lib/WebView.android'; // shortcut: los tipos de la raíz de la librería no compilan; solo Android.
 
 const TEXTS = {
-  errorTitle: 'No se pudo abrir CHAKRA',
-  errorBody: 'Revisa tu conexión a internet y que el servidor de la app esté encendido.',
-  retry: 'Reintentar',
+  esTitle: 'No se pudo abrir CHAKRA',
+  esBody: 'Revise su conexión a internet y vuelva a intentar.',
+  enTitle: 'CHAKRA could not open',
+  enBody: 'Check your internet connection and try again.',
+  retry: 'Reintentar · Retry',
 };
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL || 'https://chakra-wheat.vercel.app';
@@ -61,8 +63,10 @@ function Screen() {
       )}
       {failed && (
         <View style={[styles.center, styles.overlay]}>
-          <Text style={styles.title}>{TEXTS.errorTitle}</Text>
-          <Text style={styles.body}>{TEXTS.errorBody}</Text>
+          <Text accessibilityLanguage="es" style={styles.title}>{TEXTS.esTitle}</Text>
+          <Text accessibilityLanguage="es" style={styles.body}>{TEXTS.esBody}</Text>
+          <Text accessibilityLanguage="en" style={styles.title}>{TEXTS.enTitle}</Text>
+          <Text accessibilityLanguage="en" style={styles.body}>{TEXTS.enBody}</Text>
           <Pressable accessibilityRole="button" style={styles.button} onPress={retry}>
             <Text style={styles.buttonText}>{TEXTS.retry}</Text>
           </Pressable>
@@ -78,6 +82,6 @@ const styles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   title: { fontSize: 20, fontWeight: '700', marginBottom: 8, textAlign: 'center' },
   body: { fontSize: 16, textAlign: 'center', marginBottom: 16 },
-  button: { minHeight: 48, minWidth: 160, paddingHorizontal: 24, borderRadius: 8, backgroundColor: '#1b5e20', alignItems: 'center', justifyContent: 'center' },
+  button: { minHeight: 48, minWidth: 160, paddingHorizontal: 24, borderRadius: 8, backgroundColor: '#4a1942', alignItems: 'center', justifyContent: 'center' },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });

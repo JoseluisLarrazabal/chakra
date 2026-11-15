@@ -35,6 +35,18 @@ CTO el 15-nov. La hizo Claude con `adb` sobre un emulador; nadie tocó un teléf
    texto está en `app/App.tsx`: arreglarlo pide otro APK y cambiar su enlace en el README y en el
    formulario.
 
+### Arreglo del fallo 1 (NAS-63), visto en Expo Go
+
+El mismo día se cambió `app/App.tsx`: la pantalla muestra siempre español e inglés, trata de
+«usted», ya no habla del servidor y el botón usa el color de marca. Captura:
+`9-sin-conexion-nueva.jpg` (a la izquierda la pantalla sin red; a la derecha, tras «Reintentar ·
+Retry» con la red de vuelta).
+
+Se vio con Expo Go 58 en el mismo emulador, no con un APK: el bundle se sirvió por `adb reverse`
+con el emulador en modo avión. El engranaje de la esquina es de Expo Go, no de la app. **El APK
+v4 sigue con la pantalla vieja** hasta que se compile uno nuevo. No se probó con TalkBack si lee
+cada bloque en su idioma.
+
 ## Observaciones que no son fallos
 
 - **El APK no abre sin red.** Ya se sabía: es un `WebView` de la web pública, sin copia dentro.
