@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 06:50 (fase 1 del plan del APK v5 en producción; producción = `main` `dbfaabc`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
+Documento vivo. Última actualización: 2026-11-15, 06:55 (fases 1 y 2 del plan del APK v5 en producción; producción = `main` `6e36118`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
 
 ## Reanudación (leer primero)
 
@@ -8,8 +8,30 @@ Documento vivo. Última actualización: 2026-11-15, 06:50 (fase 1 del plan del A
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
 **Plan activo (aprobado por el CTO el 15-nov):** [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes
-de la entrega y APK v5. **Fase 1 hecha y en producción. Siguiente: fase 2** («atrás» cierra el
-asistente). El APK v5 no se compila hasta que el CTO lo pida.
+de la entrega y APK v5. **Fases 1 y 2 hechas y en producción. Siguiente: fase 3**
+(cascarón Android), que espera tres decisiones del CTO: si se instala `expo-splash-screen`, si
+entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. Después,
+fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
+
+### Estado al 15-nov, 06:55: «atrás» cierra el asistente (NAS-67; manda sobre el commit de producción de los bloques de abajo)
+
+- **Qué es.** Abrir el panel del asistente añade una entrada al historial; «atrás» la consume y
+  cierra el panel. Antes, en la portada, «atrás» cerraba la app. La pregunta sugerida en inglés
+  dice «plot 6».
+- **Desplegado:** `main` en `6e36118` (PR 63), con la CLI de Vercel. Despliegue
+  `chakra-q8m6u78id-jencarlosmoral2-1127s-projects.vercel.app`. Para volver atrás: «Promote» de
+  `chakra-9u53ddbyz-…` (`dbfaabc`).
+- **Comprobado:** `tsc`, 93 pruebas, build; navegador a 390 px; APK v4 en el emulador (tabla en
+  `docs/pruebas/emulador-2026-11-15/README.md`). `/code-review` y `/ponytail-review` corridos;
+  sus dos hallazgos se aplicaron antes del merge.
+- **Conocido, sin arreglar:** si se recarga con el panel abierto, o se cambia de pantalla con el
+  panel abierto, queda una entrada huérfana y un «atrás» posterior no hace nada visible.
+- **`/ponytail-review` sobre NAS-66, hecho después de su merge** (el CTO preguntó por qué no se
+  había corrido; se había saltado sin motivo válido). Sin hallazgos que obliguen a tocar
+  producción. Anotados: el reinicio de ficha y filtro por zona no tiene prueba automática; la
+  entrada lateral del campo se repite si se vuelve con el selector a la zona a la que se llegó
+  con un gesto.
+- **Codex:** no verificado (sin cuota).
 
 ### Estado al 15-nov, 06:50: deslizar el campo para cambiar de zona (NAS-66; manda sobre el commit de producción de los bloques de abajo)
 
