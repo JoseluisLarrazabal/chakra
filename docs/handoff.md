@@ -1,11 +1,39 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 00:30 (APK probado en emulador; NAS-63 nuevo; NAS-28, 30, 40 y 51 cerrados; PR 36 y 37 con cambios pedidos).
+Documento vivo. Última actualización: 2026-11-15, 04:50 (NAS-63 en el código, sin APK nuevo; `gh` sin sesión; PR 36 y 37 con cambios pedidos).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 04:50: NAS-63 arreglado en el código, APK sin compilar; GitHub a medias (manda sobre lo de abajo)
+
+- **NAS-63:** `app/App.tsx` muestra la pantalla de «sin conexión» en español e inglés a la vez
+  («No se pudo abrir CHAKRA. Revise su conexión a internet y vuelva a intentar.» / «CHAKRA could
+  not open. Check your internet connection and try again.»), botón «Reintentar · Retry» en color
+  de marca. Pedido por el CTO el 15-nov, con la orden de **no compilar el APK todavía**.
+  - Por qué los dos idiomas: sin red el cascarón no sabe qué idioma eligió la persona en la web.
+  - Verificado: `cd app && npx tsc --noEmit` limpio; pantalla vista en Expo Go 58 en el emulador,
+    y «Reintentar» carga la app al volver la red
+    ([captura](pruebas/emulador-2026-11-15/9-sin-conexion-nueva.jpg)).
+  - No verificado: en un APK; con TalkBack. `/code-review` y `/ponytail-review` no se corrieron
+    (diff de textos y un color, revisado a mano). Codex: no verificado (sin cuota).
+  - **Falta:** compilar el APK v5 con EAS cuando el CTO lo pida y cambiar el enlace del APK en el
+    README (PR 36) y en el formulario (PR 37). Hasta entonces el APK v4 conserva la pantalla vieja.
+  - En el emulador quedó instalado Expo Go (lo instaló `expo start --android`).
+- **GitHub:** a las 04:18 UTC un `git pull` devolvió «Your account is suspended»; desde entonces
+  `gh` da `Bad credentials (HTTP 401)` y el perfil público del CTO da 404 sin sesión. SSH sigue
+  funcionando (`git fetch` y `git push`). El CTO dice que la web le funciona. Un
+  `gh auth login` suyo caducó sin completarse. **Sin `gh` no se pueden abrir, revisar ni mergear
+  PR, ni mirar el estado de Vercel.** Causa desconocida.
+- **Rama `nas-63-pantalla-sin-conexion`:** subida por SSH, sin PR hasta que vuelva `gh`. Este
+  bloque del handoff viaja en esa rama.
+- **Pedro, sin revisar en un PR:** commit `477a712` en `nas-26-demo-slides` (slides en español,
+  slides en inglés reescritas, `pitch/guion.md`). Revisado por SSH: cifras y maquetación bien.
+  Pendiente de decirle: la rama choca con `main` en `slides.html` y `slides.pdf`; slide 7 dice
+  «can forecast» / «puede anticipar» en presente para algo que no existe; slide 4 dice «Whether
+  our model can be trusted», más de lo que muestra la validación.
 
 ### Estado al 15-nov, 00:30: APK probado en emulador (completa el bloque de las 00:20)
 
