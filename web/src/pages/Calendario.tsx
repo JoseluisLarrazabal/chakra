@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarEstrategias } from '@/data'
 import { MESES_ANIO, rangosDeMeses, segmentosAnio } from '@/lib/calendario'
@@ -5,6 +6,7 @@ import type { Estrategia } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { Icon, type IconName } from '@/components/Icon'
 import { RiskBadge } from '@/components/RiskBadge'
+import { Plegable } from '@/components/Plegable'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
 
@@ -25,7 +27,7 @@ function Rotacion({ e }: { e: Estrategia }) {
   const { helada, faltaAguaSeco } = e.riesgosMes
   const n = e.suelo.mesesSinCultivo
   return (
-    <section className="flex flex-col gap-2 rounded-r-3 border-2 border-hair bg-surface p-3">
+    <section className="fade-in flex flex-col gap-2 rounded-r-3 border border-hair bg-surface p-3">
       <h2 className="flex items-center gap-2 text-fs-2 font-extrabold">
         <span aria-hidden="true" className="inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 bg-ink text-white">{e.letra}</span>
         <span className="min-w-0"><Tr k="cal.rot" p={{ letra: e.letra, cultivos: nombres }} /></span>
@@ -79,33 +81,43 @@ const LEYENDA: { k: string; clase: string; icono: IconName | null }[] = [
 
 export function Calendario() {
   const resp = cargarEstrategias(useZona().zonaId)
+  const [elegida, setElegida] = useState<string | null>(null)
+  const sel = resp.estrategias.find((e) => e.id === elegida) ?? resp.estrategias.find((e) => e.esActual) ?? resp.estrategias[0]
   return (
     <>
       <h1 className="text-fs-3 font-extrabold"><Tr k="t.cal" /></h1>
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
-      <p className="m-0"><Tr k="cal.intro" /></p>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-fs-2 font-extrabold"><Tr k="cal.sin.title" /></h2>
+        <p className="m-0 text-ink-2"><Tr k="cal.toque" /></p>
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {resp.estrategias.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-center gap-2 font-bold">
-              <span className="sr-only"><Tr k="cal.rot.sr" p={{ letra: e.letra }} /></span>
-              <span aria-hidden="true" className="inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 bg-ink text-white">{e.letra}</span>
-              <RiskBadge nivel={e.suelo.nivel} />
-              {e.suelo.mesesSinCultivo === 0 ? <Tr k="cal.sin.ninguno" />
-                : e.suelo.mesesSinCultivo === 1 ? <Tr k="soil.note.1" /> : <Tr k="soil.note.n" p={{ n: e.suelo.mesesSinCultivo }} />}
-            </li>
-          ))}
+          {resp.estrategias.map((e) => {
+            const on = e === sel
+            const n = e.suelo.mesesSinCultivo
+            return (
+              <li key={e.id}>
+                <button type="button" aria-pressed={on} onClick={() => setElegida(e.id)}
+                  className={`pulsa flex min-h-tap w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-r-3 border bg-surface px-3 py-2 text-left font-bold text-ink ${on ? 'border-brand bg-brand-tint' : 'border-hair'}`}>
+                  <span className="sr-only"><Tr k="cal.rot.sr" p={{ letra: e.letra }} /></span>
+                  <span aria-hidden="true" className={`inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 text-white ${on ? 'bg-brand' : 'bg-ink'}`}>{e.letra}</span>
+                  <RiskBadge nivel={e.suelo.nivel} />
+                  <span className="min-w-0 flex-1">
+                    {n === 0 ? <Tr k="cal.sin.ninguno" /> : n === 1 ? <Tr k="soil.note.1" /> : <Tr k="soil.note.n" p={{ n }} />}
+                  </span>
+                  {on && <Icon name="check" size="md" className="flex-none text-brand" />}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       </section>
 
-      <p className="m-0 flex items-start gap-2 font-bold"><Icon name="water" size="sm" className="mt-1" /><Tr k="cal.seco" /></p>
-      {resp.estrategias.map((e) => <Rotacion key={e.id} e={e} />)}
+      <p className="m-0 flex items-start gap-2 text-ink-2"><Icon name="water" size="sm" className="mt-1" /><Tr k="cal.seco" /></p>
+      {sel && <Rotacion key={sel.id} e={sel} />}
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-fs-2 font-extrabold"><Tr k="cal.leg.title" /></h2>
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+      <Plegable className="border-t border-hair pt-1" cabecera={() => <span className="text-fs-1 font-extrabold"><Tr k="cal.leg.title" /></span>}>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0 pb-2 pt-1">
           {LEYENDA.map((l) => (
             <li key={l.k} className="flex items-center gap-3">
               <span aria-hidden="true" className={`${l.clase} grid h-7 w-11 flex-none place-items-center rounded-r-1`}>
@@ -115,7 +127,7 @@ export function Calendario() {
             </li>
           ))}
         </ul>
-      </section>
+      </Plegable>
     </>
   )
 }
