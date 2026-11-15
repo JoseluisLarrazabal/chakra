@@ -1,5 +1,6 @@
 {
   "name": "web",
+  "description": "CHAKRA web app. Most of the code was written with AI coding assistants (Claude, by Anthropic) and reviewed and tested by the team.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
