@@ -128,7 +128,7 @@ abierto solo por esas dos cosas; si el CTO no las pide, se cierra con la entrega
   agricultor que había dibujado Claude. Es `web/src/assets/chakarero.png` (53 × 63 px, 714
   bytes), sacada del JPEG original con un script que no está en el repo. Va en el botón flotante
   y en la cabecera del panel; solo se mueve mientras se espera una respuesta. El README lo
-  declara en «Use of AI», sin nombrar la herramienta que generó la imagen: el CTO no la dijo.
+  declara en «Use of AI»; la imagen se generó con ChatGPT (dicho por el CTO el 15-nov).
 - **Prompt del servidor** (`web/api/chat.ts`), dos reglas nuevas: si le preguntan quién es, dice
   su nombre y que puede equivocarse; «falta de agua» es lo que la lluvia no cubre, no lo que el
   cultivo «necesita», y no explica causas que los datos no dan. Motivo: en producción había
