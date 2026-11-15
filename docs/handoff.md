@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 11:05 (asistente amplía lo que responde, NAS-71; APK v5 enlazado en el README; producción = `main` `c90292d`, desplegado con la CLI de Vercel; dato del 11-nov).
+Documento vivo. Última actualización: 2026-11-15, 11:10 (el repo de GitHub no se ve sin sesión; producción = `main` `c90292d`, desplegado con la CLI de Vercel; APK v5 por enlace de expo.dev; dato del 11-nov).
 
 ## Reanudación (leer primero)
 
@@ -12,6 +12,31 @@ de la entrega y APK v5. **Fases 1, 2, 3 (solo el punto 8) y 5 hechas; APK v5 com
 hizo: pantalla de entrada (`expo-splash-screen`, dependencia que el CTO no aprobó; eligió «punto
 8 y compilar») ni la fase 4 (el panel sube desde abajo, «solo si sobra tiempo»). El plan queda
 abierto solo por esas dos cosas; si el CTO no las pide, se cierra con la entrega.
+
+### Estado al 15-nov, 11:10: el repo de GitHub no se ve sin sesión; enlaces de la entrega
+
+- **Hallazgo.** Sin sesión iniciada dan 404 `github.com/JoseluisLarrazabal/chakra`, el perfil, el
+  README en `raw.githubusercontent.com` y la descarga de la «Release» `apk-v5`. Con la sesión del
+  CTO el repo figura como público y todo funciona. Coincide con el «Your account is suspended»
+  de la madrugada: la cuenta sigue marcada. Causa no confirmada. Cualquier enlace a ese repo le
+  da 404 al jurado.
+- **Decisión del CTO (15-nov):** no hace falta espejo del código; Space Apps no pidió
+  repositorio. El campo «Project» del formulario lleva la landing, que maneja Pedro desde su
+  repo. Claude no vio esa landing ni comprobó que abra sin sesión; si se sirve desde GitHub y la
+  cuenta de Pedro también está marcada, tampoco se verá. De madrugada el perfil de Pedro daba
+  404; no se volvió a mirar.
+- **APK.** El enlace que funciona sin sesión es el de expo.dev (bloque de las 10:45). No se sabe
+  cuánto dura: Expo guarda los archivos de compilación un tiempo limitado y el plazo no se
+  encontró en su documentación. Recomendado: subirlo a Google Drive con «cualquiera con el
+  enlace». Copia del APK probado: `~/Downloads/chakra-v5.apk` en la máquina del CTO
+  (sha256 `3a976e3c5bd8a222…`). La «Release» `apk-v5` existe en GitHub con el archivo; servirá si
+  restablecen la cuenta.
+- **Presentación del formulario** (campo «Project Demonstration»): láminas en
+  `https://claude.ai/artifact/BjUpTQipEt5K9P8U1RHFwQ`, de otra cuenta. Siete láminas, abre sin
+  sesión, cifras iguales a las de la app. Claude propuso cambiar tres frases que prometen de más
+  («If it does not know, it says so»; «in Spanish or English»; en notas, «That is why a farmer
+  can trust CHAKRA»). No vio las imágenes. No sabe si se cambiaron.
+- **Lo que sí abre sin sesión:** `https://chakra-wheat.vercel.app` y las láminas.
 
 ### Estado al 15-nov, 11:05: el asistente responde saludos, explica las pantallas y da sugerencias de los datos (NAS-71; manda sobre el commit de producción de los bloques de abajo)
 
