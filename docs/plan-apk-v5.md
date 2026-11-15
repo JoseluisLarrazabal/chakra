@@ -145,6 +145,13 @@ va como PNG de 53 × 63 px en `web/src/assets/`. El README lo declara. El prompt
 ajustó para que el modelo diga su nombre y no llame «necesidad» a la falta de agua. Detalle y
 lo no verificado: `docs/handoff.md`, bloque de las 10:05.
 
+## Resultado de la fase 3 (15-nov)
+
+El CTO eligió «punto 8 y compilar». Entró el punto 8 (NAS-70): el primer «atrás» en la portada
+avisa y no cierra. No entró la pantalla de entrada: pedía la dependencia `expo-splash-screen` y
+el CTO no la aprobó. APK v5 compilado desde `5ae0464` y probado en el emulador. Enlace y
+detalle: `docs/handoff.md`, bloque de las 10:45.
+
 ## Orden y cortes
 
 1. Fase 1, fase 2, y recién ahí la fase 3. Después la fase 5. La fase 4 es la primera que se cae.
