@@ -5,7 +5,7 @@ import confianza from '@/data/confianza_la_maica.json'
 import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
 import { t } from '@/i18n'
 import es from '@/i18n/es.json'
-import { limpiarContexto, validar } from '../../api/chat'
+import { limpiarContexto, limpiarRespuesta, validar } from '../../api/chat'
 import { construirContexto, recortarHistorial, type Mensaje } from './asistente'
 
 const E = estrategias as RespuestaEstrategias, C = chakras as RespuestaChakras, V = confianza as RespuestaConfianza
@@ -75,4 +75,13 @@ describe('recortarHistorial', () => {
     expect(r[6].role).toBe('user')
   })
   it('3 mensajes: iguales', () => expect(recortarHistorial(h(3))).toEqual(h(3)))
+})
+
+describe('limpiarRespuesta', () => {
+  it('quita marcas de markdown y deja el texto plano intacto', () => {
+    expect(limpiarRespuesta('a **alto** b')).toBe('a alto b')
+    expect(limpiarRespuesta('* uno\n- dos')).toBe('• uno\n• dos')
+    expect(limpiarRespuesta('## Título\ntexto')).toBe('Título\ntexto')
+    expect(limpiarRespuesta('riego - medio: 120-320 mm')).toBe('riego - medio: 120-320 mm')
+  })
 })

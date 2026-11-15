@@ -13,6 +13,9 @@ const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 /** El contexto viene del cliente: se quitan las etiquetas <datos> para que no pueda cerrar el bloque y colar instrucciones. */
 export const limpiarContexto = (c: string): string => c.replace(/<\s*\/?\s*datos\s*>/gi, '')
 
+/** La interfaz muestra texto plano: se quitan las marcas de markdown que el modelo deja pese al prompt. */
+export const limpiarRespuesta = (s: string): string => s.replace(/\*\*|__|`/g, '').replace(/^[ \t]*[*-][ \t]+/gm, '• ').replace(/^#+[ \t]+/gm, '')
+
 /** Valida el cuerpo y copia solo los campos conocidos: nada más llega al modelo. */
 export function validar(cuerpo: unknown): { ok: true; datos: Datos } | { ok: false; error: string } {
   if (!esObjeto(cuerpo)) return { ok: false, error: 'cuerpo' }
@@ -104,7 +107,7 @@ export async function POST(request: Request): Promise<Response> {
     const d: unknown = await r.json()
     const choices = esObjeto(d) ? d.choices : undefined
     const mensaje = Array.isArray(choices) && esObjeto(choices[0]) ? choices[0].message : undefined
-    const texto = esObjeto(mensaje) && typeof mensaje.content === 'string' ? mensaje.content.trim() : ''
+    const texto = esObjeto(mensaje) && typeof mensaje.content === 'string' ? limpiarRespuesta(mensaje.content).trim() : ''
     if (!texto) return json({ error: 'vacio' })
     return json({ texto })
   } catch (e) {
