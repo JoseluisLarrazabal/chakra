@@ -60,10 +60,21 @@ Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
    Distrito 13 en Comparar, Calendario y Confianza; el anillo como icono de pestaña en un
    navegador real. Los arreglos, a un subagente Sonnet.
 2. **NAS-38 y NAS-39, SMAP** (abajo).
-3. **PR 29 de Pedro** (`nas-57-fecha-arveja`, NAS-57): abierto y sin revisar. Toca `engine/`:
-   al mergearlo, regenerar `web/src/data/estrategias_*.json`
-   (`cd engine && .venv/bin/python comparador.py`), correr pytest y mirar Comparar y
-   Calendario. Aviso dejado a Pedro en NAS-57.
+3. **PR 29 de Pedro (NAS-57): mergeado por él a las 23:17 y revisado después por el CTO
+   (14-nov, 23:25). Sin hallazgos que arreglar.** La arveja de la rotación C pasa de 1-abr a
+   1-jul. Comprobado: la cita es exacta (FAO, «Calendario de cultivos – América Latina y el
+   Caribe», página impresa 47, PDF de 2006: arveja en Valles Interandinos, julio con riego y
+   septiembre sin riego; haba solo en el Altiplano); `comparador.py` regenera los tres
+   `estrategias_<zona>.json` sin diferencias; 74 pruebas del motor, 68 de la web, build
+   correcto. El orden de las rotaciones no cambia (A, B, C); la falta de agua de C sube
+   (La Maica, año seco: de 490 a 580 mm).
+   **Ojo con el despliegue:** Vercel bloquea los commits de Pedro (plan Hobby), así que su merge
+   no llegó a producción por sí solo; llega con el siguiente merge del CTO. Tras cualquier
+   merge de Pedro hay que mirar el estado de Vercel del commit en `main`
+   (`gh api repos/JoseluisLarrazabal/chakra/commits/<sha>/status`).
+   Queda de ese PR, anotado en NAS-59: en Calendario, el texto para lector de pantalla de la
+   rotación B dice «Haba: de jun a jun». Límite que sigue abierto: la fuente define los valles
+   hasta 2 000 msnm y las zonas están cerca de 2 550 m; el día 1 es elección del equipo.
 4. **NAS-60, `docs/design/DESIGN.md`:** sección de movimiento, jerarquía nueva de pantallas,
    los dos plegables y el símbolo.
 5. **NAS-61, domingo por la mañana:** `cd engine && .venv/bin/python chakras.py --descargar`,
@@ -93,7 +104,7 @@ Al cerrar la sesión no se apagó ni se desinstaló la app: queda a decisión de
 
 **Linear:** NAS-41 y NAS-58 cerrados. Creados el 14-nov noche: NAS-59 (lo no verificado),
 NAS-60 (DESIGN.md) y NAS-61 (refrescar datos el domingo), los tres del CTO, hito H4. Siguen In
-Progress: NAS-40, NAS-30, NAS-38, NAS-39. De Pedro, sin tocar: NAS-57 (con PR 29 abierto),
+Progress: NAS-40, NAS-30, NAS-38, NAS-39. De Pedro, sin tocar:
 NAS-29, NAS-26, NAS-53, NAS-51, NAS-28, NAS-24.
 
 **No verificado**
