@@ -1,11 +1,34 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-14, 23:48 (NAS-60 cerrado; NAS-59 cerrado; SMAP real en Confianza).
+Documento vivo. Última actualización: 2026-11-15, 00:10 (PR 39 de slides mergeado; PR 36 y 37 con cambios pedidos).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 00:10: PR 39 mergeado, PR 36 y 37 revisados (manda sobre el punto 2 de «Siguiente paso» del bloque de las 23:48)
+
+- **PR 39 (slides, parte de NAS-26) mergeado** por el CTO con squash (`af5a10d`). Aprobado por el
+  CTO el 15-nov («adelante con el merge») con el check de Vercel del PR en rojo: el rojo era el
+  bloqueo del plan Hobby a los commits de Pedro, no el build. Tras el merge, Vercel desplegó el
+  commit de `main` en verde. Revisado antes: las 7 páginas del PDF, `slides.html` y
+  `pitch/img/trust.png` (titular de SMAP). Slide 3 (320, 620 y 580 mm; helada baja, alta, alta;
+  6, 3 y 4 meses) y slide 5 («7 of 10», 108 de 150, 0,68) coinciden con los datos de La Maica.
+  NAS-26 sigue abierto: faltan el video de 30 s, el enlace público del PDF y el ensayo.
+- **PR 36 (README) y PR 37 (formulario) siguen abiertos**, con las cifras de SMAP ya puestas por
+  Pedro y cambios pedidos en comentarios del 15-nov, 04:00 UTC:
+  - Altitud: «valley near 2,550 m» no vale para Distrito 13 (2 884 m en `engine/zonas.json`).
+  - Solo README: «Node 20 or newer» se queda corto; Vite 8 pide `^20.19.0 || >=22.12.0`.
+  - Fuentes que faltan: NASA SRTM 30 m (altitud de las zonas) y OpenStreetMap (coordenadas).
+  - Solo formulario: el enlace de la demo depende de NAS-26.
+  Se mergean cuando Pedro suba esos cambios; el check de Vercel de sus PR seguirá en rojo.
+- **Hallazgo sin issue:** `conf.no.5` dice que gran parte de la coincidencia viene de la
+  estación. Con SMAP la correlación de anomalías es 0,63 a 0,65, casi igual a la total (0,68 a
+  0,69): el número propio no respalda la frase. Subestima, no infla. El README del PR 36 la
+  repite. Decide el CTO si se cambia.
+- **No verificado:** build de la rama del PR 36 (añade `description` a `web/package.json`; JSON
+  válido); contenido de los enlaces de NSIDC y AppEEARS del formulario.
 
 ### Estado al 14-nov, 23:48: NAS-60 cerrado y avisos en los PR de Pedro (manda sobre «Siguiente paso» de los bloques de abajo)
 
