@@ -1,11 +1,36 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 05:55 (NAS-61 y NAS-64 en `main`; README, formulario y slides de Pedro en `main`; **nada de esto está en producción: Vercel no despliega**).
+Documento vivo. Última actualización: 2026-11-15, 06:10 (producción = `main` `9bc0135`, desplegado con la CLI de Vercel; dato del 11-nov; NAS-64 arreglado en producción).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 06:10: producción al día por la CLI de Vercel (manda sobre «producción atrasada» del bloque de las 05:55)
+
+- **Desplegado a producción:** `main` en `9bc0135`, con `vercel deploy --prod` desde una copia
+  limpia del commit (`git archive`). Aprobado por el CTO el 15-nov («despega por cli de vercel»).
+  Despliegue `chakra-mvigndyoz-jencarlosmoral2-1127s-projects.vercel.app`, alias
+  https://chakra-wheat.vercel.app.
+  - Comprobado: responde 200; el bundle publicado (`index-C6f8M6HF.js`) es el mismo que el build
+    local de `main`; portada en inglés renderizada desde producción, con «Latest data: Nov 11,
+    2026» y la chakra 6 en «Act now».
+  - No comprobado en producción: la ficha de la chakra 5 (el arreglo de NAS-64 se vio en local
+    con el mismo código); Distrito 9 y 13.
+- **Dato publicado: el del 11-nov.** El CTO delegó la elección («elige que dato se publica»). Se
+  eligió el 11 porque el pitch, las capturas de las slides y el guion muestran la chakra 6 en
+  «actúe»; con el dato del 12 no queda ninguna. El PR 53 deshizo el refresco del PR 52 para que
+  `main` y producción sean el mismo commit: si Vercel vuelve y despliega `main`, no cambia nada.
+  Para volver al dato nuevo: `cd engine && .venv/bin/python chakras.py --descargar`.
+- **Cómo repetir el despliegue mientras Vercel no reaccione a GitHub:**
+  `D=$(mktemp -d) && git archive main | tar -x -C "$D" && cd "$D" && npx vercel link --yes
+  --project chakra && npx vercel deploy --prod --yes`. Se hace desde la raíz del repo, no desde
+  `web/`: el proyecto ya tiene `web` como directorio raíz. `vercel link` deja un `.env.local`
+  con un token en esa carpeta: es temporal y se borra con ella. Cómo revertir: en el panel de
+  Vercel, «Promote» sobre el despliegue anterior.
+- **Sigue igual:** Vercel no reacciona a los commits de GitHub; las cuentas de GitHub siguen
+  ocultas al público.
 
 ### Estado al 15-nov, 05:55: `main` al día, producción atrasada (leer primero; el bloque de las 05:35 sigue vigente para GitHub y Vercel)
 
