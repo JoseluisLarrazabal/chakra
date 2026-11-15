@@ -5,7 +5,7 @@ import confianza from '@/data/confianza_la_maica.json'
 import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
 import { t } from '@/i18n'
 import es from '@/i18n/es.json'
-import { limpiarContexto, limpiarRespuesta, validar } from '../../api/chat'
+import { limpiarContexto, limpiarRespuesta, pareceQuechua, SISTEMA, validar } from '../../api/chat'
 import { construirContexto, esEntradaAsistente, recortarHistorial, type Mensaje } from './asistente'
 
 const E = estrategias as RespuestaEstrategias, C = chakras as RespuestaChakras, V = confianza as RespuestaConfianza
@@ -90,5 +90,23 @@ describe('esEntradaAsistente', () => {
   it('solo es cierta con { asistente: true }', () => {
     expect(esEntradaAsistente({ asistente: true })).toBe(true)
     for (const x of [null, undefined, 3, 'a', {}, { asistente: false }, { asistente: 1 }]) expect(esEntradaAsistente(x)).toBe(false)
+  })
+})
+
+describe('quechua', () => {
+  const ok = { lang: 'es', contexto: 'x', mensajes: [{ role: 'user', content: 'hola' }] }
+  it('validar acepta qu y sigue rechazando otros idiomas', () => {
+    expect(validar({ ...ok, lang: 'qu' }).ok).toBe(true)
+    expect(validar({ ...ok, lang: 'fr' }).ok).toBe(false)
+  })
+  it('pareceQuechua: true con quechua, false con español, inglés o vacío', () => {
+    for (const q of ["¿Mayqin rotación aswan allin ch'aki watapaq?", 'Imataq sutiyki? Imatataq ruwayta atinki?', '¿Imaraykutaq chakra 6 nin: actúe ahora?']) expect(pareceQuechua(q)).toBe(true)
+    for (const q of ['¿Qué rotación me conviene en un año seco?', '¿Por qué la chakra 6 dice actúe ahora?', '¿A qué precio vendo la papa para ganar mucho?', 'Which rotation suits me best in a dry year?', 'What is your name?', '']) expect(pareceQuechua(q)).toBe(false)
+  })
+  it('SISTEMA solo menciona quechua si se le pide', () => {
+    for (const l of ['qu', 'es', 'en'] as const) expect(SISTEMA(l, 'x')).not.toContain('Quechua')
+    expect(SISTEMA('es', 'x', true)).toContain('The person wrote in Quechua.')
+    expect(SISTEMA('qu', 'x')).toContain('Answer in Spanish.')
+    expect(SISTEMA('en', 'x')).toContain('Answer in English.')
   })
 })
