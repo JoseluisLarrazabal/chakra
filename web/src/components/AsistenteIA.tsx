@@ -4,7 +4,6 @@ import { useI18n } from '@/i18n/context'
 import { useZona } from '@/data/zona'
 import { cargarChakras, cargarConfianza, cargarEstrategias } from '@/data'
 import { construirContexto, esEntradaAsistente, preguntar, recortarHistorial, type Mensaje } from '@/lib/asistente'
-import { Tr } from '@/i18n/Tr'
 import { Icon } from './Icon'
 import { Mascota } from './Mascota'
 import { Button } from '@/components/ui/button'
@@ -88,7 +87,6 @@ export function AsistenteIA() {
               <span aria-hidden="true" className="text-fs-2 leading-none">×</span>
             </button>
           </div>
-          {lang === 'qu' && <p role="note" className="m-0 rounded-r-1 border-2 border-medio-fg bg-medio-bg px-3 py-2 font-medium text-medio-fg"><Tr k="qu.note" /></p>}
           <p className="m-0 flex items-start gap-2 rounded-r-1 border-2 border-line bg-ground p-2 text-ink-2"><Icon name="shield" size="sm" className="mt-1" /><span>{t('ia.aviso')}</span></p>
           <div aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
             {items.length === 0 && [1, 2, 3].map((n) => (
