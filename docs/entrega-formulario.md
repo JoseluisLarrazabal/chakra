@@ -5,7 +5,7 @@ per form field, in the order of the form. Everything the judges read is in Engli
 
 Field list and rules: [design/referencias.md](design/referencias.md), section 3.
 
-**Before pasting, check the three open points at the end.**
+**Before pasting, check the open points at the end.**
 
 ## Project Name
 
@@ -44,8 +44,8 @@ CHAKRA is a web app, also packaged as an Android app, with four screens:
   should review.
 - **Calendar.** The farming year, July to June, month by month for each rotation, with the
   months of water shortage and possible frost.
-- **Trust.** How closely the model's soil moisture follows an independent NASA estimate, week
-  by week, with the numbers and the limits.
+- **Trust.** How closely the model's soil moisture follows the SMAP satellite, week by week,
+  with the numbers and the limits.
 
 The three rotations are: maize followed by bare soil (the current practice), maize followed by
 broad bean, and potato followed by pea.
@@ -61,9 +61,10 @@ broad bean, and potato followed by pea.
 4. Each farming year is labeled dry, normal or wet by rainfall terciles.
 5. The three rotations are simulated over 2001 to 2025 and scored on water, soil cover and
    frost.
-6. The model's weekly soil moisture is compared with NASA POWER root zone soil wetness
-   (`GWETROOT`). Over 156 weeks (July 2022 to June 2025) the two fall in the same tercile in
-   8 of every 10 weeks, with a correlation of 0.94.
+6. The model's weekly soil moisture is compared with SMAP satellite soil moisture. Over 150
+   weeks (July 2022 to June 2025) the two fall in the same tercile (drier than usual, normal,
+   wetter than usual) in about 7 of every 10 weeks: 108 of 150 in La Maica and Distrito 9, 104
+   of 150 in Distrito 13. Correlation is 0.68 to 0.69.
 
 **Who it is for and what they gain**
 
@@ -77,9 +78,10 @@ validation".
 **What makes it different**
 
 It says what it does not know. Every screen states "zone data, not your plot". The Trust
-screen explains that the validation is weak: the reference is itself a model estimate from the
-same weather service, so it shows that the model rises and falls at the right times, not that
-the absolute level is right. Every crop value and rotation rule carries its source or is
+screen explains the limits of the validation: the satellite senses the top 5 cm of soil while
+the model computes water in the root zone, and the satellite line is adjusted to the model's
+scale. So it shows that the model rises and falls at the right times, not that the absolute
+level is right. Every crop value and rotation rule carries its source or is
 marked as an assumption of the team.
 
 **Known limits**
@@ -88,6 +90,8 @@ marked as an assumption of the team.
 - No agronomist has reviewed the numbers. Crop parameters come from FAO-56 general tables.
 - Rain only: irrigation and runoff are not modeled. Soil is assumed to be loam.
 - The plots on the home screen are demonstration plots. The weather behind them is real.
+- The satellite check covers a pixel about 9 km wide, not a plot, and does not filter by the
+  SMAP quality flag.
 - No income or market data.
 
 **Tools**
@@ -122,10 +126,10 @@ copy the final version here.
   Parameters: `T2M_MAX`, `T2M_MIN`, `T2M`, `RH2M`, `WS2M`, `ALLSKY_SFC_SW_DWN`, `PRECTOTCORR`.
   Daily, 2001 to 2026, for three points. Used for reference evapotranspiration, the daily soil
   water balance, the dry/normal/wet year classification and frost days.
-- **NASA POWER `GWETROOT`** (root zone soil wetness). Same service. Used as the reference the
-  model is checked against on the Trust screen.
-
-SMAP is not listed: see open point 1.
+- **SMAP Enhanced L3 Radiometer Global and Polar Grid Daily 9 km EASE-Grid Soil Moisture,
+  version 6 (`SPL3SMP_E`).** https://nsidc.org/data/spl3smp_e/versions/6 Extracted for three
+  points with AppEEARS (https://appeears.earthdatacloud.nasa.gov/), July 2022 to June 2025.
+  Used as the measurement the model is checked against on the Trust screen.
 
 ## Space Agency Partner Data and Other References
 
@@ -156,10 +160,9 @@ Other references:
 
 ## Open points before pasting
 
-1. **SMAP.** The request to AppEEARS (`SPL3SMP_E` v006) had not returned data when this was
-   written. If the series arrives and the Trust screen switches to it, add SMAP to "NASA Data"
-   and change step 6 of "How it works" and the numbers. If not, leave it out: a dataset is
-   named only if it was used.
+1. **SMAP.** Resolved: the series arrived with PR 38 and the Trust screen uses it. The numbers
+   in step 6 are the ones the CTO computed on `main` (comment on PR 37). The two SMAP links in
+   "NASA Data" answer 200; their content was not read.
 2. **Demo link.** Comes from NAS-26.
 3. **References list.** SoilGrids, Open-Meteo and GPM IMERG appear in the issue but are not used
    by the code in `main`, so they are not listed. The CTO confirms that the software and
