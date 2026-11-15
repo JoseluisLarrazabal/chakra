@@ -7,6 +7,7 @@ import { DataStamp } from '@/components/DataStamp'
 import { SourceChip } from '@/components/SourceChip'
 import { TechReviewCallout } from '@/components/TechReviewCallout'
 import { Icon } from '@/components/Icon'
+import { Plegable } from '@/components/Plegable'
 import { EmptyState } from '@/components/states'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
@@ -107,22 +108,16 @@ export function Confianza() {
     m0: num(primero.modelo, 1), m1: num(ultimo.modelo, 1), s0: num(primero.satelite, 1), s1: num(ultimo.satelite, 1), max: num(max, 1),
   })
   const h2 = 'mb-2 text-fs-2 font-extrabold'
+  const plg = 'rounded-r-3 border border-hair bg-surface px-4 py-1'
   return (
     <>
       {h1}
       <DataStamp zona={resp.zona} ultimoDato={resp.ultimoDato} esEjemplo={resp.esDatoDeEjemplo} />
 
       <section aria-labelledby="conf-titular" className="rounded-r-3 border border-hair bg-surface p-4">
-        <p id="conf-titular" className="m-0 text-fs-4 font-extrabold leading-tight"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos }} /></p>
+        <p id="conf-titular" className="m-0 text-fs-3 font-extrabold leading-tight sm:text-fs-4"><Tr k={`conf.titular.${fuente}`} p={{ n: aciertos }} /></p>
         <p className="m-0 mt-2 text-fs-1 text-ink-2"><Tr k="conf.explica" /></p>
       </section>
-
-      {fuente === 'GWETROOT' && (
-        <div role="note" className="rounded-r-2 border-2 border-medio-fg bg-medio-bg p-3 text-medio-fg">
-          <p className="m-0 flex items-center gap-1.5 font-extrabold"><Icon name="warn" size="sm" /><Tr k="conf.aviso.titulo" /></p>
-          <p className="m-0"><Tr k="conf.aviso.GWETROOT" /></p>
-        </div>
-      )}
 
       <section aria-labelledby="conf-graf" className="rounded-r-3 border border-hair bg-surface p-4">
         <h2 id="conf-graf" className={h2}><Tr k="conf.graf.titulo" /></h2>
@@ -158,27 +153,32 @@ export function Confianza() {
         </details>
       </section>
 
-      <section aria-labelledby="conf-num" className="rounded-r-3 border border-hair bg-surface p-4">
-        <h2 id="conf-num" className={h2}><Tr k="conf.num.titulo" /></h2>
-        <ul className="m-0 list-none p-0">
+      {fuente === 'GWETROOT' && (
+        <div role="note" className="rounded-r-2 border border-medio-edge bg-medio-bg px-3 py-2 text-medio-fg">
+          <p className="m-0 flex items-center gap-1.5 font-extrabold"><Icon name="warn" size="sm" /><Tr k="conf.aviso.titulo" /></p>
+          <p className="m-0"><Tr k="conf.aviso.GWETROOT" /></p>
+        </div>
+      )}
+
+      <Plegable className={plg} cabecera={() => <span className="text-fs-2 font-extrabold"><Tr k="conf.num.titulo" /></span>}>
+        <ul className="m-0 list-none p-0 pt-1">
           <Fila nombre={t('conf.num.coin')} valor={aciertos === null ? sd : t('conf.num.coin.v', { n: aciertos })} detalle={t('conf.num.coin.d')} />
           <Fila nombre={t('conf.num.corr')} valor={corr === null ? sd : num(corr, 2)} detalle={t('conf.num.corr.d')} />
           <Fila nombre={t('conf.num.err')} valor={err === null ? sd : t('conf.num.err.v', { v: num(err, 1) })} detalle={t('conf.num.err.d')} />
           <Fila nombre={t('conf.num.sem')} valor={t('conf.num.sem.v', { n: serie.length })} detalle="" />
           <Fila nombre={t('conf.num.per')} valor={t('conf.num.per.v', { desde: dia(resp.periodo.desde), hasta: dia(resp.periodo.hasta) })} detalle="" />
         </ul>
-        <div className="mt-2 flex flex-col gap-2 border-t border-hair pt-3">
+        <div className="mt-2 flex flex-col gap-2 border-t border-hair pb-3 pt-3">
           <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.modelo" /><SourceChip fuente="POWER" /></p>
           <p className="m-0 flex flex-wrap items-center gap-2"><Tr k="conf.num.comp" /><SourceChip fuente={chip} /></p>
         </div>
-      </section>
+      </Plegable>
 
-      <section aria-labelledby="conf-no" className="rounded-r-3 border border-hair bg-surface p-4">
-        <h2 id="conf-no" className={h2}><Tr k="conf.no.titulo" /></h2>
-        <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5">
+      <Plegable className={plg} cabecera={() => <span className="text-fs-2 font-extrabold"><Tr k="conf.no.titulo" /></span>}>
+        <ul className="m-0 flex list-disc flex-col gap-1.5 pb-3 pl-5 pt-1">
           {[1, 2, 3, 4, 5].map((n) => <li key={n}><Tr k={`conf.no.${n}`} /></li>)}
         </ul>
-      </section>
+      </Plegable>
 
       <TechReviewCallout textoClave="conf.tecnico" />
     </>

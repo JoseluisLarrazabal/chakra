@@ -1,0 +1,17 @@
+/* Comparar, Calendario y Confianza: plegables, altura animada (los fundidos y .press vienen de index.css). CSS puro. */
+
+/* Plegable: el alto anima con grid-template-rows; cerrado se oculta con visibility (fuera del foco y de lectores). */
+.plg-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+.plg-cuerpo[data-abierto="true"] { grid-template-rows: 1fr; visibility: visible; }
+/* el relleno y el margen opuesto dejan ver el anillo de foco de lo que hay dentro sin cambiar el alto */
+.plg-inner { min-height: 0; overflow: hidden; padding: 4px; margin: -4px; }
+
+/* Insignia chica de nivel (indicador + palabra) */
+.lv-sm { min-height: 28px; gap: 4px; padding: 2px 6px; }
+
+.plg-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plg-cuerpo { transition: grid-template-rows var(--dur-2, 200ms) var(--ease-out, ease-out), visibility 0s linear var(--dur-2, 200ms); }
+  .plg-cuerpo[data-abierto="true"] { transition: grid-template-rows var(--dur-2, 200ms) var(--ease-out, ease-out), visibility 0s linear 0s; }
+}
