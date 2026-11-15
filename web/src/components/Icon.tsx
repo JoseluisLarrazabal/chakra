@@ -15,6 +15,7 @@ const PATHS = {
   send: 'M21 3L3 11l7 2.5L12.5 21zM10 13.5L21 3',
   map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
   bell: 'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',
+  chat: 'M4 5h16v11H10l-5 4v-4H4zM8 10h8M8 13h5',
   rain: 'M7 15a4 4 0 1 1 1-7.8A5 5 0 0 1 18 9a3.5 3.5 0 0 1 0 7H7zM9 19l-1 2M13 19l-1 2M17 19l-1 2',
 } as const
 

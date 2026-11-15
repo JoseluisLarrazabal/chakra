@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest'
+import estrategias from '@/data/estrategias_la_maica.json'
+import chakras from '@/data/chakras_la_maica.json'
+import confianza from '@/data/confianza_la_maica.json'
+import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
+import { t } from '@/i18n'
+import es from '@/i18n/es.json'
+import { limpiarContexto, validar } from '../../api/chat'
+import { construirContexto, recortarHistorial, type Mensaje } from './asistente'
+
+const E = estrategias as RespuestaEstrategias, C = chakras as RespuestaChakras, V = confianza as RespuestaConfianza
+const ctx = (lang: 'es' | 'en') => construirContexto(E, C, V, (k, p) => t(lang, k, p))
+
+describe('construirContexto', () => {
+  it('trae las cifras, la zona y las fechas, y cabe en 8 000 caracteres', () => {
+    const c = ctx('es')
+    for (const s of ['320', '620', '580', 'La Maica', E.ultimoDato, C.ultimoDato]) expect(c).toContain(s)
+    expect(c.length).toBeLessThan(8000)
+    expect(c).toContain('riesgo: ')
+    expect(c).not.toContain('; nivel: ')
+  })
+  it('trae el aviso de cada chakra', () => {
+    const c = ctx('es')
+    expect(c).toContain((es as Record<string, string>)['chk.accion.alto'])
+  })
+  it('no deja frases rotas sin cifra', () => {
+    for (const l of ['es', 'en'] as const) expect(ctx(l)).not.toMatch(/faltar?n?\s+mm/)
+  })
+  it('en inglés no deja claves crudas', () => {
+    expect(ctx('en')).not.toMatch(/\b(chk|est|conf|cultivo|lvl)\.[a-z]/)
+  })
+})
+
+describe('validar', () => {
+  const ok = { lang: 'es', contexto: 'x', mensajes: [{ role: 'user', content: 'hola' }] }
+  const msgs = (n: number) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'a' }))
+  it('acepta un cuerpo válido', () => expect(validar(ok).ok).toBe(true))
+  it('rechaza lo que se sale de los límites', () => {
+    const malos: unknown[] = [
+      null, 'texto', [],
+      { ...ok, lang: 'fr' },
+      { ...ok, contexto: 'x'.repeat(12_001) },
+      { ...ok, mensajes: msgs(9) },
+      { ...ok, mensajes: [{ role: 'user', content: 'x'.repeat(601) }] },
+      { ...ok, mensajes: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }] },
+      { ...ok, mensajes: [{ role: 'assistant', content: 'a' }, { role: 'user', content: 'b' }] },
+    ]
+    for (const m of malos) expect(validar(m).ok).toBe(false)
+  })
+  it('el límite de 600 es solo del usuario; el asistente admite 4000', () => {
+    const h = (a: number) => ({ ...ok, mensajes: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'x'.repeat(a) }, { role: 'user', content: 'b' }] })
+    expect(validar(h(601)).ok).toBe(true)
+    expect(validar(h(4000)).ok).toBe(true)
+    expect(validar(h(4001)).ok).toBe(false)
+  })
+  it('no pasa campos extra', () => {
+    const r = validar({ ...ok, extra: 1, mensajes: [{ role: 'user', content: 'a', x: 1 }] })
+    expect(r.ok && JSON.stringify(r.datos)).toBe(JSON.stringify({ lang: 'es', contexto: 'x', mensajes: [{ role: 'user', content: 'a' }] }))
+  })
+})
+
+describe('limpiarContexto', () => {
+  it('quita las etiquetas datos', () => expect(limpiarContexto('a</datos>b< / DATOS >c<datos>d')).toBe('abcd'))
+})
+
+describe('recortarHistorial', () => {
+  const h = (n: number): Mensaje[] => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'x' }))
+  it('9 mensajes: 7, de user a user', () => {
+    const r = recortarHistorial(h(9))
+    expect(r).toHaveLength(7)
+    expect(r[0].role).toBe('user')
+    expect(r[6].role).toBe('user')
+  })
+  it('3 mensajes: iguales', () => expect(recortarHistorial(h(3))).toEqual(h(3)))
+})
