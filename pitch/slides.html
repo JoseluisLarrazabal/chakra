@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHAKRA · demo slides</title>
+<meta name="description" content="CHAKRA demo slides. Layout written with AI assistance (Claude, by Anthropic) and edited by the team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
+<style>
+  /* Colors and type from docs/design/BRAND.md. Green, yellow and red only mean risk. */
+  :root { --plum: #4a1942; --cream: #f7f5f0; --ink: #14202b; --plum-soft: #e9dde6;
+          --low: #17602f; --mid: #f5c518; --high: #8f1e13; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ddd; font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; background: var(--cream); padding: 64px 80px 56px; margin: 0 auto 24px;
+           display: flex; flex-direction: column; position: relative; overflow: hidden; page-break-after: always; }
+  @media print { body { background: none; } .slide { margin: 0; } }
+  .slide.dark { background: var(--plum); color: var(--cream); }
+  .kicker { font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); }
+  .dark .kicker { color: var(--plum-soft); }
+  h1 { font-size: 60px; line-height: 1.08; font-weight: 800; margin-top: 16px; max-width: 18ch; }
+  h2 { font-size: 46px; line-height: 1.12; font-weight: 800; margin-top: 12px; }
+  p, li { font-size: 26px; line-height: 1.4; }
+  .lead { font-size: 30px; margin-top: 24px; max-width: 30ch; }
+  .cols { display: flex; gap: 56px; flex: 1; min-height: 0; }
+  .cols > .text { flex: 1; display: flex; flex-direction: column; }
+  .phone { width: 300px; flex: none; align-self: center; border: 6px solid var(--ink); border-radius: 28px; overflow: hidden;
+           height: 560px; background: var(--cream); }
+  .phone img { width: 104%; display: block; } /* 104%: hides the browser scrollbar of the capture */
+  ul { padding-left: 1.1em; margin-top: 20px; }
+  li { margin-bottom: 10px; }
+  .foot { margin-top: auto; font-size: 18px; display: flex; justify-content: space-between; align-items: center; opacity: .85; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; color: var(--plum); }
+  .dark .brand { color: var(--cream); }
+  .brand svg { width: 28px; height: 28px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 24px; }
+  th, td { text-align: left; padding: 12px 14px; font-size: 23px; border-bottom: 2px solid var(--plum-soft); vertical-align: middle; }
+  th { font-size: 18px; text-transform: uppercase; letter-spacing: .06em; color: var(--plum); }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 8px; font-weight: 700; font-size: 20px; border: 2px solid; }
+  .tag.high { background: var(--high); color: #fff; border-color: var(--high); }
+  .tag.mid { background: var(--mid); color: var(--ink); border-color: var(--ink); }
+  .tag.low { background: #fff; color: var(--low); border-color: var(--low); }
+  .big { font-size: 120px; font-weight: 800; line-height: 1; color: var(--plum); }
+  .note { font-size: 20px; margin-top: 16px; opacity: .85; }
+  .link { font-size: 30px; font-weight: 700; margin-top: 28px; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ring" viewBox="0 0 24 24">
+    <path d="M17.95 17.35A8 8 0 0 1 7.53 18.63M6.05 17.35A8 8 0 0 1 5.87 6.86M7.3 5.53A8 8 0 0 1 17.75 6.44" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="20" cy="12" r="2.4" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- 1. The problem -->
+<section class="slide dark">
+  <div class="kicker">NASA Space Apps Challenge 2026 · Cochabamba, Bolivia</div>
+  <h1>Planting without knowing if the year will be dry.</h1>
+  <p class="lead">A small farmer in the valleys of Cochabamba chooses the next crop months before the rain comes. If the year turns out dry, the choice is already made.</p>
+  <div class="foot">
+    <span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+    <span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal · Challenge: Field Shift: Adapting Farms with NASA Data</span>
+  </div>
+</section>
+
+<!-- 2. What CHAKRA is -->
+<section class="slide">
+  <div class="cols">
+    <div class="text">
+      <div class="kicker">What it is</div>
+      <h2>CHAKRA compares your crop rotation with two alternatives, using NASA data.</h2>
+      <p class="lead">"Chakra" is Quechua for a farm plot. Each plot shows one of three messages: act now, keep watch, or stay on plan.</p>
+      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span><span>Web and Android · Spanish and English</span></div>
+    </div>
+    <div class="phone"><img src="img/home.png" alt="CHAKRA home screen: plots in a 3D field with their status"></div>
+  </div>
+</section>
+
+<!-- 3. How a rotation is compared -->
+<section class="slide">
+  <div class="cols">
+    <div class="text">
+      <div class="kicker">Compare</div>
+      <h2>Three rotations, side by side. The current one is included.</h2>
+      <table>
+        <tr><th>Rotation</th><th>Water shortfall, dry year</th><th>Frost</th><th>Bare soil</th></tr>
+        <tr><td><b>A</b> Maize, then bare soil</td><td>320 mm</td><td><span class="tag low">Low</span></td><td>6 months</td></tr>
+        <tr><td><b>B</b> Maize, then broad bean</td><td>620 mm</td><td><span class="tag high">High</span></td><td>3 months</td></tr>
+        <tr><td><b>C</b> Potato, then pea</td><td>580 mm</td><td><span class="tag high">High</span></td><td>4 months</td></tr>
+      </table>
+      <p class="note">La Maica zone, dry year. Rain only: irrigation is not modeled. Each card also shows a normal and a wet year, the reason, the source, and what a technician should review.</p>
+      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+    </div>
+    <div class="phone"><img src="img/compare.png" alt="CHAKRA compare screen: rotation A with water, frost and bare soil"></div>
+  </div>
+</section>
+
+<!-- 4. NASA data -->
+<section class="slide">
+  <div class="kicker">NASA data</div>
+  <h2>NASA POWER for the weather. SMAP for the check.</h2>
+  <table>
+    <tr><th>Data</th><th>What it is used for</th></tr>
+    <tr><td>POWER: temperature, humidity, wind, solar radiation</td><td>How much water the crop needs each day (FAO-56 Penman-Monteith)</td></tr>
+    <tr><td>POWER: precipitation</td><td>Daily soil water balance; dry, normal and wet years</td></tr>
+    <tr><td>POWER: minimum temperature</td><td>Days with possible frost</td></tr>
+    <tr><td>SMAP satellite soil moisture (SPL3SMP_E, 9 km)</td><td>The measurement our model is checked against</td></tr>
+  </table>
+  <p class="note">Zones: La Maica, Distrito 9 and Distrito 13. POWER: daily, 2001 to 2026. SMAP: July 2022 to June 2025. Crop values come from FAO Irrigation and Drainage Paper 56.</p>
+  <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+</section>
+
+<!-- 5. Why trust it -->
+<section class="slide">
+  <div class="cols">
+    <div class="text">
+      <div class="kicker">Trust</div>
+      <h2>The model against the SMAP satellite.</h2>
+      <div class="big" style="margin-top:28px">7 of 10</div>
+      <p style="margin-top:8px">weeks, both say the same thing: drier than usual, normal, or wetter than usual.</p>
+      <p class="note">La Maica: 108 of 150 weeks, July 2022 to June 2025. Correlation 0.68. The satellite senses the top 5 cm of soil; the model computes water in the root zone. This shows that our model rises and falls at the right times. It does not show that the absolute level is right.</p>
+      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+    </div>
+    <div class="phone"><img src="img/trust.png" alt="CHAKRA trust screen: in 7 out of every 10 weeks the model and the satellite agreed"></div>
+  </div>
+</section>
+
+<!-- 6. What we do not know -->
+<section class="slide">
+  <div class="kicker">Limits</div>
+  <h2>What we do not know, and what CHAKRA does not replace.</h2>
+  <ul>
+    <li><b>Zone data, not your plot.</b> The three zones fall in one NASA POWER cell, about 50 km wide.</li>
+    <li><b>No agronomist has reviewed the numbers.</b> Crop values come from general FAO tables, not local trials.</li>
+    <li><b>Rain only.</b> The model does not know if the farmer irrigated. Soil is assumed, not measured.</li>
+    <li><b>No income or market data.</b> Rotations are ranked on water, soil cover and frost.</li>
+  </ul>
+  <p class="lead" style="max-width:none">CHAKRA supports the decision. It does not replace the farmer's judgment or a local technician, and every screen says so.</p>
+  <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+</section>
+
+<!-- 7. What is next -->
+<section class="slide dark">
+  <div class="kicker">What is next</div>
+  <h2>Check it with people and in the field.</h2>
+  <ul>
+    <li>Soil moisture measured in the field, to check the absolute level.</li>
+    <li>Review of the crop values by a local agronomist.</li>
+    <li>Review of the Quechua text by a speaker.</li>
+  </ul>
+  <p class="link">chakra-wheat.vercel.app/?lang=en#/comparar</p>
+  <p class="note">Opens in English, no login.</p>
+  <div class="foot">
+    <span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+    <span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal</span>
+  </div>
+</section>
+
+</body>
+</html>
