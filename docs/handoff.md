@@ -1,13 +1,97 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-14 (día del evento: arranca el diseño UI/UX de CHAKRA).
+Documento vivo. Última actualización: 2026-11-14, 23:00 (marca elegida, portada nueva en producción).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-### Estado al 14-nov, 18:30 (manda sobre todo lo que sigue)
+### Estado al 14-nov, 23:00 (manda sobre todo lo que sigue)
+
+Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
+
+**Decidido**
+
+- **Marca: símbolo «Anillo de rotación»** (dirección A de la propuesta B). Lo eligió el CTO el
+  14-nov a las 22:55, entre cuatro símbolos. Documento: [design/BRAND.md](design/BRAND.md).
+  Propuestas guardadas en `docs/design/propuestas/marca-a.html` y `marca-b.html`. Páginas
+  privadas: https://claude.ai/artifact/MJMQoMN217nPQZziV8cAeJ (A) y
+  https://claude.ai/artifact/NLcKNKeigkHeEuNk5ExAmj (B); se publicaron con la cuenta de Claude
+  anterior al cambio de cuenta del 14-nov noche, así que pueden no abrir con la cuenta nueva.
+- **Pulido (NAS-41), principio:** una respuesta primero, el detalle a pedido. Animaciones cortas
+  y con propósito, nada en bucle, apagadas con `prefers-reduced-motion`.
+
+**Mergeado desde el bloque anterior**
+
+- PR 27: icono propio del APK que cabe en el recorte circular y barra de estado visible.
+- PR 28 (parte de NAS-41): cabecera de una fila (56 px); portada con frase-resumen
+  (`resumen()` en `web/src/lib/chakras.ts`), campo 3D en el primer pantallazo, contadores como
+  píldoras de filtro y explicaciones plegadas en «Cómo leerlo»; `DataStamp` compacto; base de
+  movimiento (`--dur-1/2/3`, `--ease-out` en `tokens.css`; clases `.page-in`, `.fade-in`,
+  `.press` y regla global de movimiento reducido en `index.css`). Producción ya lo sirve
+  (comprobado: los archivos de https://chakra-wheat.vercel.app coinciden con el build).
+  Revisado por lectura completa del diff y capturas a 320 y 412 px; **`/code-review` no se
+  corrió sobre este PR**.
+- Pruebas en `main`: 74 del motor, 68 de la web.
+
+**En curso al escribir esto (dos agentes; si la sesión se cortó, el trabajo está donde se dice)**
+
+1. **NAS-58, aplicar el anillo.** Rama `nas-58-marca-anillo` (worktree de agente bajo
+   `.claude/worktrees/`). Cambia `Logo` en `web/src/components/Icon.tsx`,
+   `web/public/favicon.svg`, `app/assets/chakra.svg`, `app/assets/generar.sh` y los PNG.
+   Si la rama no está en GitHub, no se llegó a subir: rehacer con la geometría de `BRAND.md`.
+2. **NAS-41, Comparar, Calendario y Confianza.** Rama `nas-41-pantallas-detalle`, worktree
+   `.claude/worktrees/nas-37`. A las 22:56 tenía 9 archivos modificados y 2 nuevos
+   (`web/src/components/Plegable.tsx`, `web/src/styles/pantallas.css`) **sin commit**, y
+   compilaba (`tsc -b` limpio). El agente se cortó una vez por límite de uso y se reanudó.
+   Diseño pedido: Comparar con el selector de tipo de año arriba, una tarjeta protagonista y
+   las otras dos rotaciones en filas plegadas; Calendario con una rotación a la vez; Confianza
+   con titular, gráfico, aviso visible y números y límites plegados.
+   Para rescatarlo a mano: `cd .claude/worktrees/nas-37 && git add -A && git commit -m "wip"`,
+   `git pull origin main` (conflictos esperables en `es.json` y `en.json`: conservar ambas
+   partes), `cd web && npx tsc -b && npm test && npm run build`, push y PR.
+
+**Siguiente paso concreto, en orden**
+
+1. Revisar el diff de cada rama, correr las comprobaciones de `web/`, abrir PR y mergear:
+   primero NAS-58, después las pantallas de detalle.
+2. Mirar las cuatro pantallas en el emulador y en https://chakra-wheat.vercel.app a 320 y
+   412 px. `docs/verificacion/shot.cjs` espera 350 ms; con las animaciones conviene más.
+3. APK v4 con el anillo: `cd app && npx eas-cli build --platform android --profile preview`
+   (unos 15 minutos), bajar, `adb -s emulator-5554 install -r`, mirar el icono en el cajón de
+   apps, y dejar el enlace en NAS-40 y NAS-58.
+4. SMAP (abajo).
+5. Actualizar `docs/design/DESIGN.md`: sección de movimiento y la nueva jerarquía de pantallas.
+6. Domingo: refrescar datos (`cd engine && .venv/bin/python chakras.py --descargar`, pytest,
+   commit), congelar a las 12:00, ensayo con el APK en un teléfono real con datos móviles,
+   entrega antes de las 23:59.
+
+**APK**
+
+- v3, sin login: https://expo.dev/artifacts/eas/yLr0GmPNjgnThMlaY3aBP3f99Kjhac-8JSFLZyw0cLw.apk
+  (68 MB). Instalado en el emulador: el icono (símbolo anterior) se ve entero en el recorte
+  circular. Enlace dejado en NAS-40.
+- Sigue sin abrir sin red y sin pantalla de arranque propia.
+
+**SMAP (NAS-38):** la tarea pasó de `pending` a `processing` (visto a las 22:56, tras 4 h 40 min
+en cola). Pasos para retomar: los del bloque de las 18:30. No hay ningún vigilante corriendo.
+
+**Emulador:** AVD `quivo_trufi3` (Pixel 6, Android 14, del otro proyecto del CTO), arrancado
+con `-no-snapshot-save`, visible como `emulator-5554`; tiene instalada `com.chakra.app` (v3).
+Al cerrar la sesión no se apagó ni se desinstaló la app: queda a decisión del CTO.
+
+**Linear:** creado NAS-58 (marca, In Progress, CTO). NAS-41 y NAS-40 siguen In Progress. Sin
+tocar, de Pedro: NAS-57, NAS-29, NAS-26, NAS-53, NAS-51, NAS-28.
+
+**No verificado**
+
+- Teléfono real (web y APK); quechua en pantalla; lector de pantalla con el `main` que se
+  vuelve a montar al cambiar de ruta.
+- El anillo como favicon real y como icono en un teléfono.
+- Revisión de un agrónomo; Codex.
+
+### Estado al 14-nov, 18:30
 
 - **APK generado (NAS-40, PR 24):** EAS Build con la cuenta de Expo `shadow00` (sesión ya
   abierta en esta máquina; el CTO aprobó usarla el 14-nov), proyecto `@shadow00/chakra`, perfil
