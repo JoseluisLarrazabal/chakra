@@ -22,7 +22,7 @@ export function AsistenteIA() {
   const panel = useRef<HTMLDivElement>(null)
   const id = useId()
 
-  useEffect(() => { if (abierto) campo.current?.focus() }, [abierto])
+  useEffect(() => { if (abierto) panel.current?.focus() }, [abierto])
   if (route === '/styleguide' || route === '/municipio') return null
 
   const cerrar = () => { setAbierto(false); fab.current?.focus() }
@@ -31,11 +31,12 @@ export function AsistenteIA() {
     if (e.key !== 'Tab' || !panel.current) return
     const f = panel.current.querySelectorAll<HTMLElement>('button:not(:disabled), input')
     const primero = f[0], ultimo = f[f.length - 1]
-    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus() }
-    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus() }
+    const activo = document.activeElement
+    if (e.shiftKey && (activo === primero || activo === panel.current)) { e.preventDefault(); ultimo.focus() }
+    else if (!e.shiftKey && (activo === ultimo || activo === panel.current)) { e.preventDefault(); primero.focus() }
   }
 
-  async function enviar(pregunta: string) {
+  async function enviar(pregunta: string, desdeCampo = false) {
     const q = pregunta.trim()
     if (!q || espera) return
     const historial: Mensaje[] = [...items.filter((i): i is Mensaje => i.role !== 'error'), { role: 'user', content: q }]
@@ -47,7 +48,9 @@ export function AsistenteIA() {
     const r = await preguntar(lang, contexto, recortarHistorial(historial))
     setItems((prev) => [...prev, 'texto' in r ? { role: 'assistant', content: r.texto } : { role: 'error', content: t(`ia.err.${r.error}`) }])
     setEspera(false)
-    campo.current?.focus()
+    // El botón sugerido ya no está en el DOM: el foco va al panel para que Escape siga cerrándolo y el teclado no salte.
+    if (desdeCampo) campo.current?.focus()
+    else panel.current?.focus()
   }
 
   return (
@@ -81,7 +84,7 @@ export function AsistenteIA() {
             ))}
             {espera && <p role="status" className="m-0 flex items-center gap-2 font-bold"><span aria-hidden="true" className="spin inline-block h-5 w-5 rounded-full border-[3px] border-hair border-t-brand" />{t('ia.pensando')}</p>}
           </div>
-          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void enviar(texto) }}>
+          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void enviar(texto, true) }}>
             <input ref={campo} value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={600} enterKeyHint="send" aria-label={t('ia.campo')}
               className="min-h-tap min-w-0 flex-1 rounded-r-2 border-2 border-line bg-surface px-3 text-fs-0 text-ink" />
             <Button type="submit" disabled={espera || !texto.trim()}>{t('ia.enviar')}</Button>
