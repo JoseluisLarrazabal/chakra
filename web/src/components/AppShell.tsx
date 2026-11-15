@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { href, useRoute, type Route } from '@/router'
 import { Icon, Logo, type IconName } from './Icon'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { AsistenteIA } from './AsistenteIA'
 import { Tr } from '@/i18n/Tr'
 import { useI18n } from '@/i18n/context'
 
@@ -93,6 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
       </div>
+      <AsistenteIA />
     </div>
   )
 }
