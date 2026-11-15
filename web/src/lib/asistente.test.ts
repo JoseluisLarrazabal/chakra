@@ -18,6 +18,9 @@ describe('construirContexto', () => {
     expect(c.length).toBeLessThan(8000)
     expect(c).toContain('riesgo: ')
     expect(c).not.toContain('; nivel: ')
+    expect(c).toContain('no hay mediciones en campo')
+    expect(c).not.toContain('fuente: ')
+    expect(c).toContain('(no son mm)')
   })
   it('trae el aviso de cada chakra', () => {
     const c = ctx('es')

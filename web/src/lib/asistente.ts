@@ -25,8 +25,8 @@ export function construirContexto(e: RespuestaEstrategias, c: RespuestaChakras, 
   }
   const n = v.serie.length
   const ac = aciertosDeCada10(v.serie), r = correlacion(v.serie), rmse = errorTipico(v.serie)
-  L.push('', 'VALIDACION', `fuente: ${v.fuenteValidacion}`, `semanas: ${n}`, `coincidencia: ${ac === null ? 'sin dato' : `${ac} de cada 10 semanas`}`,
-    `correlacion: ${r === null ? 'sin dato' : r.toFixed(2)}`, `error tipico: ${rmse === null ? 'sin dato' : `${rmse.toFixed(1)} puntos de agua`}`, '', 'LIMITES CONOCIDOS')
+  L.push('', 'VALIDACION', `comparacion: modelo de CHAKRA frente a ${t(`conf.serie.${v.fuenteValidacion}`)} (${v.fuenteValidacion}); no hay mediciones en campo`, `semanas comparadas: ${n}`, `coincidencia: ${ac === null ? 'sin dato' : `${ac} de cada 10 semanas`}`, `que significa coincidir: ${t('conf.explica')}`,
+    `correlacion: ${r === null ? 'sin dato' : r.toFixed(2)}`, `error tipico: ${rmse === null ? 'sin dato' : `${rmse.toFixed(1)} puntos de porcentaje de agua en el suelo (no son mm)`}`, '', 'LIMITES CONOCIDOS')
   for (let i = 1; i <= 6; i++) L.push(`- ${t(`conf.no.${i}`)}`)
   return L.join('\n')
 }
