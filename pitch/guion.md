@@ -4,8 +4,8 @@ Una parte por slide, en el orden de `slides.html` (inglés) y `slides-es.html` (
 Pensado para 3 min 10 s (190 s en total). **El tiempo que da el jurado local
 no está confirmado: si es menor, se acortan los textos de las slides 5 y 7.**
 
-Todo lo que se dice aquí sale de la app y de los datos de `main`. Las slides 5 (solo la parte de
-WhatsApp), 6 y 7 son plan, no producto: hay que decirlo así. Chakarero, el asistente de IA, sí
+Todo lo que se dice aquí sale de la app y de los datos de `main`. Las slides 6 (incluido
+WhatsApp) y 7 son plan, no producto: hay que decirlo así. Chakarero, el asistente de IA, sí
 está ya en la app; WhatsApp está planificado, todavía no está hecho.
 
 ---
@@ -30,11 +30,11 @@ Detrás de cada número hay veinticinco años de datos de la NASA: temperatura, 
 
 **5 · Chakarero** (25 s)
 
-Y el agricultor no necesita leer tablas. Les presento a Chakarero, nuestro asistente de inteligencia artificial, que ya está en la app. El agricultor pregunta con sus palabras: ¿me conviene sembrar haba después del maíz? Chakarero responde con los datos de la NASA y dice lo que no sabe. Lo que sigue es WhatsApp: consultar a Chakarero desde el chat de todos los días.
+Y el agricultor no necesita leer tablas. Les presento a Chakarero, nuestro asistente de inteligencia artificial, que ya está en la app. El agricultor pregunta con sus palabras: ¿me conviene sembrar haba después del maíz? Chakarero responde en pocas líneas, con los datos de la NASA. Cuando no lo sabe, lo dice, y sugiere consultar a un técnico. Chakarero es la cara de CHAKRA.
 
 **6 · Qué sigue** (30 s)
 
-Hoy CHAKRA lee el pasado. El siguiente paso es predecir. Primero, el agricultor registra lo que siembra, riega y cosecha, con su permiso. Segundo, esos registros forman un data mart: un dato local que hoy no existe. Tercero, entrenamos un modelo para que CHAKRA anticipe la campaña que viene, chakra por chakra. Todavía no está hecho, pero cada pieza es tecnología conocida. Hace falta el dato, y un aliado.
+Y Chakarero va a crecer. Primero, el agricultor registra lo que siembra, riega y cosecha, con su permiso. Segundo, esos registros forman un data mart: un dato local que hoy no existe. Tercero, entrenamos un modelo para que Chakarero anticipe la campaña que viene, chakra por chakra. Y llegará por WhatsApp, el chat que el agricultor ya usa. Todavía no está hecho, pero cada pieza es tecnología conocida. Hace falta el dato, y un aliado.
 
 **7 · Imagine** (25 s)
 
@@ -62,11 +62,11 @@ Behind every number are twenty-five years of NASA data: each day’s temperature
 
 **5 · Chakarero** (25 s)
 
-And the farmer does not need to read tables. Meet Chakarero, our AI assistant, live in the app today. The farmer asks in plain words: should I plant broad bean after my maize? Chakarero answers from the NASA-based data and says what it does not know. Next comes WhatsApp: asking Chakarero from the chat farmers already use every day.
+And the farmer does not need to read tables. Meet Chakarero, our AI assistant, live in the app today. The farmer asks in plain words: should I plant broad bean after my maize? Chakarero answers in a few lines, with NASA data. When it does not know, it says so, and suggests checking with a technician. Chakarero is the face of CHAKRA.
 
 **6 · What is next** (30 s)
 
-Today CHAKRA reads the past. The next step is to predict. First, farmers record what they plant, water and harvest, with their consent. Second, those records form a data mart: local data that does not exist today. Third, we train a model so CHAKRA forecasts the coming season, plot by plot. It is not built yet, but every piece is known technology. It needs data, and a partner.
+And Chakarero will grow. First, farmers record what they plant, water and harvest, with their consent. Second, those records form a data mart: local data that does not exist today. Third, we train a model so Chakarero forecasts the coming season, plot by plot. And it will arrive on WhatsApp, the chat farmers already use. It is not built yet, but every piece is known technology. It needs data, and a partner.
 
 **7 · Imagine** (25 s)
 

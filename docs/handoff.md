@@ -23,6 +23,10 @@ fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
 - **PDF.** Edge headless: `msedge.exe --headless --disable-gpu --no-pdf-header-footer
   --virtual-time-budget=10000 --print-to-pdf=<pdf> file:///<html>`. Verificado: 7 páginas de
   1280x720 por idioma, renderizadas a imagen, sin texto cortado.
+- **Chakarero.** Imagen `pitch/img/chakarero.png` en las slides 5, 6 y 7 (la 6 y el guion ya hablan
+  de WhatsApp como plan). La imagen es generada con IA (lo confirmó el usuario; no se sabe la
+  herramienta): declarado en el pie de la slide 5, en el `<meta description>`, en el README y en
+  `docs/entrega-formulario.md`. La app sigue sin imágenes de IA: su mascota se dibuja en código.
 - **Siguiente:** el CTO revisa la rama y abre o mergea el PR. No se tocó `main`.
 
 ### Estado al 15-nov, 07:05: nombre y mascota del asistente en `main`, SIN desplegar (NAS-68). Sesión cerrada por límite de uso

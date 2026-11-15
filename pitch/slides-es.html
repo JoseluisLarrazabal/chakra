@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CHAKRA · demo slides</title>
-<meta name="description" content="CHAKRA demo slides. Layout written with AI assistance (Claude, by Anthropic) and edited by the team.">
+<meta name="description" content="CHAKRA demo slides. Layout written with AI assistance (Claude, by Anthropic) and edited by the team. The Chakarero image is AI-generated.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
 <style>
@@ -65,6 +65,12 @@
   table { margin-top: 16px; }
   .steps + .lead { max-width: none; }
   .dark .note { color: var(--plum-soft); opacity: 1; }
+  .mascot { flex: none; width: 253px; height: 285px; object-fit: contain; align-self: center; }
+  .mascot-small { position: absolute; left: 1021px; top: 460px; width: 133px; height: 150px; object-fit: contain; }
+  .chatrow { display: flex; gap: 13px; margin-top: 19px; align-items: flex-start; }
+  .chatrow .ask { flex: 2; }
+  .chatrow .answer { flex: 3; }
+  .chatrow .bubble { font-size: 19px; }
 </style>
 </head>
 <body>
@@ -138,36 +144,36 @@
 <!-- 5 -->
 <section class="slide">
 <p class="kicker">Chakarero · Asistente de IA</p>
-<h2>Conozca a Chakarero. Pregunte, y CHAKRA responde.</h2>
+<h2>Chakarero responde sus preguntas.</h2>
 <div class="cols">
+<img class="mascot" src="img/chakarero.png" alt="Chakarero, un jaguar en pixel art con sombrero de agricultor y rastrillo">
 <div class="text">
 <ul class="points">
-<li><b>Ya está en la app.</b> El agricultor pregunta con sus palabras, en español o inglés. Sin tablas que leer.</li>
-<li><b>Responde con los datos.</b> Solo lo que CHAKRA calculó con datos de la NASA. Si no lo sabe, lo dice. Las respuestas son de IA y están marcadas así.</li>
-<li><b>Lo que sigue: WhatsApp.</b> El agricultor consultará a Chakarero desde el chat que ya usa todos los días.</li>
+<li><b>Ya está en la app.</b> El agricultor pregunta con sus palabras, en español o inglés.</li>
+<li><b>Responde con datos de la NASA.</b> Si no lo sabe, lo dice. Sus respuestas son de IA y están marcadas así.</li>
+<li><b>Habla claro.</b> Respuestas cortas, sin tablas, y sugiere consultar a un técnico local.</li>
 </ul>
-</div>
-<div class="chat">
-<p class="chatlabel">Ejemplo</p>
+<div class="chatrow">
 <p class="bubble ask">¿Me conviene sembrar haba después del maíz este año?</p>
-<p class="bubble answer">En un año seco en La Maica, al maíz con haba le faltan unos 620 mm de agua y el riesgo de helada es alto. El dato es de la zona y solo cuenta la lluvia. Consúltelo con un técnico local.</p>
+<p class="bubble answer">En un año seco en La Maica, al maíz con haba le faltan unos 620 mm de agua. El dato es de la zona y solo cuenta la lluvia.</p>
+</div>
 </div>
 </div>
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
-<span>WhatsApp está planificado, todavía no está hecho</span></div>
+<span>Pregunta y respuesta de ejemplo · Imagen de Chakarero generada con IA</span></div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
 <p class="kicker">Siguiente paso</p>
-<h2>Siguiente: CHAKRA aprenderá a predecir.</h2>
+<h2>Siguiente: Chakarero aprenderá a predecir.</h2>
 <div class="steps">
 <div class="step"><p class="stepnum">1</p><h3>Registros del campo</h3><p class="steptext">El agricultor anota lo que siembra, riega y cosecha, con su permiso.</p></div>
 <div class="step"><p class="stepnum">2</p><h3>Un data mart</h3><p class="steptext">Esos registros, ordenados por zona, cultivo y campaña. Un dato local que hoy no existe.</p></div>
 <div class="step"><p class="stepnum">3</p><h3>Un modelo entrenado</h3><p class="steptext">Aprende de cada campaña y anticipa la siguiente, chakra por chakra.</p></div>
 </div>
-<p class="example"><b>La meta, en un ejemplo:</b> antes de sembrar, un agricultor de La Maica lee «Se espera un año seco. Al maíz con haba le faltarán unos 620 mm de agua».</p>
-<p class="note">Este es el plan, no el producto: hoy la app no guarda datos de usuarios ni entrena ningún modelo.</p>
+<p class="example"><b>La meta, en un ejemplo:</b> un agricultor de La Maica le escribe a Chakarero por WhatsApp y lee «Se espera un año seco. Al maíz con haba le faltarán unos 620 mm de agua».</p>
+<p class="note">Este es el plan, no el producto: hoy la app no guarda datos de usuarios, no entrena ningún modelo y Chakarero no está en WhatsApp.</p>
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
@@ -182,6 +188,7 @@
 </div>
 <p class="lead">CHAKRA: que la próxima siembra no sea una apuesta a ciegas.</p>
 <p class="link">chakra-wheat.vercel.app/?lang=es#/comparar</p>
+<img class="mascot-small" src="img/chakarero.png" alt="Chakarero, un jaguar en pixel art con sombrero de agricultor y rastrillo">
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
 <span>Equipo Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal</span></div>
 </section>

@@ -92,6 +92,7 @@ We declare our use of AI tools as the event rules ask.
 - **Text.** The interface text in Spanish and English and the project documentation were drafted with AI assistance and edited by the team. The Quechua strings are AI-assisted and not yet validated by a speaker; the app marks them as such.
 - **Brand symbol.** The "rotation ring" was designed with AI assistance as SVG code: three arcs and a dot, with the geometry written out in `docs/design/BRAND.md`. It is not an AI-generated image. The app contains no AI-generated images, video or audio.
 - **In the app.** The app includes an experimental assistant, named Chakarero, that answers questions from the app's own data. It calls an open-weight language model (`openai/gpt-oss-120b`) hosted by Groq, through a server function. Its answers are AI-generated, can be wrong, and are labeled as such in the interface. Everything else the app shows is computed by the engine, not by AI.
+- **Pitch.** The demo slides in `pitch/` show a pixel-art jaguar, Chakarero, that is an AI-generated image. It appears only in the slides: the app draws its own mascot in code and still contains no AI-generated images, video or audio.
 - **Not AI.** The idea, the choice of challenge, the scope, the design decisions and the decision of what to show and what to declare as unknown are the team's. No NASA, FAO or other data was generated or altered by AI: every value comes from its cited source or is marked as an assumption of the team.
 
 ## Repository

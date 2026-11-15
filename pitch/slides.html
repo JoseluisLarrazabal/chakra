@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CHAKRA · demo slides</title>
-<meta name="description" content="CHAKRA demo slides. Layout written with AI assistance (Claude, by Anthropic) and edited by the team.">
+<meta name="description" content="CHAKRA demo slides. Layout written with AI assistance (Claude, by Anthropic) and edited by the team. The Chakarero image is AI-generated.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
 <style>
@@ -65,6 +65,12 @@
   table { margin-top: 16px; }
   .steps + .lead { max-width: none; }
   .dark .note { color: var(--plum-soft); opacity: 1; }
+  .mascot { flex: none; width: 253px; height: 285px; object-fit: contain; align-self: center; }
+  .mascot-small { position: absolute; left: 1021px; top: 460px; width: 133px; height: 150px; object-fit: contain; }
+  .chatrow { display: flex; gap: 13px; margin-top: 19px; align-items: flex-start; }
+  .chatrow .ask { flex: 2; }
+  .chatrow .answer { flex: 3; }
+  .chatrow .bubble { font-size: 19px; }
 </style>
 </head>
 <body>
@@ -138,36 +144,36 @@
 <!-- 5 -->
 <section class="slide">
 <p class="kicker">Chakarero · AI assistant</p>
-<h2>Meet Chakarero. Ask, and CHAKRA answers.</h2>
+<h2>Chakarero answers your questions.</h2>
 <div class="cols">
+<img class="mascot" src="img/chakarero.png" alt="Chakarero, a pixel-art jaguar wearing a farmer’s hat and holding a rake">
 <div class="text">
 <ul class="points">
-<li><b>Live in the app today.</b> The farmer asks in plain words, in Spanish or English. No tables to read.</li>
-<li><b>It answers from the data.</b> Only what CHAKRA computed from NASA data. If it does not know, it says so. Answers are AI-generated and labeled.</li>
-<li><b>Next: WhatsApp.</b> Farmers will ask Chakarero from the chat they already use every day.</li>
+<li><b>Live in the app today.</b> The farmer asks in plain words, in Spanish or English.</li>
+<li><b>It answers with NASA data.</b> If it does not know, it says so. Its answers are AI-generated and labeled.</li>
+<li><b>It speaks plainly.</b> Short answers, no tables, and it suggests checking with a local technician.</li>
 </ul>
-</div>
-<div class="chat">
-<p class="chatlabel">Example</p>
+<div class="chatrow">
 <p class="bubble ask">Should I plant broad bean after my maize this year?</p>
-<p class="bubble answer">In a dry year in La Maica, maize then broad bean falls about 620 mm short of water, and frost risk is high. This is zone data and counts rain only. Check it with a local technician.</p>
+<p class="bubble answer">In a dry year in La Maica, maize then broad bean falls about 620 mm short of water. This is zone data and counts rain only.</p>
+</div>
 </div>
 </div>
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
-<span>WhatsApp is planned, not built yet</span></div>
+<span>Example question and answer · Chakarero image generated with AI</span></div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
 <p class="kicker">Next step</p>
-<h2>Next: CHAKRA will learn to predict.</h2>
+<h2>Next: Chakarero will learn to predict.</h2>
 <div class="steps">
 <div class="step"><p class="stepnum">1</p><h3>Records from the field</h3><p class="steptext">Farmers log what they plant, water and harvest, with their consent.</p></div>
 <div class="step"><p class="stepnum">2</p><h3>A data mart</h3><p class="steptext">Those records, ordered by zone, crop and season. Local data that does not exist today.</p></div>
 <div class="step"><p class="stepnum">3</p><h3>A trained model</h3><p class="steptext">It learns from each season and forecasts the coming one, plot by plot.</p></div>
 </div>
-<p class="example"><b>The goal, in one example:</b> before planting, a farmer in La Maica reads “A dry year is likely. Maize then broad bean will fall about 620 mm short of water.”</p>
-<p class="note">This is the plan, not the product: today the app stores no user data and trains no model.</p>
+<p class="example"><b>The goal, in one example:</b> a farmer in La Maica messages Chakarero on WhatsApp and reads “A dry year is likely. Maize then broad bean will fall about 620 mm short of water.”</p>
+<p class="note">This is the plan, not the product: today the app stores no user data, trains no model, and Chakarero is not on WhatsApp.</p>
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
@@ -182,6 +188,7 @@
 </div>
 <p class="lead">CHAKRA: so the next planting is not a blind bet.</p>
 <p class="link">chakra-wheat.vercel.app/?lang=en#/comparar</p>
+<img class="mascot-small" src="img/chakarero.png" alt="Chakarero, a pixel-art jaguar wearing a farmer’s hat and holding a rake">
 <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
 <span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal</span></div>
 </section>

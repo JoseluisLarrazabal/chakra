@@ -116,6 +116,7 @@ copy the final version here.
   and a dot. It is not an AI-generated image. The app contains no AI-generated images, video or
   audio.
 - **In the app.** The app includes an experimental assistant that answers questions from the app's own data. It calls an open-weight language model (`openai/gpt-oss-120b`) hosted by Groq, through a server function. Its answers are AI-generated, can be wrong, and are labeled as such in the interface. Everything else the app shows is computed by the engine, not by AI.
+- **Pitch.** The demo slides in `pitch/` show a pixel-art jaguar, Chakarero, that is an AI-generated image. It appears only in the slides: the app draws its own mascot in code and still contains no AI-generated images, video or audio.
 - **Not AI.** The idea, the choice of challenge, the scope, the design decisions and the
   decision of what to show and what to declare as unknown are the team's. No NASA, FAO or other
   data was generated or altered by AI: every value comes from its cited source or is marked as
