@@ -54,7 +54,7 @@ broad bean, and potato followed by pea.
 
 1. A script downloads daily NASA POWER data, 2001 to 2026, for the three zones.
 2. The data is cleaned: temperature is corrected for altitude (the POWER cell sits at 3,126 m,
-   the valley near 2,550 m) and two rainfall values that are not credible are discarded.
+   the zones between 2,554 and 2,884 m) and two rainfall values that are not credible are discarded.
 3. Reference evapotranspiration is computed with the FAO-56 Penman-Monteith equation. A FAO-56
    daily root zone water balance runs for each crop. The tests reproduce the worked examples of
    FAO-56.
@@ -130,6 +130,8 @@ copy the final version here.
   version 6 (`SPL3SMP_E`).** https://nsidc.org/data/spl3smp_e/versions/6 Extracted for three
   points with AppEEARS (https://appeears.earthdatacloud.nasa.gov/), July 2022 to June 2025.
   Used as the measurement the model is checked against on the Trust screen.
+- **NASA SRTM 30 m** (elevation), read through the Open Topo Data API
+  (https://www.opentopodata.org/). Used for the altitude of each zone.
 
 ## Space Agency Partner Data and Other References
 
@@ -137,6 +139,8 @@ No data from other space agencies.
 
 Other references:
 
+- OpenStreetMap contributors. Coordinates of the three zones (nodes listed in
+  `engine/zonas.json`). https://www.openstreetmap.org/
 - Allen, Pereira, Raes and Smith (1998). *Crop evapotranspiration*. FAO Irrigation and Drainage
   Paper 56. Equations, crop coefficients (tables 11 and 12), rooting depths (table 22), soil
   water (table 19). https://www.fao.org/4/x0490e/x0490e00.htm
