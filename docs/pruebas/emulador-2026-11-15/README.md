@@ -98,6 +98,22 @@ tocar `app/`.
 No se probó: cerrar con la X y luego «atrás» en el APK (sí en navegador); escribir una pregunta
 con el teclado abierto y pulsar «atrás» (Android cierra primero el teclado).
 
+## Mascota y nombre del asistente (NAS-68), en el APK v4
+
+Mismo día, 10:02, tras desplegar `main` en `50a2b62`. Sin recompilar. Captura:
+`13-mascota-chakarero.jpg` (portada con el botón flotante; panel abierto).
+
+| Qué se probó | Resultado |
+|---|---|
+| Botón flotante | Muestra el gato granjero. |
+| Cabecera del panel | Gato, «Chakarero», «AI assistant» y «Experimental». El aviso de IA sigue. |
+
+Antes, a las 09:40 y con `main` en `cb9178b` (mascota anterior), una pregunta sugerida recibió
+respuesta del modelo dentro del APK. Con la mascota nueva no se repitió la pregunta en el APK;
+el modelo se probó por la dirección pública.
+
+No se probó: el salto de la mascota mientras espera (visto solo en navegador, con la anterior).
+
 ## Observaciones que no son fallos
 
 - **El APK no abre sin red.** Ya se sabía: es un `WebView` de la web pública, sin copia dentro.
