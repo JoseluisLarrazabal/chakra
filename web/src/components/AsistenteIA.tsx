@@ -3,7 +3,7 @@ import { useRoute } from '@/router'
 import { useI18n } from '@/i18n/context'
 import { useZona } from '@/data/zona'
 import { cargarChakras, cargarConfianza, cargarEstrategias } from '@/data'
-import { construirContexto, preguntar, recortarHistorial, type Mensaje } from '@/lib/asistente'
+import { construirContexto, esEntradaAsistente, preguntar, recortarHistorial, type Mensaje } from '@/lib/asistente'
 import { Icon } from './Icon'
 import { Button } from '@/components/ui/button'
 
@@ -23,9 +23,20 @@ export function AsistenteIA() {
   const id = useId()
 
   useEffect(() => { if (abierto) panel.current?.focus() }, [abierto])
+  // El botón «atrás» de Android cierra el panel en vez de la app.
+  useEffect(() => {
+    if (!abierto) return
+    const alVolver = () => { setAbierto(false); fab.current?.focus() }
+    window.addEventListener('popstate', alVolver)
+    return () => window.removeEventListener('popstate', alVolver)
+  }, [abierto])
   if (route === '/styleguide' || route === '/municipio') return null
 
-  const cerrar = () => { setAbierto(false); fab.current?.focus() }
+  const cerrar = () => {
+    // Cierra primero: history.back() es asíncrono y un 2.º toque rápido pediría otro back (cambia de pantalla)
+    setAbierto(false); fab.current?.focus()
+    if (esEntradaAsistente(history.state)) history.back()
+  }
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') { e.stopPropagation(); cerrar(); return }
     if (e.key !== 'Tab' || !panel.current) return
@@ -55,7 +66,7 @@ export function AsistenteIA() {
 
   return (
     <>
-      <button ref={fab} type="button" aria-label={t('ia.fab')} aria-expanded={abierto} aria-controls={id} onClick={() => setAbierto(true)}
+      <button ref={fab} type="button" aria-label={t('ia.fab')} aria-expanded={abierto} aria-controls={id} onClick={() => { if (abierto) return; history.pushState({ asistente: true }, ''); setAbierto(true) }}
         className="press fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-30 flex h-12 w-12 min-h-tap min-w-tap cursor-pointer items-center justify-center rounded-full border-2 border-surface bg-brand text-white">
         <Icon name="chat" size="lg" />
       </button>
