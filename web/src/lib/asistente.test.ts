@@ -5,7 +5,7 @@ import confianza from '@/data/confianza_la_maica.json'
 import type { RespuestaChakras, RespuestaConfianza, RespuestaEstrategias } from '@/types'
 import { t } from '@/i18n'
 import es from '@/i18n/es.json'
-import { limpiarContexto, limpiarRespuesta, validar } from '../../api/chat'
+import { limpiarContexto, limpiarRespuesta, SISTEMA, validar } from '../../api/chat'
 import { construirContexto, esEntradaAsistente, recortarHistorial, type Mensaje } from './asistente'
 
 const E = estrategias as RespuestaEstrategias, C = chakras as RespuestaChakras, V = confianza as RespuestaConfianza
@@ -90,5 +90,18 @@ describe('esEntradaAsistente', () => {
   it('solo es cierta con { asistente: true }', () => {
     expect(esEntradaAsistente({ asistente: true })).toBe(true)
     for (const x of [null, undefined, 3, 'a', {}, { asistente: false }, { asistente: 1 }]) expect(esEntradaAsistente(x)).toBe(false)
+  })
+})
+
+describe('quechua', () => {
+  const ok = { lang: 'es', contexto: 'x', mensajes: [{ role: 'user', content: 'hola' }] }
+  it('validar acepta qu y sigue rechazando otros idiomas', () => {
+    expect(validar({ ...ok, lang: 'qu' }).ok).toBe(true)
+    expect(validar({ ...ok, lang: 'fr' }).ok).toBe(false)
+  })
+  it('el prompt pide quechua con qu y lo condiciona al mensaje en es/en', () => {
+    expect(SISTEMA('qu', 'x')).toContain('Answer in Southern Quechua')
+    for (const l of ['es', 'en'] as const) expect(SISTEMA(l, 'x')).toContain("unless the person's last message is written in Quechua")
+    expect(SISTEMA('en', 'x')).toContain('Answer in English')
   })
 })
