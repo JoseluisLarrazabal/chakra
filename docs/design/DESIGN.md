@@ -2,7 +2,7 @@
 
 Fuente de verdad visual. Extraída de `propuestas/propuesta-b.html` ("Parcela en terrazas"), elegida por el CTO el 2026-11-14.
 **Desviaciones decididas por el CTO:** (1) el fondo de pantalla pasa de `#F2F4F6` (gris frío de B) a `#F7F5F0` (cálido, de A); (2) desde el 2026-11-14 por la tarde, la escala de riesgo usa semáforo (verde, amarillo, rojo) y la portada muestra las chakras en un campo 3D (sección 8). Las tarjetas siguen en blanco. Todo lo demás es de B.
-Implementación: `web/src/styles/tokens.css`. Marca y voz: [PRODUCT.md](PRODUCT.md).
+Implementación: `web/src/styles/tokens.css`. Marca y voz: [PRODUCT.md](PRODUCT.md). Símbolo: [BRAND.md](BRAND.md).
 
 ## 1. La idea
 
@@ -61,17 +61,18 @@ Cada nivel usa los cuatro canales a la vez. Nunca solo color: el verde `#17602F`
 
 ## 4. Componentes
 
-- **AppShell**: cabecera (logo + selector de idioma), contenido, recordatorio fijo, barra inferior de 4 pestañas en móvil; barra lateral en `/municipio` de escritorio.
+- **AppShell**: cabecera (`Logo` + nombre + selector de idioma, 55 px de alto más 1 px de borde), `<main class="page-in">` con el contenido y, al final del contenido (no fijo), el recordatorio; barra inferior `sticky` de 4 pestañas en móvil; barra lateral en `/municipio` de escritorio.
 - **LanguageSwitcher**: ES / EN / QU, `aria-pressed`, 44 px.
 - **RiskBadge**: nivel de riesgo con icono + palabra + patrón.
 - **SourceChip**: fuente NASA del dato (SMAP, IMERG, POWER); solo texto, nunca logo.
 - **GapNotice**: "lo que no sabemos"; con estado sin dato si aplica.
 - **TechReviewCallout**: "revise con un técnico local" + el motivo concreto.
 - **YearTypeToggle**: seco / normal / lluvioso, grupo de radios de 3 segmentos.
-- **StrategyCard**: veredicto, posición, 3 indicadores con ayuda de una frase, desplegable (por qué, evidencia + fuente, beneficios, lo que no sabemos, técnico). La mejor posicionada lleva borde de marca de 3 px.
-- **DataStamp**: "dato de ejemplo", fecha del último dato, aviso de escala de zona (~10 km).
+- **StrategyCard**: veredicto, posición, 3 indicadores con ayuda de una frase, desplegable (por qué, evidencia + fuente, beneficios, lo que no sabemos, técnico). La principal (variante `principal`) lleva borde de marca de 2 px (`border-2 border-brand`); las demás (variante `compacta`) son un `Plegable`.
+- **DataStamp**: zona (con selector si hay más de una), "dato de ejemplo", fecha del último dato, escala corta (~10 km) que despliega el aviso completo. Va justo bajo el `h1` en las cuatro pantallas.
 - **EmptyState / LoadingState / ErrorState**: estados de pantalla, con texto y `role` adecuado.
-- **Icon**: un solo set SVG inline, trazo 2 px, 16/20/24 px.
+- **Icon**: un solo set SVG inline, trazo 2 px, 16/20/24 px (`sm`/`md`/`lg`). `Logo` (mismo archivo) es el símbolo de marca (sección 13).
+- **Plegable / Colapso**: ver sección 11.
 
 ## 5. Reglas de datos y gráficos
 
@@ -124,3 +125,44 @@ Decisión del CTO del 2026-11-14: la portada muestra las chakras «como las buta
 - **Orden en móvil:** primero el resumen en palabras («2 piden actuar ahora»), después el campo, después el detalle de la chakra tocada. El detalle nunca depende de pasar el cursor.
 - **Límites:** bloque tocable de 44 px o más en pantalla; sin desborde a 320 px; el movimiento respeta `prefers-reduced-motion`; sin sombras ni brillos decorativos.
 
+## 9. Movimiento
+
+Corto, con propósito, nada en bucle. Fuente: `tokens.css` e `index.css`.
+
+- `--dur-1` 120ms (pulsar) · `--dur-2` 200ms (entradas, plegables) · `--dur-3` 320ms (sin uso hoy) · `--ease-out` `cubic-bezier(.2,.8,.2,1)`.
+- `.page-in`: sube 8 px y funde, `--dur-2`. Solo en el `<main>` de `AppShell` (se remonta por ruta).
+- `.fade-in`: solo opacidad, `--dur-2`. Para lo que aparece o cambia dentro de la pantalla (detalle de la chakra elegida, rotación elegida, aviso de escala de `DataStamp`, bloque de agua al cambiar el tipo de año).
+- `.press`: `scale(.97)` al pulsar (`:active:not(:disabled)`), `--dur-1`. En todo botón y enlace de acción.
+- Reduce-motion: `@media (prefers-reduced-motion: reduce)` en `index.css` pone `animation-duration` y `transition-duration` en `.01ms`, retardos en 0, una sola iteración y `scroll-behavior: auto`, sobre `*, *::before, *::after` con `!important`. Los valores de arriba solo existen en `no-preference`.
+- Plegable: el alto anima `grid-template-rows` de `0fr` a `1fr` en `--dur-2` (`pantallas.css`); `visibility` se retrasa `--dur-2` al cerrar.
+- Excepciones que hay hoy: `.chev` (0.18s) y `.seg-opt` (0.15s) usan valores sueltos, no tokens; `.spin` (`LoadingState`, 1s, infinito) es el único bucle. Lo nuevo usa los tokens.
+
+## 10. Jerarquía de pantalla: una respuesta primero, el detalle plegado
+
+Todas: `h1` (`text-fs-3 font-extrabold`) → `DataStamp` → la respuesta → detalle. `AppShell` pone antes la cabecera y, en `/`, la descripción de marca; y después el recordatorio y la barra de pestañas.
+
+- **Mis chakras** (`MisChakras`). Respuesta: la frase de resumen (`text-fs-2`) y el campo 3D. Orden: frase, `ChakraField`, contadores por nivel (filtro, `aria-pressed`), tarjeta de la chakra elegida (la más urgente de entrada) con acción y enlace a Comparar. Plegado: leyenda (`<details>`).
+- **Comparar** (`Comparar`). Respuesta: el veredicto de la estrategia mejor posicionada. Orden: `YearTypeToggle`, `StrategyCard` principal (abierta), etiqueta «otras», `StrategyCard` compactas. Plegado: el detalle de cada tarjeta y cada compacta entera.
+- **Calendario** (`Calendario`). Respuesta: cuánta tierra queda sin cultivo por rotación y el calendario de la elegida. Orden: lista de rotaciones (botones `aria-pressed` con `RiskBadge`), nota de año seco, `Rotacion` (rejilla de 12 meses + lista `sr-only`), leyenda. Plegado: leyenda (`Plegable`). La lista para lector de pantalla sale de los tramos reales (`tramosSembrados`), no de `segmentosAnio`, porque estos se parten en el corte de julio.
+- **Confianza** (`Confianza`). Respuesta: el titular «aciertos de cada 10». Orden: titular, gráfico (con tabla en `<details>`), aviso de fuente alternativa si aplica, «los números» y «lo que no sabemos» (`Plegable`), `TechReviewCallout`. Plegado: números, límites y tabla.
+
+Pantalla nueva: `<>` con `h1` + `DataStamp` + una tarjeta de respuesta (`rounded-r-3 border border-hair bg-surface p-4`, `h2` en `text-fs-2 font-extrabold`) + detalle en `Plegable`. Estados vacío, de carga y de error: `EmptyState`/`LoadingState`/`ErrorState`. Aviso de datos: `TechReviewCallout`, `GapNotice`, `SourceChip`, `RiskBadge`. Solo clases de tokens (`bg-surface`, `text-ink-2`, `rounded-r-3`, `text-fs-1`, `min-h-tap`), textos con `<Tr k="..." />`. Sin ancho propio: el `<main>` ya limita (`max-w-2xl`) y separa (`gap-4 p-3`).
+
+## 11. Plegables: cuál usar
+
+- **`Plegable`** (`components/Plegable.tsx`): `h2` con botón (`aria-expanded`, `aria-controls`), alto animado, cuerpo cerrado con `visibility: hidden` (sin foco ni lectura). Uso real: `StrategyCard` compacta (Comparar), leyenda de Calendario, «los números» y «lo que no sabemos» en Confianza.
+- **`Colapso`** (mismo archivo): solo el cuerpo animado, para un botón propio fuera de un `h2`. Uso real: ayuda de cada indicador y detalle de `StrategyCard`.
+- **`<details>` nativo**: leyenda de la portada (`MisChakras`) y tabla de datos del gráfico en Confianza. Sin animación, el `<summary>` no es encabezado. Se usa para contenido auxiliar sin título propio.
+- **Regla**: `Plegable` por defecto (entra en el índice de encabezados y anima); `<details>` solo para auxiliar sin título (leyenda, tabla). Hoy la leyenda de la portada es `<details>` y la de Calendario `Plegable`: no hay una regla única detrás; lo nuevo sigue esta.
+- `.plg-inner` lleva `padding: 6px; margin: -6px`: el `overflow: hidden` necesario para animar el alto recortaría el anillo de foco (3 px + 2 px de offset) de lo que hay dentro; el margen negativo compensa y el alto no cambia.
+
+## 12. Estado elegido y pulsado
+
+Dos bugs ya arreglados (NAS-59):
+
+- **Un fondo condicional no se suma a uno fijo.** `bg-surface` + `bg-brand-tint` en la misma lista: con igual especificidad gana el orden del CSS generado, no el del `className`. El fondo base va en la rama contraria: `on ? 'border-brand bg-brand-tint' : 'border-hair bg-surface'` (`Calendario.tsx`).
+- **`aria-pressed` no usa `outline`.** El `outline` (3 px, `--focus`, offset 2 px) es solo para el foco. Lo pulsado se marca con anillo interior por `box-shadow` (`aria-pressed:shadow-[inset_0_0_0_3px_var(--brand),inset_0_0_0_5px_var(--surface)]` en los contadores de `MisChakras`; en `.chk-top[aria-pressed='true']` es exterior, 3 px `--surface` + 3 px `--brand`), más señales que no dependen del color: icono de check (`Calendario`), cuadro de letra `bg-brand`, fondo de marca con texto blanco (`LanguageSwitcher`).
+
+## 13. Símbolo
+
+«Anillo de rotación»: tres arcos y un punto en la abertura. Vive en `Logo` (`web/src/components/Icon.tsx`, hereda `text-brand`), `web/public/favicon.svg` y `app/assets/` (`chakra.svg` y los PNG). Geometría, versiones, nombre y color: [BRAND.md](BRAND.md); no se redibuja a ojo.

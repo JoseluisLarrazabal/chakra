@@ -1,11 +1,46 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-14, 23:50 (NAS-59 cerrado; SMAP real en Confianza).
+Documento vivo. Última actualización: 2026-11-14, 23:48 (NAS-60 cerrado; NAS-59 cerrado; SMAP real en Confianza).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 14-nov, 23:48: NAS-60 cerrado y avisos en los PR de Pedro (manda sobre «Siguiente paso» de los bloques de abajo)
+
+- **NAS-60 hecho:** `docs/design/DESIGN.md` al día. Secciones nuevas 9 (movimiento), 10 (jerarquía
+  de pantalla y receta de pantalla nueva), 11 (plegables: `Plegable`, `Colapso` y `<details>`),
+  12 (estado elegido y pulsado) y 13 (símbolo). Corregido en la sección 4 lo que el código
+  contradecía: el recordatorio no es fijo, el borde de la tarjeta principal mide 2 px y no 3,
+  `DataStamp` lleva selector de zona. Excepciones documentadas: `.spin` de `LoadingState` es el
+  único bucle; `.chev` y `.seg-opt` usan duraciones sueltas; `--dur-3` no se usa. La regla de
+  «cuál plegable usar» es deducida del uso real (la leyenda es `<details>` en la portada y
+  `Plegable` en Calendario). Escrito leyendo el código, sin renderizar nada.
+- **Corrección a este documento:** el bloque de las 23:40 daba como «error típico» de SMAP 2,1 a
+  2,4 puntos (antes 0,9). Eso era el error medio absoluto. El error típico (RMSE) que muestra la
+  pantalla es 3,1 (La Maica), 3,0 (Distrito 9) y 3,2 (Distrito 13); con GWETROOT era 1,3. Ya
+  corregido arriba. Semanas que coinciden: 108, 108 y 104 de 150 (con GWETROOT, 125 de 156).
+- **Avisos dejados en los PR de Pedro** (aprobado por el CTO el 14-nov, cerca de medianoche):
+  comentarios en los PR 36 (README en inglés), 37 (formulario de envío) y 39 (slides) con las
+  líneas que quedaron viejas (GWETROOT, «8 de 10», 0,94, «SMAP is not in the app yet») y los
+  números nuevos. En el PR 39, además, `pitch/img/trust.png` puede ser la captura anterior a
+  SMAP (no se abrió la imagen) y `pitch/slides.pdf` se regenera. **Antes de mergear cualquiera
+  de los tres hay que comprobar que Pedro los actualizó.**
+- **Codex:** la sesión está abierta («Logged in using ChatGPT») pero sin cuota hasta el
+  3-dic-2026 según el propio Codex. No se puede ver desde aquí qué plan tiene esa cuenta. Los
+  PR 38 y 40 siguen sin `verify-fix`.
+- **Siguiente paso concreto, en orden:**
+  1. **NAS-61, domingo por la mañana:** `cd engine && .venv/bin/python chakras.py --descargar`,
+     pytest, PR y merge antes de las 12:00 (congelamiento).
+  2. Revisar y mergear los PR 36, 37 y 39 de Pedro cuando lleven los números de SMAP; tras cada
+     merge suyo, mirar el estado de Vercel del commit en `main`.
+  3. Teléfono real: NAS-51 (Pedro), NAS-40 y NAS-30 (APK e instalación), NAS-55 (ensayo).
+     Quechua: NAS-24.
+  4. Entrega antes de las 23:59 del domingo: NAS-56.
+  5. Si sobra tiempo, por valor: el gráfico de Confianza coloca los puntos por orden y no por
+     fecha (esconde el hueco de 6 semanas de SMAP); filtrar SMAP por la bandera de calidad.
+- **Pruebas en `main`:** 74 del motor, 69 de la web. Sin ramas a medias.
 
 ### Estado al 14-nov, 23:50: NAS-59 cerrado (manda sobre el punto 1 de «Siguiente paso» del bloque de las 23:00)
 
@@ -63,7 +98,7 @@ sin cabeza, 320 y 412 px) y los fallos se arreglaron en el PR de la rama
   4-jul-2025, 8,6 KB) y los tres `confianza_<zona>.json` con `fuenteValidacion: "SMAP"`.
 - **Resultado, tal cual:** el modelo coincide con el satélite en 7 de cada 10 semanas en La
   Maica, 7 en Distrito 9 y 6 en Distrito 13 (con GWETROOT eran 8). Correlación 0,68, 0,69 y
-  0,68 (antes 0,94); error típico entre 2,1 y 2,4 puntos (antes 0,9); correlación de anomalías
+  0,68 (antes 0,94); error típico (RMSE, el que muestra la pantalla) 3,1, 3,0 y 3,2 puntos (antes 1,3); correlación de anomalías
   0,63 a 0,65. 150 semanas, del 4-jul-2022 al 23-jun-2025. Es la primera comparación
   independiente: el 0,94 anterior salía de dos cuentas hechas con el mismo clima de POWER.
 - **Límite nuevo en pantalla** (`conf.no.6`, solo con fuente SMAP): el satélite mide la capa de
