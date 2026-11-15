@@ -1,8 +1,8 @@
 # Plan: mejoras antes de la entrega y APK v5
 
 Escrito el 15-nov-2026, 06:35. Pedido por el CTO el mismo día: «arma un plan de implementación y
-agrega lo que recomiendas y lo que pedí». **Estado: propuesto, sin aprobar. No se ha tocado
-código.**
+agrega lo que recomiendas y lo que pedí». **Estado: aprobado por el CTO el 15-nov («adelante con
+el plan, empieza por la fase 1»). Fase 1 hecha y en producción; sigue la fase 2.**
 
 ## Objetivo
 
@@ -23,6 +23,8 @@ APK v5.
 | 4 | Pantalla de entrada con la marca | Claude | `app/` | Sí |
 | 5 | Indicador de carga con el color de la marca | Claude | `app/` | Sí |
 | 6 | Movimiento sobrio: chakras que entran una tras otra, panel del asistente que sube | Claude | `web/` | No |
+| 7 | Nombre propio para el asistente, ligado al de la app, y una mascota chica en pixel art (un agricultor o algo así) | CTO, 15-nov, «para el final» | `web/` | No |
+| 8 | Que el primer «atrás» en la portada no cierre la app | Claude, tras la prueba de la fase 1 | `app/` | Sí |
 
 Ya está en `main` y también espera al v5: la pantalla nueva de «sin conexión» (NAS-63).
 
@@ -73,6 +75,18 @@ un archivo nuevo en `web/src/lib/` con las dos funciones puras y su prueba,
 Pruebas: la función que decide si un recorrido es gesto (casos: corto, diagonal, vertical,
 izquierda, derecha) y la que da la zona vecina (primera, última, una sola zona).
 
+**Resultado (15-nov, 06:45): hecha.** PR 61, `main` en `dbfaabc`, en producción (despliegue
+`chakra-9u53ddbyz-…`). Probada en navegador a 390 y 320 px y en el APK v4 del emulador
+(`docs/pruebas/emulador-2026-11-15/README.md`). Cambios frente a lo planeado:
+
+- El orden de las zonas pasó a La Maica, Distrito 9, Distrito 13 (antes Distrito 13, Distrito 9,
+  La Maica): con los puntos a la vista, la zona por defecto salía la última.
+- Desde el `<select>` el campo no se anima; con gesto y flechas sí.
+- No hubo paso por una dirección protegida de Vercel: se probó el mismo build en local
+  (`vite preview`, mismo archivo `index-GIXfqG18.js` que sirve producción) y de ahí a producción.
+- Hallazgo: un gesto que empieza pegado al borde de la pantalla es el «atrás» de Android y cierra
+  la app. De ahí sale el punto 8.
+
 ### Fase 2: «atrás» cierra el asistente (punto 3)
 
 - Al abrir el panel se añade una entrada al historial del navegador. «Atrás» la consume y el
@@ -93,17 +107,35 @@ Archivos: `web/src/components/AsistenteIA.tsx`, `web/src/i18n/en.json`.
 
 Archivos: `app/app.json`, `app/App.tsx`, quizá `app/package.json`.
 
+- Punto 8: en la portada, el primer «atrás» avisa («otra vez para salir», en español e inglés) y
+  solo el segundo cierra. Así un gesto de zona que empieza en el borde no saca al usuario de la
+  app. **Lo propone Claude; falta que el CTO lo acepte.**
+
 ### Fase 4: movimiento (punto 6), solo si sobra tiempo
 
-- Las chakras entran una tras otra al abrir la portada (cada celda ya lleva su índice `--i`).
+- Las chakras entran una tras otra al abrir la portada. **Ya existe:** se vio en la prueba de la
+  fase 1 (las celdas entran en orden). Queda fuera.
 - El panel del asistente sube desde abajo en vez de solo aparecer.
 - Nada en bucle ni de más de 500 ms, como manda `DESIGN.md`.
 
 Archivos: `web/src/index.css`, `web/src/components/AsistenteIA.tsx`.
 
+### Fase 5: nombre y mascota del asistente (punto 7), al final
+
+Pedido del CTO del 15-nov, a mitad de la fase 1: «puedes ponerle nombre al agente en vez de
+asistente? algo relacionado con el nombre de la app, y si quieres le agregas una pequeña mascota
+pixelada […] puede ser un granjero […] pero para el final».
+
+- Nombre: lo propone Claude con dos o tres opciones y elige el CTO. Cambia los textos de
+  `es.json` y `en.json` y las secciones «Use of AI» del README y del formulario si lo nombran.
+- Mascota: un dibujo chico en pixel art, hecho en SVG o CSS dentro del repo, sin dependencias ni
+  imágenes de terceros. Va en el botón flotante o en la cabecera del panel. Si se mueve, respeta
+  `prefers-reduced-motion` y no es un bucle largo.
+- La etiqueta «Experimental» y el aviso de que es IA y puede equivocarse se quedan.
+
 ## Orden y cortes
 
-1. Fase 1, fase 2, y recién ahí la fase 3. La fase 4 va última y es la primera que se cae.
+1. Fase 1, fase 2, y recién ahí la fase 3. Después la fase 5. La fase 4 es la primera que se cae.
 2. Cada fase de `web/` sigue el mismo camino: PR, comprobaciones, merge, despliegue con la CLI
    de Vercel a una dirección protegida, prueba ahí, y luego producción. Vercel sigue sin
    reaccionar a GitHub.
