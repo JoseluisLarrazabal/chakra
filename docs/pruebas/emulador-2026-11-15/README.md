@@ -79,10 +79,30 @@ Un toque en (475, 1125) no eligió la chakra 3: esa coordenada cae sobre el bloq
 No se probó: dedo real, otro tamaño de pantalla, Distrito 9 y 13 más allá de verlos cargar,
 TalkBack.
 
+## «Atrás» con el asistente abierto (NAS-67), en el APK v4
+
+Mismo día, 06:53, tras desplegar `main` en `6e36118`. Sin recompilar. Tecla con
+`adb shell input keyevent KEYCODE_BACK`. Captura: `12-atras-cierra-asistente.jpg` (panel abierto
+en la portada; tras «atrás»; panel abierto en Comparar; tras «atrás»; tras el segundo «atrás»).
+
+| Qué se probó | Resultado |
+|---|---|
+| App recién abierta, panel abierto en la portada, «atrás» | Bien. Se cierra el panel y la app sigue abierta. Antes cerraba la app. |
+| Panel abierto en Comparar, «atrás» | Bien. Se cierra el panel y sigue en Comparar. |
+| Segundo «atrás» | Bien. Vuelve a la portada. |
+| Pregunta sugerida en inglés | Dice «plot 6». |
+
+El `WebView` sí avisa al cascarón de la entrada de historial que añade el panel: no hizo falta
+tocar `app/`.
+
+No se probó: cerrar con la X y luego «atrás» en el APK (sí en navegador); escribir una pregunta
+con el teclado abierto y pulsar «atrás» (Android cierra primero el teclado).
+
 ## Observaciones que no son fallos
 
 - **El APK no abre sin red.** Ya se sabía: es un `WebView` de la web pública, sin copia dentro.
   NAS-40 y NAS-30 lo pedían y no se hizo. El README lo declara como límite.
+- **«Atrás» con el asistente abierto cerraba la app.** Resuelto el mismo día (NAS-67), ver arriba.
 - **Filtro y ficha.** Con la chakra 7 elegida, al filtrar por «Act now» la ficha sigue mostrando
   la 7, que no es de ese nivel. La elección no sigue al filtro. Sin issue: decide el CTO si
   molesta.

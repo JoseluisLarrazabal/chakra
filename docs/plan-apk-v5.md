@@ -2,7 +2,7 @@
 
 Escrito el 15-nov-2026, 06:35. Pedido por el CTO el mismo día: «arma un plan de implementación y
 agrega lo que recomiendas y lo que pedí». **Estado: aprobado por el CTO el 15-nov («adelante con
-el plan, empieza por la fase 1»). Fase 1 hecha y en producción; sigue la fase 2.**
+el plan, empieza por la fase 1»). Fases 1 y 2 hechas y en producción; la fase 3 espera decisiones del CTO.**
 
 ## Objetivo
 
@@ -19,7 +19,7 @@ APK v5.
 |---|---|---|---|---|
 | 1 | Deslizar el campo 3D para pasar de una zona a otra | CTO | `web/` | No |
 | 2 | Selector de zona más discreto | CTO | `web/` | No |
-| 3 | El botón «atrás» de Android cierra el asistente, no la app | Claude | `web/` | No (por comprobar, ver trampas) |
+| 3 | El botón «atrás» de Android cierra el asistente, no la app | Claude | `web/` | No (comprobado en el emulador) |
 | 4 | Pantalla de entrada con la marca | Claude | `app/` | Sí |
 | 5 | Indicador de carga con el color de la marca | Claude | `app/` | Sí |
 | 6 | Movimiento sobrio: chakras que entran una tras otra, panel del asistente que sube | Claude | `web/` | No |
@@ -95,6 +95,12 @@ izquierda, derecha) y la que da la zona vecina (primera, última, una sola zona)
   «chakra 6» y la interfaz dice «Plot 6».
 
 Archivos: `web/src/components/AsistenteIA.tsx`, `web/src/i18n/en.json`.
+
+**Resultado (15-nov, 06:55): hecha.** PR 63, `main` en `6e36118`, en producción (despliegue
+`chakra-q8m6u78id-…`). Probada en navegador y en el APK v4 del emulador: el `WebView` sí avisa
+de la entrada de historial, así que no depende del v5. Al revisar salió un fallo que se corrigió
+antes del merge: un doble toque en la X retrocedía dos veces y cambiaba de pantalla. Queda
+conocido: una entrada huérfana si se recarga o se cambia de pantalla con el panel abierto.
 
 ### Fase 3: cascarón Android y APK v5 (puntos 4 y 5, más NAS-63)
 
