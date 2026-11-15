@@ -52,50 +52,55 @@ Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
 - Ninguno de los PR 28, 31 y 32 pasó por `/code-review`: se revisaron leyendo el diff y con
   capturas.
 
-**Siguiente paso concreto, en orden**
+**Siguiente paso concreto, en orden (cada uno tiene su issue en Linear)**
 
-1. **APK v4 (icono del anillo):** build lanzado a las 23:05, id
-   `ca8ea04d-5c92-4ed5-80d0-c183326e8661`. Estado y enlace:
-   `cd app && npx eas-cli build:view ca8ea04d-5c92-4ed5-80d0-c183326e8661 --json` (campo
-   `artifacts.buildUrl`). Luego bajar, `adb -s emulator-5554 install -r`, mirar el icono en el
-   cajón de apps y dejar el enlace en NAS-40 y NAS-58. Si este bloque no trae el enlace más
-   abajo, ese paso no se hizo.
-2. SMAP (abajo).
-3. PR 29 de Pedro (`nas-57-fecha-arveja`: siembra de la arveja en julio) está abierto. Toca
-   `engine/`: al mergearlo hay que regenerar `web/src/data/estrategias_*.json`
-   (`cd engine && .venv/bin/python comparador.py`), correr pytest y revisar que Comparar y
-   Calendario sigan bien. No se revisó en esta sesión.
-4. Actualizar `docs/design/DESIGN.md`: sección de movimiento (tokens y clases), la nueva
-   jerarquía de pantallas y el símbolo nuevo.
-5. Mirar las cuatro pantallas en un teléfono real. `docs/verificacion/shot.cjs` espera 350 ms;
-   con las animaciones conviene 1200 ms.
-6. Domingo: refrescar datos (`cd engine && .venv/bin/python chakras.py --descargar`, pytest,
-   commit), congelar a las 12:00, ensayo con el APK en un teléfono real con datos móviles,
-   entrega antes de las 23:59.
+1. **NAS-59, lo no verificado del pulido y de la marca:** `/code-review low` sobre los PR 28,
+   31 y 32 (rango `1d188a3^..fe66501`); teclado y foco en los plegables; lector de pantalla
+   con el `main` que se vuelve a montar al cambiar de ruta; movimiento reducido; Distrito 9 y
+   Distrito 13 en Comparar, Calendario y Confianza; el anillo como icono de pestaña en un
+   navegador real. Los arreglos, a un subagente Sonnet.
+2. **NAS-38 y NAS-39, SMAP** (abajo).
+3. **PR 29 de Pedro** (`nas-57-fecha-arveja`, NAS-57): abierto y sin revisar. Toca `engine/`:
+   al mergearlo, regenerar `web/src/data/estrategias_*.json`
+   (`cd engine && .venv/bin/python comparador.py`), correr pytest y mirar Comparar y
+   Calendario. Aviso dejado a Pedro en NAS-57.
+4. **NAS-60, `docs/design/DESIGN.md`:** sección de movimiento, jerarquía nueva de pantallas,
+   los dos plegables y el símbolo.
+5. **NAS-61, domingo por la mañana:** `cd engine && .venv/bin/python chakras.py --descargar`,
+   pytest, PR y merge antes de las 12:00 (congelamiento).
+6. **Teléfono real:** NAS-51 (Pedro, al sol), NAS-40 y NAS-30 (APK e instalación), NAS-55
+   (ensayo). Quechua: NAS-24.
+7. Entrega antes de las 23:59 del domingo: NAS-56. De Pedro: NAS-29, NAS-53, NAS-26, NAS-28.
 
 **APK**
 
-- v3 (símbolo anterior), sin login:
-  https://expo.dev/artifacts/eas/yLr0GmPNjgnThMlaY3aBP3f99Kjhac-8JSFLZyw0cLw.apk (68 MB).
-  Instalado en el emulador; el icono se ve entero en el recorte circular. Enlace en NAS-40.
-- v4 (anillo): en construcción, ver el paso 1.
-- Sigue sin abrir sin red y sin pantalla de arranque propia.
+- **v4 (anillo), sin login:**
+  https://expo.dev/artifacts/eas/UgXpFLKcQ_zZTgt4bzruv26nFTwYooFJwAHHrCGzgiY.apk (68 MB).
+  Comprobado en el emulador a las 23:10: instala, el anillo se ve entero en el recorte
+  circular del cajón de apps, y la app abre con la portada nueva y el anillo en la cabecera.
+  Enlace dejado en NAS-40 y NAS-58. **Este es el APK para el ensayo.**
+- v3 (símbolo anterior): https://expo.dev/artifacts/eas/yLr0GmPNjgnThMlaY3aBP3f99Kjhac-8JSFLZyw0cLw.apk
+- Sigue sin abrir sin red y sin pantalla de arranque propia. No probado en un teléfono real.
+- Para repetir el build: `cd app && npx eas-cli build --platform android --profile preview`
+  (unos 6 minutos; sube el repo entero, no hay `.easignore`).
 
 **SMAP (NAS-38):** la tarea pasó de `pending` a `processing` (visto a las 22:56, tras 4 h 40 min
 en cola). Pasos para retomar: los del bloque de las 18:30. No hay ningún vigilante corriendo.
 
 **Emulador:** AVD `quivo_trufi3` (Pixel 6, Android 14, del otro proyecto del CTO), arrancado
-con `-no-snapshot-save`, visible como `emulator-5554`; tiene instalada `com.chakra.app` (v3).
+con `-no-snapshot-save`, visible como `emulator-5554`; tiene instalada `com.chakra.app` (v4).
 Al cerrar la sesión no se apagó ni se desinstaló la app: queda a decisión del CTO.
 
-**Linear:** creado NAS-58 (marca, In Progress hasta el APK v4). NAS-41 cerrado. NAS-40 sigue In Progress. Sin
-tocar, de Pedro: NAS-57, NAS-29, NAS-26, NAS-53, NAS-51, NAS-28.
+**Linear:** NAS-41 y NAS-58 cerrados. Creados el 14-nov noche: NAS-59 (lo no verificado),
+NAS-60 (DESIGN.md) y NAS-61 (refrescar datos el domingo), los tres del CTO, hito H4. Siguen In
+Progress: NAS-40, NAS-30, NAS-38, NAS-39. De Pedro, sin tocar: NAS-57 (con PR 29 abierto),
+NAS-29, NAS-26, NAS-53, NAS-51, NAS-28, NAS-24.
 
 **No verificado**
 
 - Teléfono real (web y APK); quechua en pantalla; lector de pantalla con el `main` que se
   vuelve a montar al cambiar de ruta.
-- El anillo como favicon real y como icono en un teléfono.
+- El anillo como favicon en una pestaña real y como icono en un teléfono (en el emulador sí).
 - Revisión de un agrónomo; Codex.
 
 ### Estado al 14-nov, 18:30
