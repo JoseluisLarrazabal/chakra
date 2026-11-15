@@ -1,75 +1,102 @@
-# NASA Space Apps Challenge Cochabamba 2026 — Retos
+# CHAKRA
 
-Índice de los 14 retos oficiales 2026. Información del sitio local https://spaceappschallenge-cbba.com/ y de las páginas oficiales de NASA, consultados el 2026-10-08.
+**Chakra, Quechua for a farm plot.** A decision-support tool that helps small farmers in the valleys of Cochabamba, Bolivia, compare their current crop rotation with two alternatives, using a daily water balance fed with NASA data.
 
-## Evento
+Built for the NASA Space Apps Challenge 2026, Cochabamba local event. Challenge: *Field Shift: Adapting Farms with NASA Data*.
 
-- **Evento:** NASA Space Apps Challenge Cochabamba 2026, coorganizado con el Gobierno Autónomo Municipal de Cochabamba (GAMC).
-- **Fechas:** 14 y 15 de noviembre de 2026 (sábado y domingo). Presencial.
-- **Lugar:** FEXCO - Pabellón Kanata, Cochabamba, Bolivia.
-- **Contacto local:** space.app.challenge.cochabamba@gmail.com; WhatsApp directo +591 65756580 (enlace del sitio).
-- **Sitio oficial NASA:** https://www.spaceappschallenge.org/
+- **Live app (opens in English, no login):** https://chakra-wheat.vercel.app/?lang=en#/comparar
+- **Android APK:** https://expo.dev/artifacts/eas/UgXpFLKcQ_zZTgt4bzruv26nFTwYooFJwAHHrCGzgiY.apk
 
-## Agenda local (según el sitio; puede actualizarse)
+CHAKRA supports the farmer's decision. It does not replace the farmer's judgment or a local agricultural technician, and every screen says so.
 
-**Sábado 14 de noviembre de 2026**
+## What it does
 
-| Hora | Lugar | Actividad |
-|---|---|---|
-| 07:00 | Puerta de ingreso · Comunidad | Acreditación y bienvenida |
-| 08:00 | Auditorio · Inicio | Apertura de desafíos y formación de equipos |
-| 09:00 | Sala principal · Hackathon | Comienza el hackathon |
+| Screen | What the farmer sees |
+|---|---|
+| My plots | Each plot as a block in a 3D field. Color, height, pattern, icon and a word say whether to act now, keep watch or stay on plan. |
+| Compare | Three rotations side by side, the current one included: water shortfall in a dry, normal and wet year, frost risk, and months of bare soil. Each card explains why, shows the evidence and its source, the benefits, what we do not know, and what a local technician should review. |
+| Calendar | The farming year, July to June, month by month for each rotation, with the months of water shortage and possible frost. |
+| Trust | How closely the model's soil moisture follows an independent NASA estimate, week by week, with the numbers and the limits. |
 
-**Domingo 15 de noviembre de 2026**
+The app covers three zones named by the municipality of Cochabamba for this challenge: La Maica, Distrito 9 and Distrito 13. It is available in Spanish and English. A partial Quechua translation is included and is marked "pending validation": no Quechua speaker has reviewed it yet.
 
-| Hora | Lugar | Actividad |
-|---|---|---|
-| 09:00 | Salas de trabajo · Mentoría | Mentorías y revisión de avance |
-| 15:00 | Auditorio · Presentación | Presentaciones y cierre local |
+## NASA data
 
-## Reglas y condiciones de participación (FAQ del sitio local)
+| Data | Used for |
+|---|---|
+| **NASA POWER**, daily, 2001 to 2026 (temperature, humidity, wind, solar radiation, precipitation) | Reference evapotranspiration, the daily soil water balance, dry/normal/wet year classification, and frost days. |
+| **NASA POWER `GWETROOT`** (root zone soil wetness) | The reference the model is checked against on the Trust screen. |
 
-- **Costo:** gratuito. Incluye refrigerios y almuerzos ambos días. Los paquetes conmemorativos son opcionales y no son necesarios para participar ni para la evaluación.
-- **Equipos:** los equipos oficiales pueden tener hasta 6 integrantes. Se puede registrar primero y formar o unirse a un equipo después; la organización habilitará espacios para conectar participantes.
-- **Registro doble (obligatorio):** cuenta/inscripción local en el portal de Cochabamba **y** registro oficial en la plataforma de NASA Space Apps 2026 seleccionando la sede Cochabamba. Cumplen funciones diferentes.
-- **Menores:** pueden participar personas de 14 a 17 años (menores de 18 y mayores de 14). El registro oficial lo debe hacer su padre, madre o tutor legal, quien además debe acompañarla durante el evento. La organización comunicará documentación adicional si hace falta.
-- **Qué llevar:** computadora y cargador, accesos a las plataformas que se usarán y herramientas personales necesarias. Habrá indicaciones adicionales antes del evento.
-- **Programación:** no es necesario saber programar; se buscan perfiles de ciencia, diseño, ingeniería, comunicación, arte, etc.
-- **Sede:** mobiliario, internet de alta velocidad, alimentación y premios/reconocimientos (según el sitio).
-- **Paquetes opcionales (preventa hasta 15/10/2026):** «Lanzamiento» Bs 70 (precio normal tachado Bs 90) y «Artemis II» Bs 120 (tachado Bs 140). No reemplazan la inscripción.
+SMAP satellite soil moisture is not used yet. See "Known limits".
 
-## Aviso importante: enfoques locales
+Other sources, not from NASA: FAO Irrigation and Drainage Paper 56 (equations, crop coefficients, rooting depths), the FAO Crop Calendar for Bolivia (planting windows), and FAO guides for the rotation rules. Each value in `engine/cultivos.json` and each rule in `docs/reglas-rotacion.md` carries its source.
 
-**Solo 4 de los 14 retos (#1, #2, #3 y #4) tienen enfoque local Cochabamba/GAMC** (5 enfoques en total: 2 en el #1 y 1 en cada uno de #2, #3 y #4). **Los otros 10 retos son retos globales de NASA sin adaptación local.** El enfoque local es opcional y no reemplaza el enunciado oficial. Los datos locales GAMC figuran en el sitio como «se publicarán aquí cuando estén disponibles» (sin publicar al 2026-10-08).
+## How it works
 
-Observación: el sitio local dice en otra sección «5 desafíos municipales con datos reales»; el conteo coincide con los 5 enfoques (no con 5 retos).
+1. `engine/descargar_power.py` downloads daily NASA POWER data for the three zones.
+2. `engine/datos.py` cleans it: it corrects temperature for altitude (the POWER cell sits at 3,126 m, the valley near 2,550 m) and discards two rainfall values that are not credible.
+3. `engine/et0.py` computes reference evapotranspiration with the FAO-56 Penman-Monteith equation. `engine/balance.py` runs the FAO-56 daily root zone water balance for each crop. The tests reproduce the worked examples of FAO-56.
+4. `engine/anios.py` labels each farming year as dry, normal or wet by rainfall terciles.
+5. `engine/comparador.py` simulates the three rotations over 2001 to 2025 and scores them.
+6. `engine/chakras.py` computes today's status for each plot with 2026 data.
+7. `engine/validacion.py` compares the model's weekly soil moisture with the reference.
+8. The engine writes JSON files into `web/src/data/`. The web app only reads them. The engine sends codes and numbers; all text lives in the app's dictionaries.
 
-## Retos
+## Run it
 
-| Nº | Reto | Categoría (sitio local) | Nivel declarado (sitio local) | Enfoque local GAMC | Carpeta |
-|---|---|---|---|---|---|
-| 01 | Be An Earth System Trend Detective! | Ciencia de la Tierra | Avanzado | Sí (2): Microclimas Urbanos con IA; Visualizador de Datos Satelitales para Gestión Distrital | [01-be-an-earth-system-trend-detective](./01-be-an-earth-system-trend-detective/README.md) |
-| 02 | Dancing with the SARs | Ciencia de la Tierra | Intermedio, Avanzado | Sí (1): Alerta Temprana de Riesgos en Cuencas | [02-dancing-with-the-sars](./02-dancing-with-the-sars/README.md) |
-| 03 | Field Shift: Adapting Farms with NASA Data | Agricultura y clima | Intermedio, Avanzado | Sí (1): Agrotecnología y Gestión del Agua para Agricultores | [03-field-shift-adapting-farms-with-nasa-data](./03-field-shift-adapting-farms-with-nasa-data/README.md) |
-| 04 | Harmonization of MODIS and VIIRS Hot Spots | Incendios y Tierra | Intermedio, Avanzado | Sí (1): Armonización Satelital para Monitoreo de Incendios | [04-harmonization-of-modis-and-viirs-hot-spots](./04-harmonization-of-modis-and-viirs-hot-spots/README.md) |
-| 05 | Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars | Exploración espacial | Fácil, Intermedio | No | [05-abandoned-but-not-forgotten](./05-abandoned-but-not-forgotten/README.md) |
-| 06 | Build a Junior Astronaut Mission Trainer | Educación y exploración | Fácil, Intermedio | No | [06-build-a-junior-astronaut-mission-trainer](./06-build-a-junior-astronaut-mission-trainer/README.md) |
-| 07 | CLPS Lunar Mission Browser | Exploración lunar | Intermedio, Avanzado | No | [07-clps-lunar-mission-browser](./07-clps-lunar-mission-browser/README.md) |
-| 08 | Create Health Monitoring Software for Astronauts on Space Missions | Salud espacial | Intermedio | No | [08-health-monitoring-software-for-astronauts](./08-health-monitoring-software-for-astronauts/README.md) |
-| 09 | Flame in Freefall: AI-Powered Fire Safety Insights from Microgravity Combustion Data | Seguridad espacial | Intermedio, Avanzado | No | [09-flame-in-freefall](./09-flame-in-freefall/README.md) |
-| 10 | Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars | Exploración planetaria | Fácil, Intermedio, Avanzado | No | [10-earth-analogs-moon-base-and-mars](./10-earth-analogs-moon-base-and-mars/README.md) |
-| 11 | Interplanetary Survival Guide: Martian Map | Exploración de Marte | Intermedio | No | [11-interplanetary-survival-guide-martian-map](./11-interplanetary-survival-guide-martian-map/README.md) |
-| 12 | Planet X and SPHEREx | Astronomía | Avanzado | No | [12-planet-x-and-spherex](./12-planet-x-and-spherex/README.md) |
-| 13 | Space Mission Design Game | Diseño de misiones | Fácil, Intermedio | No | [13-space-mission-design-game](./13-space-mission-design-game/README.md) |
-| 14 | The Earth Information Jukebox | Ciencia de la Tierra | Fácil, Intermedio | No | [14-the-earth-information-jukebox](./14-the-earth-information-jukebox/README.md) |
+Web app (Node 20 or newer):
 
-Nota sobre niveles: el sitio local y NASA no siempre coinciden. En NASA (campo Difficulty de cada página) los retos #5, #6, #8, #11, #13 y #14 figuran solo como Intermediate y el #10 como Advanced + Intermediate; el sitio local añade «Fácil» en #5, #6, #10, #13 y #14. Cada README muestra ambos.
+```bash
+cd web
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build
+```
 
-## Estado del contenido oficial NASA
+Engine (Python 3, standard library only; `pytest` for the tests):
 
-A 2026-10-08 las páginas oficiales de los 14 retos publican **solo el resumen (Summary)** de cada reto (el sitio NASA muestra el banner «Challenge Summaries are now live!»). No publican Objectives, Background, Potential Considerations ni Resources; los README lo marcan como «NO OBTENIDO». Conviene volver a consultar las páginas cuando NASA publique los detalles.
+```bash
+cd engine
+python descargar_power.py   # downloads NASA POWER, no account needed
+python comparador.py        # writes the comparison JSON
+python chakras.py           # writes today's status per plot
+python validacion.py        # writes the validation JSON
+python -m pytest -q
+```
 
-## Fuentes
+Android shell (Expo, shows the web app in a WebView): see `app/README.md`.
 
-- https://spaceappschallenge-cbba.com/ (2026-10-08)
-- https://www.spaceappschallenge.org/2026/challenges/ y las 14 páginas individuales (2026-10-08)
+## Known limits
+
+- **Zone data, not plot data.** The three zones fall in the same NASA POWER cell, about 50 km wide. The app says "zone data, not your plot" on every screen.
+- **No agronomist has reviewed the numbers.** Crop parameters come from FAO-56 general tables, not from local trials.
+- **The validation is weak, and the app says so.** The model is compared with `GWETROOT`, which is itself a model estimate built from the same weather service. Over 156 weeks (July 2022 to June 2025) the two agree in 8 of every 10 weeks by tercile, with a correlation of 0.94. This shows that the model rises and falls at the right times. It does not show that the absolute level is right.
+- **SMAP is not in the app yet.** The script that requests SMAP soil moisture (`SPL3SMP_E` v006) for the three zones through AppEEARS is in the repo (`engine/descargar_smap.py`), and the request was submitted. The series had not arrived when this was written. If it arrives, `engine/validacion.py` switches to it without code changes.
+- **Rain only.** The model does not know whether the farmer irrigated. Runoff is not modeled.
+- **Soil is assumed, not measured:** loam, from FAO-56 table 19.
+- **Frost is a cautious estimate.** It uses the uncorrected temperature of the cell and does not tell the three zones apart.
+- **Planting dates.** Maize, potato and pea planting months come from FAO crop calendars for Bolivia. The pea source describes valleys up to 2,000 m; our zones are near 2,550 m. The broad bean date (20 May) is an assumption of the team, with no source. The day of the month is the team's choice in every case.
+- **The plots on the home screen are demonstration plots.** The weather behind them is real.
+- **The Android app needs a connection.** It loads the public web app.
+- No income or market data: rotations are ranked on water, soil cover and frost only.
+
+## Use of AI
+
+We declare our use of AI tools as the event rules ask.
+
+- **Code.** Most of the code in `web/`, `engine/` and `app/` was written with AI coding assistants (Claude, by Anthropic), working from tasks the team defined. The team reviewed each change, and each change had to pass the automated tests and a build before it was merged.
+- **Text.** The interface text in Spanish and English and the project documentation were drafted with AI assistance and edited by the team. The Quechua strings are AI-assisted and not yet validated by a speaker; the app marks them as such.
+- **Brand symbol.** The "rotation ring" was designed with AI assistance as SVG code: three arcs and a dot, with the geometry written out in `docs/design/BRAND.md`. It is not an AI-generated image. The app contains no AI-generated images, video or audio.
+- **Not AI.** The idea, the choice of challenge, the scope, the design decisions and the decision of what to show and what to declare as unknown are the team's. No NASA, FAO or other data was generated or altered by AI: every value comes from its cited source or is marked as an assumption of the team.
+
+## Repository
+
+| Folder | Content |
+|---|---|
+| `web/` | The app: Vite, React, TypeScript, Tailwind CSS 4 |
+| `engine/` | Python engine: NASA data, FAO-56 water balance, comparison, validation |
+| `app/` | Expo shell for Android |
+| `docs/` | Design system, plan, working notes (in Spanish) |
+
+Working notes and research from before the hackathon are in Spanish. The folders `01-…` to `14-…` hold our reading notes on the fourteen challenges, written before choosing one.
