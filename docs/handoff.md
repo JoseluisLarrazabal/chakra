@@ -1,11 +1,26 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 00:20 (NAS-28, 30, 40 y 51 cerrados por indicación del CTO; NAS-62 cerrado; PR 36 y 37 con cambios pedidos).
+Documento vivo. Última actualización: 2026-11-15, 00:30 (APK probado en emulador; NAS-63 nuevo; NAS-28, 30, 40 y 51 cerrados; PR 36 y 37 con cambios pedidos).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 00:30: APK probado en emulador (completa el bloque de las 00:20)
+
+- **Informe y capturas:** [pruebas/emulador-2026-11-15/README.md](pruebas/emulador-2026-11-15/README.md).
+  Pedido por el CTO el 15-nov. Emulador Android 14, AVD `quivo_trufi3`, APK v4, con `adb`.
+- **Pasa:** bloques y contadores de la portada, tipo de año y tarjetas de Comparar, Calendario,
+  Confianza (con la frase nueva de NAS-62), los tres idiomas, botón «atrás» de Android, y las
+  cuatro pantallas con la red cortada si la app ya estaba abierta.
+- **Fallo nuevo, NAS-63 (Backlog):** al abrir sin red, la pantalla de error sale solo en español,
+  habla del «servidor» y trata de «tú». Arreglarlo pide otro APK y cambiar su enlace en el README
+  y el formulario. Sin decidir.
+- **No gira:** `app/app.json` fija la orientación vertical. Es lo configurado.
+- **Lo que el emulador no prueba:** el sol, el dedo real, otros tamaños de pantalla, red lenta,
+  TalkBack. Tampoco se probaron Distrito 9 y 13 dentro del APK.
+- El emulador quedó apagado.
 
 ### Estado al 15-nov, 00:20: teléfono real probado según el CTO; quedan abiertos 7 issues (manda sobre los puntos 3 y 4 de «Siguiente paso» del bloque de las 23:48)
 
