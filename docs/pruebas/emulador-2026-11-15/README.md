@@ -33,7 +33,7 @@ CTO el 15-nov. La hizo Claude con `adb` sobre un emulador; nadie tocó un teléf
    tu conexión a internet y que el servidor de la app esté encendido.» Solo en español aunque la
    app estuviera en inglés, con un mensaje pensado para quien desarrolla y tratando de «tú». El
    texto está en `app/App.tsx`: arreglarlo pide otro APK y cambiar su enlace en el README y en el
-   formulario.
+   formulario. Resuelto en el APK v5, ver más abajo.
 
 ### Arreglo del fallo 1 (NAS-63), visto en Expo Go
 
@@ -113,6 +113,23 @@ respuesta del modelo dentro del APK. Con la mascota nueva no se repitió la preg
 el modelo se probó por la dirección pública.
 
 No se probó: el salto de la mascota mientras espera (visto solo en navegador, con la anterior).
+
+## APK v5: «atrás» en la portada y pantalla sin conexión (NAS-70, NAS-63)
+
+Mismo día, 10:26. APK v5 (EAS, commit `5ae0464`), instalado con `adb install -r` encima del v4.
+Captura: `14-apk-v5-atras-y-sin-conexion.jpg` (aviso tras el primer «atrás»; aviso tras un gesto
+desde el borde; app abierta en modo avión).
+
+| Qué se probó | Resultado |
+|---|---|
+| «Atrás» en la portada, app recién abierta | Bien. Sale «Presione atrás otra vez para salir · Press back again to exit» y la app sigue abierta. |
+| Otro «atrás» 5 segundos después | Bien. Vuelve a avisar, no cierra. |
+| Dos «atrás» seguidos (0,5 s) | Bien. La app se cierra. |
+| Gesto desde el borde de la pantalla (empieza en x = 30) | Bien. Sale el aviso y la app sigue abierta. En el v4 cerraba. |
+| Abrir en modo avión | Bien. Pantalla nueva en español e inglés, trato de «usted», botón morado. |
+
+No se probó: «Reintentar» al volver la red (se tocó, no se miró el resultado), instalación limpia
+sin el v4 debajo, teléfono real, TalkBack.
 
 ## Observaciones que no son fallos
 

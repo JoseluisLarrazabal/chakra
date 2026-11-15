@@ -5,7 +5,7 @@
 Built for the NASA Space Apps Challenge 2026, Cochabamba local event. Challenge: *Field Shift: Adapting Farms with NASA Data*.
 
 - **Live app (opens in English, no login):** https://chakra-wheat.vercel.app/?lang=en#/comparar
-- **Android APK:** https://expo.dev/artifacts/eas/UgXpFLKcQ_zZTgt4bzruv26nFTwYooFJwAHHrCGzgiY.apk
+- **Android APK:** https://expo.dev/artifacts/eas/0G_jNnTrFNqc7Xhnf0dqCLcso-1D0MYPHnzGk6D6FDY.apk
 
 CHAKRA supports the farmer's decision. It does not replace the farmer's judgment or a local agricultural technician, and every screen says so.
 
@@ -91,7 +91,7 @@ We declare our use of AI tools as the event rules ask.
 - **Code.** Most of the code in `web/`, `engine/` and `app/` was written with AI coding assistants (Claude, by Anthropic), working from tasks the team defined. The team reviewed each change, and each change had to pass the automated tests and a build before it was merged.
 - **Text.** The interface text in Spanish and English and the project documentation were drafted with AI assistance and edited by the team. The Quechua strings are AI-assisted and not yet validated by a speaker; the app marks them as such.
 - **Brand symbol.** The "rotation ring" was designed with AI assistance as SVG code: three arcs and a dot, with the geometry written out in `docs/design/BRAND.md`. It is not an AI-generated image. The app contains no AI-generated images, video or audio.
-- **In the app.** The app includes an experimental assistant, named Chakarero, that answers questions from the app's own data. It calls an open-weight language model (`openai/gpt-oss-120b`) hosted by Groq, through a server function. Its answers are AI-generated, can be wrong, and are labeled as such in the interface. Its mascot, a pixel-art cat farmer, is an AI-generated image that the team cleaned up and reduced to a small PNG. Everything else the app shows is computed by the engine, not by AI.
+- **In the app.** The app includes an experimental assistant, named Chakarero, that answers questions from the app's own data. It calls an open-weight language model (`openai/gpt-oss-120b`) hosted by Groq, through a server function. Its answers are AI-generated, can be wrong, and are labeled as such in the interface. If a question is written in Quechua, it answers mixing Quechua and Spanish; no Quechua speaker has reviewed those answers, and each one ends with a notice saying so. Its mascot, a pixel-art cat farmer, is an AI-generated image that the team cleaned up and reduced to a small PNG. Everything else the app shows is computed by the engine, not by AI.
 - **Not AI.** The idea, the choice of challenge, the scope, the design decisions and the decision of what to show and what to declare as unknown are the team's. No NASA, FAO or other data was generated or altered by AI: every value comes from its cited source or is marked as an assumption of the team.
 
 ## Repository

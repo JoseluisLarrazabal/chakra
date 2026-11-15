@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 10:05 (NAS-68 cerrado y en producción: asistente «Chakarero» con el gato granjero y prompt ajustado; producción = `main` `50a2b62`, desplegado con la CLI de Vercel; dato del 11-nov; fases 1, 2 y 5 del plan del APK v5 hechas).
+Documento vivo. Última actualización: 2026-11-15, 10:45 (APK v5 compilado y enlazado en el README; asistente responde en quechua mezclado si le escriben en quechua, NAS-69; producción = `main` `49dcc7a`, desplegado con la CLI de Vercel; dato del 11-nov).
 
 ## Reanudación (leer primero)
 
@@ -8,12 +8,62 @@ Documento vivo. Última actualización: 2026-11-15, 10:05 (NAS-68 cerrado y en p
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
 **Plan activo (aprobado por el CTO el 15-nov):** [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes
-de la entrega y APK v5. **Fases 1, 2 y 5 hechas y en producción. Siguiente: fase 3**
-(cascarón Android), que espera tres decisiones del CTO: si se instala `expo-splash-screen`, si
-entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. La fase 4
-(el panel sube desde abajo) no se hizo: era «solo si sobra tiempo».
+de la entrega y APK v5. **Fases 1, 2, 3 (solo el punto 8) y 5 hechas; APK v5 compilado.** No se
+hizo: pantalla de entrada (`expo-splash-screen`, dependencia que el CTO no aprobó; eligió «punto
+8 y compilar») ni la fase 4 (el panel sube desde abajo, «solo si sobra tiempo»). El plan queda
+abierto solo por esas dos cosas; si el CTO no las pide, se cierra con la entrega.
 
-### Estado al 15-nov, 10:05: «Chakarero» con el gato granjero y prompt ajustado, en producción (NAS-68, cerrado; manda sobre el commit de producción de los bloques de abajo)
+### Estado al 15-nov, 10:45: APK v5 y quechua en el asistente (NAS-69, NAS-70; manda sobre los bloques de abajo)
+
+- **APK v5** (NAS-70, PR 68). Lo pidió el CTO el 15-nov («punto 8 y compilar»). EAS Build, cuenta
+  `shadow00`, perfil `preview`, commit `5ae0464`. Descarga sin login:
+  https://expo.dev/artifacts/eas/0G_jNnTrFNqc7Xhnf0dqCLcso-1D0MYPHnzGk6D6FDY.apk (68 MB). El
+  README ya apunta a este. **El formulario de entrega sigue con el enlace del v4: lo cambia el
+  CTO.** El v4 sigue descargable por su enlace viejo.
+- **Qué trae el v5 que no traía el v4:** en la portada, el primer «atrás» muestra «Presione atrás
+  otra vez para salir · Press back again to exit» y no cierra; el segundo en 2 segundos cierra.
+  Y la pantalla de «sin conexión» en español e inglés (NAS-63). Todo lo demás lo carga de la web.
+- **Probado en el emulador** (instalado encima del v4, mismo certificado): primer «atrás» avisa;
+  «atrás» a los 5 segundos vuelve a avisar; dos seguidos cierran; un gesto desde el borde de la
+  pantalla ya no cierra la app; abrir sin red muestra la pantalla nueva. Tabla y captura en
+  `docs/pruebas/emulador-2026-11-15/README.md`. No probado: teléfono real, instalación limpia,
+  «Reintentar» en el v5.
+- **Quechua en el asistente** (NAS-69, PR 69). Lo pidió el CTO el 15-nov. Claude objetó una vez:
+  nadie del equipo valida el quechua del modelo. Tras ver respuestas reales, el CTO eligió:
+  responder en quechua solo si la persona escribe en quechua, mezclado con español para no
+  deformar los avisos. Cómo quedó: el servidor detecta quechua en la pregunta
+  (`pareceQuechua` en `web/api/chat.ts`, dos coincidencias de una lista de palabras y sufijos);
+  solo entonces añade una regla al prompt y pega al final la frase fija «Quechua sin validar:
+  ante la duda, consulte a un técnico local.» Sin quechua en la pregunta, el prompt es el de
+  antes; con la app en quechua y pregunta en español, responde en español.
+- **Por qué decide el código y no el modelo:** dos intentos con la regla dentro del prompt
+  general estropearon las respuestas en español e inglés (la frase final salía donde no tocaba
+  y volvió «need more water»).
+- **Desplegado:** `main` en `49dcc7a`, despliegue
+  `chakra-npg1f5uqf-jencarlosmoral2-1127s-projects.vercel.app`. Para volver atrás: «Promote» de
+  `chakra-l8m8mzzfh-…` (`50a2b62`, sin quechua). El título del commit `49dcc7a` en `main` dice
+  «responde en quechua y avisa que está sin validar»: es el título del primer borrador; lo que
+  entró es lo descrito aquí (el PR 69 tiene el texto correcto).
+- **Fallo visto en producción, sin arreglar:** a «¿Kay killapi papata tarpuy allinchu?» (¿es
+  bueno sembrar papa este mes?, pregunta del CTO) una vez respondió con datos de papa y avisos
+  en español, y otra vez con mucho quechua confuso que incluía «mana allinchu papata…», una
+  conclusión que los datos de la app no dan. La frase final salió las dos veces. **Nadie que
+  hable quechua leyó ninguna respuesta.** Si el CTO no quiere ese riesgo ante el jurado:
+  «Promote» del despliegue anterior, o no escribir en quechua en la demo.
+- **Límite de uso del asistente, aclarado:** el `{"error":"limite"}` de las pruebas es de la
+  propia función: 10 preguntas por minuto por IP (`MAX_POR_VENTANA` en `web/api/chat.ts`).
+  Varios teléfonos en la misma wifi comparten IP y comparten esas 10. Subirlo es cambiar un
+  número; no se tocó.
+- **Comprobado:** `tsc`, 96 pruebas, build; modelo real en despliegue protegido y en producción.
+  `/code-review` en los dos PR: en el 69, cuatro notas de comportamiento aceptado (pregunta
+  corta en quechua se responde en español; con la app en inglés el prompt lleva dos reglas de
+  idioma; un falso positivo pega la frase final; ninguna corregida).
+- **No verificado:** `/ponytail-review` como skill en NAS-69 y NAS-70 (revisión hecha a mano
+  sobre el diff); `/security-review` de `pareceQuechua` (entrada de usuario, solo se compara
+  contra una lista); app en inglés con pregunta en quechua; Codex (sin cuota).
+- **Procesos:** emulador apagado. Sin ramas a medias.
+
+### Estado al 15-nov, 10:05: «Chakarero» con el gato granjero y prompt ajustado, en producción (NAS-68, cerrado)
 
 - **Qué es.** El asistente se llama «Chakarero», con «Asistente de IA» debajo y la etiqueta
   «Experimental» y el aviso intactos. La mascota es un gato granjero en pixel art: la imagen la
