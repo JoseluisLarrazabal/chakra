@@ -1,11 +1,64 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 06:10 (producción = `main` `9bc0135`, desplegado con la CLI de Vercel; dato del 11-nov; NAS-64 arreglado en producción).
+Documento vivo. Última actualización: 2026-11-15, 06:30 (producción = `main` `333236f`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 06:25: asistente de IA experimental en producción (NAS-65; manda sobre el commit de producción del bloque de las 06:10)
+
+- **Qué es.** Botón flotante «Asistente» en la app. El usuario pregunta y un modelo de IA responde
+  solo con los datos que la app ya muestra de su zona. Lleva la etiqueta «Experimental» y un
+  aviso fijo de que puede equivocarse. No sale en `/styleguide` ni en `/municipio`.
+- **Quién lo pidió y para qué.** El CTO, el 15-nov: «solo queremos mostrar al jurado que se puede
+  y que lo hicimos». Es una prueba de que es factible, no un consejero agronómico. Objeción dicha
+  una vez: un modelo que redacta por su cuenta puede contradecir a la app; el CTO lo aceptó.
+- **Cómo funciona.** `web/src/lib/asistente.ts` arma en el navegador un resumen de texto
+  (rotaciones, chakras, validación, límites conocidos). `web/api/chat.ts` es una función de
+  Vercel que valida la petición y llama a `openai/gpt-oss-120b`, alojado por Groq. Sin
+  dependencias nuevas. README y formulario lo declaran en «Use of AI».
+- **La clave.** La dio el CTO en el chat («hazlo tu todo»). Vive solo en la variable de entorno
+  `GROQ_API_KEY` de Vercel, producción, marcada como sensible. No está en el repo ni en ningún
+  archivo local: la copia temporal se borró. **Quedó escrita en el chat: hay que cambiarla en
+  Groq tras la entrega** y poner la nueva en Vercel.
+- **Desplegado:** `main` en `333236f` (PR 55 a 58), con la CLI de Vercel. Despliegue
+  `chakra-a4hn5zzt4-jencarlosmoral2-1127s-projects.vercel.app`, alias
+  https://chakra-wheat.vercel.app.
+- **Comprobado en producción, en un navegador a 390 px** (sobre `88f2264` y `36d1b4f`, antes de
+  los PR 57 y 58; tras ellos solo se probó en el APK): ocho preguntas, seis seguidas en la
+  misma conversación, en español e inglés. Todas respondieron en menos de 5 s y sin errores en
+  la consola. Los tres temas de las preguntas sugeridas responden con cifras de la app (rotación
+  A con 320 mm en año seco; chakra 6 con 54 mm; 7 de cada 10 semanas, correlación 0,68). Una pregunta
+  sobre el precio de la papa: «la aplicación no tiene esos datos». Escape cierra el panel y
+  devuelve el foco al botón.
+- **Comprobado llamando a la función en un despliegue no público:** intento de inyección,
+  declinado; otro `Origin`, 403; cuerpo inválido, 400; `GET`, 405; historial con una respuesta
+  de 1 500 caracteres, aceptado.
+- **Errores del modelo vistos y corregidos en el resumen de datos:** dijo «el nivel de agua está
+  alto» (era riesgo alto), «comparado con mediciones de campo» (es contra el satélite) y
+  «3,1 mm» (son puntos de porcentaje). El resumen ahora nombra el riesgo, dice que no hay
+  mediciones en campo y aclara la unidad. Pueden aparecer otros: nadie revisa cada respuesta.
+- **Comprobado en el APK v4, en emulador (Android 14, WebView 113):** el botón sale, el panel
+  abre sin que salte el teclado y la pregunta sugerida de la chakra 6 responde en inglés, sin
+  asteriscos. Captura: `docs/pruebas/emulador-2026-11-15/10-asistente-apk.jpg`. Ahí se vieron y
+  se corrigieron dos fallos: el teclado tapaba las preguntas y la respuesta (PR 57), y el modelo
+  dejaba `**negritas**` a la vista (PR 58). Observación sin arreglar: con el panel abierto en la
+  portada, el botón «atrás» de Android cierra la app, no el panel.
+- **No verificado:** el chat en un teléfono real; escribir una pregunta con el teclado en el APK
+  (solo se tocó una sugerida); Distrito
+  9 y 13; el quechua (el modelo responde en español); los límites de la cuenta gratuita de Groq
+  con muchas preguntas seguidas o varios usuarios a la vez (si se agotan, el panel muestra un
+  mensaje de límite); TalkBack. El límite por IP vive en la memoria de cada instancia y frena
+  poco: está marcado como atajo en el código. `/code-review` y `/ponytail-review` no se
+  corrieron: hubo revisión manual del diff y una revisión de seguridad con Opus, cuyos cuatro
+  hallazgos se corrigieron. Codex: no verificado (sin cuota).
+- **Cómo apagarlo sin tocar código:** borrar `GROQ_API_KEY` en Vercel y redesplegar; el panel
+  muestra que el asistente no está configurado. Cómo revertir todo: en el panel de Vercel,
+  «Promote» sobre `chakra-mvigndyoz-jencarlosmoral2-1127s-projects.vercel.app` (`9bc0135`).
+- **APK:** el v4 carga la web pública, así que ya trae el asistente sin compilar nada. El APK v5 (pantalla sin conexión, NAS-63) sigue sin generarse: el CTO
+  dijo que todavía no.
 
 ### Estado al 15-nov, 06:10: producción al día por la CLI de Vercel (manda sobre «producción atrasada» del bloque de las 05:55)
 
