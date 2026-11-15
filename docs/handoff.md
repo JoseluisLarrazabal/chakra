@@ -1,11 +1,32 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 00:10 (PR 39 de slides mergeado; PR 36 y 37 con cambios pedidos).
+Documento vivo. Última actualización: 2026-11-15, 00:15 (NAS-62: frase de Confianza corregida; PR 39 mergeado; PR 36 y 37 con cambios pedidos).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 00:15: NAS-62 cerrado (resuelve el «Hallazgo sin issue» del bloque de las 00:10)
+
+- **Qué cambió:** `conf.no.5` decía «Buena parte de la coincidencia viene de la estación» /
+  «Much of the agreement…». Ahora dice «Una parte…» / «Part of the agreement…». Aprobado por el
+  CTO el 15-nov («adelante con el cambio de la frase de Confianza»). El párrafo «Límites» de
+  `engine/README.md` era de la época de GWETROOT («no hay medición»); ahora separa SMAP de
+  GWETROOT.
+- **Por qué:** al quitar la estación (cada semana menos la media de su semana del año), modelo y
+  satélite siguen coincidiendo. Semanas en el mismo tercil, con y sin estación: La Maica 110 y
+  96 de 150; Distrito 9, 112 y 101; Distrito 13, 104 y 93. Por azar serían unas 50. Correlación
+  sin estación: 0,63, 0,65 y 0,65 (con estación 0,68, 0,69 y 0,68).
+- **Límites del cálculo:** son 3 años, la media de cada semana del año sale de 3 valores. Los
+  terciles se calcularon en Python sobre la serie sin redondear, con otra regla de empates que la
+  pantalla (que da 108, 108 y 104): no se corrió con las funciones de `confianza.ts`.
+- **Verificado:** 69 pruebas de la web, `tsc` y build. Diff de tres archivos revisado a mano.
+- **No verificado:** la frase renderizada en la pantalla; `/code-review` y `/ponytail-review` no
+  se corrieron (el diff son dos cadenas de texto y un párrafo de README, sin lógica). Codex: no
+  verificado (sin cuota).
+- **Pendiente de Pedro:** el README del PR 36 repite «Much of the agreement comes from the
+  season»; avisado en el PR.
 
 ### Estado al 15-nov, 00:10: PR 39 mergeado, PR 36 y 37 revisados (manda sobre el punto 2 de «Siguiente paso» del bloque de las 23:48)
 
