@@ -67,7 +67,7 @@ export function Styleguide() {
         <TechReviewCallout textoClave="sg.sample.tec" />
         <AppIcons />
         <ChakraField chakras={chakras.chakras as Chakra[]} filas={chakras.filas} columnas={chakras.columnas} seleccionId={undefined} onSelect={() => {}} />
-        <StrategyCard estrategia={est} anio={anio} total={data.estrategias.length} />
+        <StrategyCard estrategia={est} anio={anio} />
       </Section>
 
       <Section titulo="sg.states">
