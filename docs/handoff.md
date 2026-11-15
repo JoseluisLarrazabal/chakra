@@ -17,7 +17,7 @@ fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
 
 - **Qué es.** `pitch/slides.html`, `pitch/slides-es.html`, `pitch/guion.md` y los dos PDF
   reescritos con el pitch aprobado por el usuario: 7 slides (portada, qué es, comparar, confianza,
-  Chakarero, siguiente paso, Imagine), 185 s en total. Las slides 5 (WhatsApp), 6 y 7 son plan y
+  Chakarero, siguiente paso, Imagine), 190 s en total. Las slides 5 (WhatsApp), 6 y 7 son plan y
   así deben decirse; Chakarero sí está en la app. Cifras: 320/620/580 mm, 300 mm = 3 millones de
   litros por hectárea, 7 de 10, 108 de 150, 0,68.
 - **PDF.** Edge headless: `msedge.exe --headless --disable-gpu --no-pdf-header-footer
