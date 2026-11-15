@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import WebView from 'react-native-webview/lib/WebView.android'; // shortcut: los tipos de la raíz de la librería no compilan; solo Android.
 
@@ -14,6 +15,7 @@ const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL || 'https://chakra-wheat.vercel.
 export default function App() {
   return (
     <SafeAreaProvider>
+      <StatusBar style="dark" />
       <Screen />
     </SafeAreaProvider>
   );
@@ -71,8 +73,8 @@ function Screen() {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: '#fff' },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#fff' },
+  fill: { flex: 1, backgroundColor: '#f7f5f0' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#f7f5f0' },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   title: { fontSize: 20, fontWeight: '700', marginBottom: 8, textAlign: 'center' },
   body: { fontSize: 16, textAlign: 'center', marginBottom: 16 },

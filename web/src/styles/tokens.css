@@ -54,6 +54,12 @@
   --r-3: 16px;
   --tap: 44px;
 
+  /* movimiento */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+
   /* variables de tema de shadcn/ui, mapeadas a los tokens */
   --background: var(--ground);
   --foreground: var(--ink);

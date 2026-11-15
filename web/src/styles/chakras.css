@@ -53,8 +53,10 @@
 .chk-cell[data-dim='true'][data-sel='true'] .chk-top, .chk-cell[data-dim='true'][data-sel='true'] .chk-face { opacity: 1; }
 .chk-cell[data-dim='true']:has(.chk-top:focus-visible) .chk-top, .chk-cell[data-dim='true']:has(.chk-top:focus-visible) .chk-face { opacity: 1; }
 
+/* Entrada: los bloques suben a su sitio, escalonados 25 ms, una sola vez (fill backwards: no pisa la elevación del elegido) */
+@keyframes chk-rise { from { transform: translateZ(calc(var(--lado) * -0.5)); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .chk-cell { transition: transform 0.18s ease-out; }
-  .chk-f-b { transition: height 0.18s ease-out; }
-  .chk-f-l { transition: width 0.18s ease-out; }
+  .chk-cell { transition: transform var(--dur-2) var(--ease-out); animation: chk-rise var(--dur-2) var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 11) * 25ms); }
+  .chk-f-b { transition: height var(--dur-2) var(--ease-out); }
+  .chk-f-l { transition: width var(--dur-2) var(--ease-out); }
 }
