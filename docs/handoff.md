@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 10:45 (APK v5 compilado y enlazado en el README; asistente responde en quechua mezclado si le escriben en quechua, NAS-69; producción = `main` `49dcc7a`, desplegado con la CLI de Vercel; dato del 11-nov).
+Documento vivo. Última actualización: 2026-11-15, 11:05 (asistente amplía lo que responde, NAS-71; APK v5 enlazado en el README; producción = `main` `c90292d`, desplegado con la CLI de Vercel; dato del 11-nov).
 
 ## Reanudación (leer primero)
 
@@ -13,7 +13,39 @@ hizo: pantalla de entrada (`expo-splash-screen`, dependencia que el CTO no aprob
 8 y compilar») ni la fase 4 (el panel sube desde abajo, «solo si sobra tiempo»). El plan queda
 abierto solo por esas dos cosas; si el CTO no las pide, se cierra con la entrega.
 
-### Estado al 15-nov, 10:45: APK v5 y quechua en el asistente (NAS-69, NAS-70; manda sobre los bloques de abajo)
+### Estado al 15-nov, 11:05: el asistente responde saludos, explica las pantallas y da sugerencias de los datos (NAS-71; manda sobre el commit de producción de los bloques de abajo)
+
+- **Qué es.** Pedido del CTO del 15-nov: subir el límite «al tope» y que Chakarero maneje
+  saludos, preguntas como «¿qué significa el apartado de confianza?» y pedidos de sugerencias.
+  El prompt del servidor (`web/api/chat.ts`) lleva ahora un bloque fijo «About the app»
+  (pantallas, falta de agua, tipos de año, Confianza y lo que no sabe, fuentes), redactado desde
+  los textos de `es.json`, y reglas para saludo, gracias, significado de pantallas y términos, y
+  sugerencias. Las sugerencias salen solo de los datos de la app; abono, plagas o precios: dice
+  que la app no tiene el dato. No pide APK nuevo.
+- **Límite.** `MAX_POR_VENTANA` pasó de 10 a 30 por minuto por IP. **No es el tope real.** Con 30,
+  Groq cortó (429) hacia la pregunta 7 a 12 en minuto y medio, en dos rondas. Manda el cupo de
+  tokens por minuto de la cuenta de Groq, compartido por todos los usuarios; la tabla pública de
+  Groq da para el modelo 30 pedidos y 8.000 tokens por minuto, 1.000 pedidos y 200.000 tokens
+  por día (no confirmado que sea el plan gratis; el número exacto está en
+  console.groq.com/settings/limits). El prompt creció unas 400 palabras y gasta más cupo por
+  pregunta. Subirlo de verdad pide plan de pago en Groq: decide el CTO. En una demo con varias
+  personas preguntando a la vez saldrá «Hay demasiadas preguntas ahora».
+- **Desplegado:** `main` en `c90292d` (PR 71), despliegue
+  `chakra-q390vdcvr-jencarlosmoral2-1127s-projects.vercel.app`. Para volver atrás: «Promote» de
+  `chakra-npg1f5uqf-…` (`49dcc7a`).
+- **Comprobado:** `tsc`, 97 pruebas, build; modelo real en despliegue protegido (12 y 8
+  preguntas, español e inglés) y dos en producción. `/code-review` sin hallazgos.
+- **No verificado:** quechua con las reglas nuevas; que las descripciones de Mis chakras,
+  Comparar y Calendario del bloque coincidan palabra por palabra con la app (son resumen de
+  varias claves); la app no define «año seco» con umbrales y el asistente tampoco; Codex (sin
+  cuota).
+- **Sobre «trabajo original»** (pregunta del CTO): Claude respondió que no se sostiene «todo es
+  original» a secas. Lo defendible: proyecto del equipo hecho para el reto, con asistencia de IA
+  declarada (código, mascota, modelo del asistente), datos de NASA, método FAO-56 y librerías
+  abiertas. No verificado: si algo del repo es anterior al inicio oficial del evento ni qué
+  dicen las bases.
+
+### Estado al 15-nov, 10:45: APK v5 y quechua en el asistente (NAS-69, NAS-70)
 
 - **APK v5** (NAS-70, PR 68). Lo pidió el CTO el 15-nov («punto 8 y compilar»). EAS Build, cuenta
   `shadow00`, perfil `preview`, commit `5ae0464`. Descarga sin login:
