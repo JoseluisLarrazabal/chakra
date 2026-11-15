@@ -5,6 +5,7 @@ import { useZona } from '@/data/zona'
 import { cargarChakras, cargarConfianza, cargarEstrategias } from '@/data'
 import { construirContexto, esEntradaAsistente, preguntar, recortarHistorial, type Mensaje } from '@/lib/asistente'
 import { Icon } from './Icon'
+import { Mascota } from './Mascota'
 import { Button } from '@/components/ui/button'
 
 type Item = Mensaje | { role: 'error'; content: string }
@@ -67,16 +68,22 @@ export function AsistenteIA() {
   return (
     <>
       <button ref={fab} type="button" aria-label={t('ia.fab')} aria-expanded={abierto} aria-controls={id} onClick={() => { if (abierto) return; history.pushState({ asistente: true }, ''); setAbierto(true) }}
-        className="press fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-30 flex h-12 w-12 min-h-tap min-w-tap cursor-pointer items-center justify-center rounded-full border-2 border-surface bg-brand text-white">
-        <Icon name="chat" size="lg" />
+        className="press fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-30 flex h-12 w-12 min-h-tap min-w-tap cursor-pointer items-center justify-center rounded-full border-2 border-brand bg-surface">
+        <Mascota size={32} />
       </button>
       {abierto && (
         <div id={id} ref={panel} role="dialog" tabIndex={-1} aria-modal="true" aria-labelledby={`${id}-t`} onKeyDown={onKey}
           className="fade-in outline-none fixed inset-x-0 bottom-0 z-40 flex max-h-[75dvh] flex-col gap-3 rounded-t-r-3 border-2 border-b-0 border-hair bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-3 sm:right-3 sm:w-[26rem] sm:rounded-b-r-3 sm:border-b-2">
           <div className="flex items-center gap-2">
-            <h2 id={`${id}-t`} className="m-0 text-fs-2 font-extrabold"><span>{t('ia.titulo')}</span></h2>
-            <span className="rounded-r-1 border-2 border-medio-edge bg-medio-bg px-2 text-medio-fg font-bold">{t('ia.exp')}</span>
-            <button type="button" aria-label={t('ia.cerrar')} onClick={cerrar} className="press ml-auto flex min-h-tap min-w-tap cursor-pointer items-center justify-center rounded-r-2 border-2 border-line bg-surface font-bold text-ink">
+            <span className="flex shrink-0"><Mascota size={40} pensando={espera} /></span>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <h2 id={`${id}-t`} className="m-0 text-fs-2 font-extrabold leading-tight"><span>{t('ia.titulo')}</span></h2>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="whitespace-nowrap text-base text-ink-2">{t('ia.rol')}</span>
+                <span className="rounded-r-1 border-2 border-medio-edge bg-medio-bg px-2 text-medio-fg font-bold">{t('ia.exp')}</span>
+              </div>
+            </div>
+            <button type="button" aria-label={t('ia.cerrar')} onClick={cerrar} className="press flex self-start min-h-tap min-w-tap cursor-pointer items-center justify-center rounded-r-2 border-2 border-line bg-surface font-bold text-ink">
               <span aria-hidden="true" className="text-fs-2 leading-none">×</span>
             </button>
           </div>

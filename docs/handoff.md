@@ -1,6 +1,6 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 06:55 (fases 1 y 2 del plan del APK v5 en producción; producción = `main` `6e36118`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
+Documento vivo. Última actualización: 2026-11-15, 07:05 (NAS-68 en `main` sin desplegar; fases 1 y 2 del plan del APK v5 en producción; producción = `main` `6e36118`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
 
 ## Reanudación (leer primero)
 
@@ -12,6 +12,29 @@ de la entrega y APK v5. **Fases 1 y 2 hechas y en producción. Siguiente: fase 3
 (cascarón Android), que espera tres decisiones del CTO: si se instala `expo-splash-screen`, si
 entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. Después,
 fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
+
+### Estado al 15-nov, 07:05: nombre y mascota del asistente en `main`, SIN desplegar (NAS-68). Sesión cerrada por límite de uso
+
+- **Qué es.** El asistente se llama «Chakarero», con «Asistente de IA» debajo y la etiqueta
+  «Experimental» intacta. Mascota: agricultor con sombrero en pixel art (`Mascota.tsx`), en el
+  botón flotante y en la cabecera del panel; solo se mueve mientras se espera una respuesta. El
+  prompt del servidor dice su nombre. Lo pidió el CTO el 15-nov; el nombre lo propuso Claude
+  (alternativas: «Chakrita», «Chakri») y el CTO aún no lo confirmó.
+- **Estado:** mergeado en `main`. **Producción sigue en `6e36118`, sin nombre ni mascota.**
+- **Siguiente paso concreto:** desplegar `main` con la CLI de Vercel (receta en el bloque de las
+  06:25), probar en producción una pregunta real («¿cómo te llamas?») y ver que el modelo no se
+  presenta en cada respuesta; probar en el APK v4 del emulador; mostrar captura al CTO; cerrar
+  NAS-68 en Linear (está In Progress).
+- **Comprobado:** `tsc`, 93 pruebas, build; navegador a 390 y 320 px, español e inglés, con la
+  respuesta del servidor simulada (no se llamó al modelo). `/code-review` sin hallazgos;
+  `/ponytail-review` sin fallos.
+- **No verificado:** producción, APK, respuesta real del modelo con el prompt nuevo,
+  `/security-review` (en `web/api/chat.ts` solo cambió una frase fija del prompt), Codex (sin
+  cuota).
+- **Fase 3 del plan (APK v5) sigue esperando al CTO:** aprobar `expo-splash-screen` (Expo lo
+  exige para la pantalla de entrada; hoy el v4 abre con más de un segundo en blanco), aceptar o
+  no el punto 8 (primer «atrás» en la portada no cierra) y decir cuándo se compila.
+- **Procesos:** emulador y `vite preview` apagados al cerrar.
 
 ### Estado al 15-nov, 06:55: «atrás» cierra el asistente (NAS-67; manda sobre el commit de producción de los bloques de abajo)
 
