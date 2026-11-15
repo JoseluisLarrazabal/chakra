@@ -27,7 +27,7 @@ def test_meses_y_tramos_b_y_c():
         ("maiz", 11, 4), ("sin_cultivo", 5, 5), ("haba", 6, 8), ("sin_cultivo", 9, 10)]
     et, t = tramos_de("C")
     assert [(x["cultivo"], x["mesDesde"], x["mesHasta"]) for x in t] == [
-        ("papa", 11, 3), ("arveja", 4, 6), ("sin_cultivo", 7, 10)]
+        ("papa", 11, 3), ("sin_cultivo", 4, 6), ("arveja", 7, 9), ("sin_cultivo", 10, 10)]
     assert et.count("sin_cultivo") == 4
 
 

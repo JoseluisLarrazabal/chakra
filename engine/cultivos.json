@@ -3,7 +3,8 @@
     "fao56_tabla_11": "Allen, Pereira, Raes y Smith (1998). Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, capítulo 6, tabla 11 «Lengths of crop development stages». https://www.fao.org/4/x0490e/x0490e0b.htm (leído el 14-nov-2026). Edición en español: https://www.fao.org/4/x0490s/x0490s00.htm. Página: sin verificar, la edición HTML no tiene paginación.",
     "fao56_tabla_12": "FAO-56, capítulo 6, tabla 12 «Single (time-averaged) crop coefficients, Kc, and mean maximum plant heights», para clima subhúmedo (HR mínima 45 %, viento 2 m/s). https://www.fao.org/4/x0490e/x0490e0b.htm (leído el 14-nov-2026). Página: sin verificar.",
     "fao56_tabla_22": "FAO-56, capítulo 8, tabla 22 «Ranges of maximum effective rooting depth (Zr), and soil water depletion fraction for no stress (p)», p para ETc de 5 mm/día. https://www.fao.org/4/x0490e/x0490e0e.htm (leído el 14-nov-2026). Página: sin verificar.",
-    "fao_calendario": "FAO Crop Calendar, Bolivia, zona «Interandinos valleys», actualizado el 19/03/2025. https://cropcalendar.apps.fao.org/#/home?id=BO (API https://api-cropcalendar.apps.fao.org/api/v1/countries/BO/cropCalendar, leída el 14-nov-2026)."
+    "fao_calendario": "FAO Crop Calendar, Bolivia, zona «Interandinos valleys», actualizado el 19/03/2025. https://cropcalendar.apps.fao.org/#/home?id=BO (API https://api-cropcalendar.apps.fao.org/api/v1/countries/BO/cropCalendar, leída el 14-nov-2026).",
+    "fao_calendario_alc": "FAO, «Calendario de cultivos – América Latina y el Caribe», capítulo Bolivia, página 47. https://openknowledge.fao.org/server/api/core/bitstreams/72829f8f-ea6e-41d0-b3b7-33647c7ef1ea/content (leído el 14-nov-2026). Año de edición: sin verificar. Arveja en «ZAE 2 Valles Interandinos»: siembra en julio con riego y en septiembre sin riego; en «ZAE 1 Altiplano»: octubre-noviembre. Límite: la fuente define los Valles Interandinos entre 800 y 2 000 msnm e incluye al departamento de Cochabamba; las tres zonas de CHAKRA están cerca de 2 550 m."
   },
   "cultivos": [
     {
@@ -54,7 +55,7 @@
       "raiz_m": { "min": 0.5, "max": 0.7 },
       "p_agotamiento": 0.45,
       "raiz_fuente": "fao56_tabla_22",
-      "siembra": { "mes": null, "ventana": null, "nota": "El calendario de la FAO para Bolivia no incluye haba.", "fuente": "sin fuente" },
+      "siembra": { "mes": null, "ventana": null, "nota": "El calendario de la FAO para América Latina da siembra de haba solo en el Altiplano (septiembre-octubre) y el calendario de la FAO para Bolivia no la incluye.", "fuente": "sin fuente" },
       "por_revisar": "Mes de siembra sin fuente. Las otras filas de la tabla 11 son 15/25/35/15 = 90 días (mayo, Europa) y la de invierno 90/45/40/60 = 235 días (noviembre, Europa)."
     },
     {
@@ -71,8 +72,8 @@
       "raiz_m": { "min": 0.6, "max": 1.0 },
       "p_agotamiento": 0.4,
       "raiz_fuente": "fao56_tabla_22",
-      "siembra": { "mes": null, "ventana": null, "nota": "El calendario de la FAO para Bolivia no incluye arveja.", "fuente": "sin fuente" },
-      "por_revisar": "Mes de siembra sin fuente. Para cosecha en verde p es 0.35. Las otras filas de la tabla 11 son 15/25/35/15 = 90 días (mayo, Europa) y 35/25/30/20 = 110 días (abril, Idaho)."
+      "siembra": { "mes": 7, "ventana": "julio con riego; septiembre sin riego", "nota": "La rotación usa julio porque septiembre no cabe antes de la papa del 15-nov.", "fuente": "fao_calendario_alc" },
+      "por_revisar": "La fuente da el mes, no el día: el 1-jul es elección del equipo. Su zona de valles llega hasta 2 000 msnm y las zonas de CHAKRA están cerca de 2 550 m. Lo confirma un técnico. Para cosecha en verde p es 0.35. Las otras filas de la tabla 11 son 15/25/35/15 = 90 días (mayo, Europa) y 35/25/30/20 = 110 días (abril, Idaho)."
     }
   ]
 }

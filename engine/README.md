@@ -109,7 +109,7 @@ claves i18n (lista completa en `CLAVES_I18N`).
 
 **Todo lo de esta sección son reglas de la herramienta, sin fuente, por revisar con un técnico.**
 Las fechas del maíz y la papa (15-nov) salen de la ventana de `cultivos.json`; las del segundo
-cultivo (haba 20-may, arveja 1-abr) son un supuesto del equipo.
+cultivo: la arveja (1-jul, con riego) sale del calendario de la FAO para América Latina (mes, sin día; ver `cultivos.json`) y el haba (20-may) es un supuesto del equipo, sin fuente.
 
 - **Simulación:** una corrida continua por rotación con todas las siembras que caben completas en
   la serie. Cada ciclo pertenece al año agrícola (julio-junio) de su siembra. Cuentan los años
