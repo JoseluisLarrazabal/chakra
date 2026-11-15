@@ -1,11 +1,45 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 05:35 (NAS-63 mergeado sin APK; Vercel no despliega desde GitHub; PR de Pedro ocultos; cuentas de GitHub ocultas al público).
+Documento vivo. Última actualización: 2026-11-15, 05:55 (NAS-61 y NAS-64 en `main`; README, formulario y slides de Pedro en `main`; **nada de esto está en producción: Vercel no despliega**).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 05:55: `main` al día, producción atrasada (leer primero; el bloque de las 05:35 sigue vigente para GitHub y Vercel)
+
+- **Producción NO tiene nada de lo de abajo.** Sirve el build de `da4b306` (NAS-62). Vercel sigue
+  sin reaccionar a los commits. Para publicar hace falta que el CTO decida el despliegue por la
+  CLI de Vercel (ver bloque de las 05:35) o que Vercel vuelva solo.
+- **NAS-64 (PR 51), bug visible que ya está en producción:** la ficha de una chakra en «vigile»
+  por agua (la 5) mostraba `chk.do.agua.medio.sin.sin`. El motor mandaba la variante `.sin` y la
+  página le añadía otro `.sin`. Arreglado en `engine/chakras.py` (manda la clave base); la
+  elección de variante pasó a `claveAccion` en `web/src/lib/chakras.ts`, con una prueba que
+  exige que toda clave de acción de los datos generados exista en `es.json` y `en.json`.
+  Apareció al renderizar la portada con los datos nuevos; la prueba en emulador no lo vio.
+- **NAS-61, datos refrescados:** `ultimoDato` pasa del 11 al 12-nov. El 12 llovieron 7,4 mm y la
+  chakra 6 baja de «actúe» a «vigile». **Ya no queda ninguna chakra en «actúe»:** la portada dice
+  «Nada urgente. 4 para vigilar.» / «Nothing urgent. 4 to keep an eye on.» Renderizado en
+  español e inglés con Chrome sin cabeza a 412 px: el texto de la ficha sale bien.
+  - **Choca con el pitch:** las capturas de las slides y el guion muestran «1 chakra necesita
+    atención ahora» con la chakra 6 en rojo (dato del 11-nov). Decide el CTO qué se publica:
+    `main` tal cual (dato del 12, sin rojo) o el arreglo sin el refresco (commit `3e68085`, dato
+    del 11, con rojo).
+- **Trabajo de Pedro en `main`,** subido con ramas de otro nombre por decisión del CTO del
+  15-nov («puedes subir los commits de pedro»), porque sus PR quedaron ocultos: README (PR 48,
+  cierra NAS-29), formulario (PR 49, NAS-53 sigue abierto por el enlace de la demo) y slides en
+  español e inglés con guion (PR 50, NAS-26 sigue abierto). En las slides quedan dos frases sin
+  ajustar: «can forecast» / «puede anticipar» (slide 7) y «Whether our model can be trusted»
+  (slide 4).
+- **El repo es público por decisión del CTO** (lo confirmó el 15-nov).
+- **Pruebas en `main`:** 74 del motor, 70 de la web, `tsc` y build.
+- **No verificado:** `/code-review` y `/ponytail-review` en PR 46 y 51 (revisados a mano); Codex
+  sin cuota (PR 38, 40, 43, 46 y 51 sin `verify-fix`); ningún check de Vercel desde el PR 45.
+- **Siguiente paso:** (1) decisión del CTO sobre el despliegue y sobre qué dato se publica;
+  (2) APK v5 cuando lo pida (NAS-63 ya está en el código) y cambiar su enlace en README y
+  formulario; (3) NAS-26: video, enlace público del PDF, ensayo; (4) NAS-55 ensayo; (5) NAS-56
+  envío antes de las 23:59.
 
 ### Estado al 15-nov, 05:35: BLOQUEOS de GitHub y Vercel (leer antes que nada; manda sobre todo lo de abajo)
 
