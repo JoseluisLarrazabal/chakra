@@ -1,0 +1,207 @@
+<title>CHAKRA · Marca A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#fbfaf7;--fg:#14202b;--fg2:#4a5865;--hair:#d9d6cf;--panel:#ffffff;--accent:#4a1942;--accent-fg:#ffffff;--chip:#ece7e9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16111a;--fg:#ece9ef;--fg2:#b3acb9;--hair:#3a3140;--panel:#1f1824;--accent:#d9b3d2;--accent-fg:#16111a;--chip:#2a2130;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16111a;--fg:#ece9ef;--fg2:#b3acb9;--hair:#3a3140;--panel:#1f1824;--accent:#d9b3d2;--accent-fg:#16111a;--chip:#2a2130;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4.5vw,2.25rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700;margin-top:8px}
+p{margin:0}
+.lede{color:var(--fg2);max-width:62ch;margin-top:12px}
+.eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);font-weight:700;margin-bottom:6px}
+.idea{max-width:60ch;margin-top:10px;font-size:1.1rem}
+section{display:flex;flex-direction:column;gap:20px;min-width:0}
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+.row2.wr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:.85rem;color:var(--fg2)}
+.swatch{border:1px solid var(--hair);border-radius:10px;padding:20px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;min-height:96px}
+.big .swatch{padding:36px}
+.sizes{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.sz{align-items:center}
+.sz .swatch{padding:14px}
+.note{font-size:.92rem;color:var(--fg2);max-width:58ch}
+.icons,.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lock{display:inline-flex;align-items:center}
+.word{font-weight:800;letter-spacing:.07em;line-height:1}
+.mocks{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.mock-wrap{display:flex;flex-direction:column;gap:8px}
+.mock-head{width:min(380px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--hair);border-radius:10px}
+.seg{display:inline-flex;border:1.5px solid #4a1942;border-radius:8px;overflow:hidden;font-size:15px;font-weight:700;color:#4a1942;background:#f7f5f0}
+.seg b,.seg i{font-style:normal;padding:6px 10px;min-width:40px;text-align:center}
+.seg.small{font-size:12px}.seg.small b,.seg.small i{padding:4px 7px;min-width:30px}
+.mock-home{width:min(240px,100%);border:1px solid var(--hair);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:400px}
+.mh-top{display:flex;justify-content:space-between;align-items:center}
+.mh-hero{display:flex;justify-content:center;padding:30px 0 10px}
+.mock-home h4{font-size:26px;font-weight:800;color:#4a1942;text-align:center}
+.mock-home p{font-size:13px;text-align:center;color:#3a4955}
+.mh-btn{margin-top:auto;text-align:center;font-weight:700;font-size:16px;padding:12px;border-radius:10px}
+ul{margin:8px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.chip{border:1px solid var(--hair);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--panel)}
+.chip .c{height:64px;display:flex;align-items:flex-end;padding:8px 12px;font-weight:700}
+.chip .t{padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:2px}
+.chip code{font-size:.85rem}
+.chip.res .c{border-bottom:1px dashed var(--hair)}
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.sample{border:1px solid var(--hair);border-radius:10px;padding:20px;background:var(--panel)}
+.voice{display:flex;flex-direction:column;gap:10px}
+.voice blockquote{margin:0;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--panel);font-size:1.15rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{border-bottom:1px solid var(--hair);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+.reco{border:1.5px solid var(--accent);border-radius:12px;padding:20px;background:var(--panel)}
+.reco h3{margin:0 0 8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){.row2,.row2.wr,.fonts{grid-template-columns:minmax(0,1fr)}.icons,.trio{grid-template-columns:minmax(0,1fr)}.big .swatch{padding:24px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gA" viewBox="0 0 24 24"><g fill="currentColor" stroke="currentColor" stroke-width="1.04" stroke-linejoin="round" transform="translate(12.00 11.34) scale(0.948)"><polygon points="0.00,-7.33 4.65,-5.00 0.00,-2.67 -4.65,-5.00"/><polygon points="-4.65,-3.60 0.00,-1.27 0.00,2.33 -4.65,0.00"/><polygon points="4.65,-3.60 0.00,-1.27 0.00,2.33 4.65,0.00"/><polygon points="6.40,0.88 11.05,3.20 6.40,5.53 1.75,3.20"/><polygon points="-6.40,0.88 -1.75,3.20 -6.40,5.53 -11.05,3.20"/><polygon points="0.00,4.08 4.65,6.40 0.00,8.73 -4.65,6.40"/></g></symbol>
+<symbol id="gB" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="16.7" width="16" height="3.8" rx="0.7"/><rect x="9" y="11.9" width="11" height="3.8" rx="0.7"/><rect x="14" y="7.1" width="6" height="3.8" rx="0.7"/><circle cx="8" cy="6.7" r="3.6"/></g></symbol>
+</defs></svg>
+<body><main>
+<header>
+  <p class="eyebrow">CHAKRA · identidad · propuesta A</p>
+  <h1>Dos direcciones para el logo</h1>
+  <p class="lede">Mismo marco para las dos: ciruela sobre crema, un solo color, sin degradados ni sombras, dibujo con primitivas SVG, sin elementos de la NASA. Cada logo de esta página está dibujado en línea, sin imágenes.</p>
+</header>
+
+<section id="dir-a">
+  <p class="eyebrow">Dirección 1</p>
+  <h2>Parcela elevada</h2>
+  <p class="idea">Un campo de cuatro losetas en vista isométrica. Una sube: es la parcela que pide atención, la misma que se eleva en la pantalla principal de la app.</p>
+  <div class="row2">
+    <figure class="big"><div class="swatch fix" style="background:#f7f5f0"><svg width="200" height="200" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div><figcaption>Símbolo (sin contenedor)</figcaption></figure>
+    <div class="col">
+      <h3>Tamaños reales</h3>
+      <div class="sizes"><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="16" height="16" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div><figcaption>16 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="24" height="24" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div><figcaption>24 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="32" height="32" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div><figcaption>32 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="48" height="48" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div><figcaption>48 px</figcaption></figure></div>
+      <p class="note">A 16 px (render real, en la fila de arriba): se ve un bloque oscuro encima de un rombo cuádruple. La tapa del bloque se insinúa, no se separa con claridad. A 24 px sí se distingue tapa, muro y las tres losetas.</p>
+    </div>
+  </div>
+  <h3>Icono de app</h3>
+  <div class="icons">
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="128" height="128" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(2.40 2.40) scale(0.8)" style="color:#f7f5f0"><use href="#gA"/></g></svg></div><figcaption>Cuadrado redondeado</figcaption></figure>
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="128" height="128" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="12" fill="#4a1942"/><g transform="translate(3.60 3.60) scale(0.7)" style="color:#f7f5f0"><use href="#gA"/></g></svg></div><figcaption>Recorte circular (Android)</figcaption></figure>
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(2.40 2.40) scale(0.8)" style="color:#f7f5f0"><use href="#gA"/></g></svg><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="12" fill="#4a1942"/><g transform="translate(3.60 3.60) scale(0.7)" style="color:#f7f5f0"><use href="#gA"/></g></svg><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(2.40 2.40) scale(0.8)" style="color:#f7f5f0"><use href="#gA"/></g></svg></div><figcaption>Reducidos</figcaption></figure>
+  </div>
+  <h3>Logotipo horizontal y versiones</h3>
+  
+<div class="trio">
+ <figure><div class="swatch fix" style="background:#f7f5f0"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg><span class="word" style="font-size:29.759999999999998px;color:#4a1942;">CHAKRA</span></span></div><figcaption>Positivo: ciruela sobre crema</figcaption></figure>
+ <figure><div class="swatch fix" style="background:#4a1942"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" style="color:#f7f5f0" aria-hidden="true" focusable="false"><use href="#gA"/></svg><span class="word" style="font-size:29.759999999999998px;color:#f7f5f0;">CHAKRA</span></span></div><figcaption>Negativo: crema sobre ciruela</figcaption></figure>
+ <figure><div class="swatch fix" style="background:#ffffff"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" style="color:#111111" aria-hidden="true" focusable="false"><use href="#gA"/></svg><span class="word" style="font-size:29.759999999999998px;color:#111111;">CHAKRA</span></span></div><figcaption>Un solo color: negro sobre blanco</figcaption></figure>
+</div>
+  <h3>En la app</h3>
+  <div class="mocks"><div class="mock-wrap">
+<div class="mock-head" style="background:#f7f5f0;color:#4a1942">
+  <span class="lock" style="gap:10px"><svg width="32" height="32" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg><span class="word" style="font-size:17px;color:#4a1942;">CHAKRA</span></span>
+  <span class="seg" role="img" aria-label="Selector de idioma, ES activo"><b style="background:#4a1942;color:#f7f5f0">ES</b><i>EN</i><i>QU</i></span>
+</div><p class="note">Cabecera, 380 px de ancho.</p></div><div class="mock-wrap">
+<div class="mock-home" style="background:#f7f5f0;color:#14202b">
+  <div class="mh-top"><span class="lock" style="gap:10px"><svg width="28" height="28" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg><span class="word" style="font-size:16px;color:#4a1942;">CHAKRA</span></span><span class="seg small"><b style="background:#4a1942;color:#f7f5f0">ES</b><i>EN</i><i>QU</i></span></div>
+  <div class="mh-hero"><svg width="84" height="84" viewBox="0 0 24 24" style="color:#4a1942" aria-hidden="true" focusable="false"><use href="#gA"/></svg></div>
+  <h4>Mi chacra</h4>
+  <p>CHAKRA · rotaciones de cultivo con datos de la NASA</p>
+  <span class="mh-btn" style="background:#4a1942;color:#f7f5f0">Elegir mi zona</span>
+</div><p class="note">Pantalla de inicio.</p></div></div>
+  <div class="row2 wr">
+    <div><h3>Por qué</h3><ul><li>Es la firma visual de la app llevada a marca: quien vea la pantalla del campo reconoce el logo.</li><li>Cuenta la promesa sin palabras: entre muchas parcelas, una sobresale.</li><li>Ningún cliché agrícola ni espacial. Con color único funciona porque la elevación es forma, no color.</li></ul></div>
+    <div><h3>Riesgos</h3><ul><li>A 16 px la elevación se lee como una torre sobre una cruz; la idea completa se entiende por contexto, no por el icono solo.</li><li>El bloque y las losetas se separan con huecos de 1 unidad (0,7 px a 16 px): en pantallas de baja densidad se pueden fundir.</li><li>La isometría es más difícil de redibujar a mano que unas barras. Hay que fijar las coordenadas y no &laquo;ajustar a ojo&raquo;.</li></ul></div>
+  </div>
+</section>
+
+<section id="dir-b">
+  <p class="eyebrow">Dirección 2</p>
+  <h2>Surcos</h2>
+  <p class="idea">Tres terrazas que suben hacia la derecha y un sol grande en el valle que dejan a la izquierda. Evolución del símbolo actual: mismas piezas, mejor ritmo.</p>
+  <div class="row2">
+    <figure class="big"><div class="swatch fix" style="background:#f7f5f0"><svg width="200" height="200" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>Símbolo (en su cuadrado redondeado)</figcaption></figure>
+    <div class="col">
+      <h3>Tamaños reales</h3>
+      <div class="sizes"><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>16 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>24 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>32 px</figcaption></figure><figure class="sz"><div class="swatch" style="background:#f7f5f0"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>48 px</figcaption></figure></div>
+      <p class="note">A 16 px (render real): se ven tres barras escalonadas y un punto; la lectura de escalera con sol es inmediata y el grosor de 2,5 px aguanta. A 24 px y más es nítido.</p>
+    </div>
+  </div>
+  <h3>Icono de app</h3>
+  <div class="icons">
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="128" height="128" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>Cuadrado redondeado</figcaption></figure>
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="128" height="128" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="12" fill="#4a1942"/><g transform="translate(0.96 0.96) scale(0.92)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>Recorte circular (Android)</figcaption></figure>
+    <figure><div class="swatch fix" style="background:#f7f5f0"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="12" fill="#4a1942"/><g transform="translate(0.96 0.96) scale(0.92)" style="color:#f7f5f0"><use href="#gB"/></g></svg><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div><figcaption>Reducidos</figcaption></figure>
+  </div>
+  <h3>Logotipo horizontal y versiones</h3>
+  
+<div class="trio">
+ <figure><div class="swatch fix" style="background:#f7f5f0"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg><span class="word" style="font-size:29.759999999999998px;color:#4a1942;">CHAKRA</span></span></div><figcaption>Positivo: ciruela sobre crema</figcaption></figure>
+ <figure><div class="swatch fix" style="background:#4a1942"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#f7f5f0"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#4a1942"><use href="#gB"/></g></svg><span class="word" style="font-size:29.759999999999998px;color:#f7f5f0;">CHAKRA</span></span></div><figcaption>Negativo: crema sobre ciruela</figcaption></figure>
+ <figure><div class="swatch fix" style="background:#ffffff"><span class="lock" style="gap:13px"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#111111"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#ffffff"><use href="#gB"/></g></svg><span class="word" style="font-size:29.759999999999998px;color:#111111;">CHAKRA</span></span></div><figcaption>Un solo color: negro sobre blanco</figcaption></figure>
+</div>
+  <h3>En la app</h3>
+  <div class="mocks"><div class="mock-wrap">
+<div class="mock-head" style="background:#f7f5f0;color:#4a1942">
+  <span class="lock" style="gap:10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg><span class="word" style="font-size:17px;color:#4a1942;">CHAKRA</span></span>
+  <span class="seg" role="img" aria-label="Selector de idioma, ES activo"><b style="background:#4a1942;color:#f7f5f0">ES</b><i>EN</i><i>QU</i></span>
+</div><p class="note">Cabecera, 380 px de ancho.</p></div><div class="mock-wrap">
+<div class="mock-home" style="background:#f7f5f0;color:#14202b">
+  <div class="mh-top"><span class="lock" style="gap:10px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg><span class="word" style="font-size:16px;color:#4a1942;">CHAKRA</span></span><span class="seg small"><b style="background:#4a1942;color:#f7f5f0">ES</b><i>EN</i><i>QU</i></span></div>
+  <div class="mh-hero"><svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#4a1942"/><g transform="translate(0.00 0.00) scale(1.0)" style="color:#f7f5f0"><use href="#gB"/></g></svg></div>
+  <h4>Mi chacra</h4>
+  <p>CHAKRA · rotaciones de cultivo con datos de la NASA</p>
+  <span class="mh-btn" style="background:#4a1942;color:#f7f5f0">Elegir mi zona</span>
+</div><p class="note">Pantalla de inicio.</p></div></div>
+  <div class="row2 wr">
+    <div><h3>Por qué</h3><ul><li>Conserva lo que ya está en el repo (cuadrado redondeado, barras, círculo), así que el cambio es una mejora, no un salto.</li><li>La escalera hace de terraza y de surco a la vez, y el sol ancla la lectura agrícola.</li><li>Se dibuja con cuatro rectángulos y un círculo; cualquiera lo redibuja con regla.</li></ul></div>
+    <div><h3>Riesgos</h3><ul><li>Una escalera de barras se lee también como gráfico de barras que crece. Es el parecido más probable con otras marcas de datos y de agrotecnología.</li><li>Un sol redondo junto a barras redondeadas se lee como una cara (dos ojos y boca). Salió así en dos de mis pruebas; se evitó con esquinas casi rectas y el sol más alto que la barra superior. Hay que vigilar que no vuelva al afinar.</li><li>Dice menos del producto que la dirección 1: no hay rotación ni riesgo en el símbolo.</li></ul></div>
+  </div>
+</section>
+<section id="comun">
+  <p class="eyebrow">Común a las dos</p>
+  <h2>Paleta, tipografía y voz</h2>
+  <h3>Paleta propuesta</h3>
+  <div class="pal">
+    <div class="chip"><div class="c" style="background:#4a1942;color:#f7f5f0">Marca</div><div class="t"><code>#4a1942</code><span>Ciruela. Símbolo, botón principal, nombre. Se mantiene: contraste alto sobre crema y fuera del semáforo.</span></div></div>
+    <div class="chip"><div class="c" style="background:#f7f5f0;color:#4a1942">Fondo</div><div class="t"><code>#f7f5f0</code><span>Crema. Fondo de pantalla y del logo en positivo.</span></div></div>
+    <div class="chip"><div class="c" style="background:#14202b;color:#f7f5f0">Texto</div><div class="t"><code>#14202b</code><span>Tinta azulada. Texto corrido; el logo no la usa.</span></div></div>
+    <div class="chip"><div class="c" style="background:#e9dde6;color:#4a1942">Apoyo</div><div class="t"><code>#e9dde6</code><span>Ciruela suave. Selección y fondos de marca. No se añade un segundo tono: cada color nuevo es un riesgo de chocar con el semáforo.</span></div></div>
+  </div>
+  <div class="pal">
+    <div class="chip res"><div class="c" style="background:#17602f;color:#fff">Bajo</div><div class="t"><code>#17602f</code><span>Reservado para riesgo. Nunca en marca.</span></div></div>
+    <div class="chip res"><div class="c" style="background:#f5c518;color:#14202b">Medio</div><div class="t"><code>#f5c518</code><span>Reservado para riesgo. Nunca en marca.</span></div></div>
+    <div class="chip res"><div class="c" style="background:#8f1e13;color:#fff">Alto</div><div class="t"><code>#8f1e13</code><span>Reservado para riesgo. Nunca en marca.</span></div></div>
+  </div>
+  <p class="note">La ciruela no cambia de tono: está lejos de verde, amarillo y rojo, y ya funciona en el repo. Los colores de las muestras de esta página son fijos y no cambian con el tema.</p>
+  <h3>Tipografía</h3>
+  <div class="fonts">
+    <div class="sample"><p class="eyebrow">Producto</p><p style="font-size:1.6rem;font-weight:700;line-height:1.2">Atkinson Hyperlegible Next</p><p style="margin-top:8px">Riegue esta semana. Compare su rotación con otras dos y vea cuál aguanta mejor un año seco. 0123456789</p></div>
+    <div class="sample" style="background:#f7f5f0;color:#4a1942"><p class="eyebrow" style="color:#4a1942">Logotipo</p><span class="word" style="font-size:44px;color:#4a1942;">CHAKRA</span><p style="margin-top:12px;color:#3a4955;font-size:.95rem">Atkinson Hyperlegible Next 800, mayúsculas, espaciado +7 %. No propongo una fuente aparte para el nombre: ya está cargada en la app, y sus letras abiertas (la C y la A no se cierran) se leen bien al sol.</p></div>
+  </div>
+  <h3>Voz</h3>
+  <div class="voice">
+    <blockquote>No tenemos dato de su suelo. Pregunte a un técnico.</blockquote>
+    <blockquote>Riegue esta semana: la parcela 3 está en riesgo alto.</blockquote>
+    <blockquote>Su rotación actual aguanta un año seco, con dudas.</blockquote>
+  </div>
+  <p class="note">La primera sale de PRODUCT.md. Las otras dos son ejemplos escritos en la misma voz, no texto aprobado de la app.</p>
+</section>
+<section id="comparar">
+  <p class="eyebrow">Comparación</p>
+  <h2>Cuál elegir</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>1 · Parcela elevada</th><th>2 · Surcos</th></tr></thead>
+    <tbody>
+      <tr><th>Legibilidad a 16 px</th><td>Media. Bloque sobre cruz; la tapa se funde.</td><td>Alta. Escalera y punto, barras de 2,5 px.</td></tr>
+      <tr><th>Distinción</th><td>Alta. No se parece a otras marcas de datos o agro.</td><td>Media. Se parece a un gráfico de barras.</td></tr>
+      <tr><th>Relación con el producto</th><td>Directa: es la pantalla del campo.</td><td>Indirecta: terraza y sol, no el riesgo.</td></tr>
+      <tr><th>Facilidad de redibujar</th><td>Media. Exige las coordenadas isométricas.</td><td>Alta. Cuatro rectángulos y un círculo.</td></tr>
+      <tr><th>Cambio respecto a hoy</th><td>Grande.</td><td>Pequeño.</td></tr>
+    </tbody></table></div>
+  <div class="reco"><h3>Recomendación</h3><p>La dirección 1, Parcela elevada. Es la única de las dos que solo puede ser de CHAKRA y conecta marca y pantalla estrella. Su debilidad es el tamaño mínimo: antes de cerrar, hay que verla como favicon y como icono en un teléfono real. Si a 16 px no convence a quien decide, la dirección 2 es el plan B seguro y casi no exige trabajo.</p></div>
+</section>
+</main></body>
