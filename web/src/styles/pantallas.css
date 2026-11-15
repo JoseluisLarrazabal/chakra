@@ -4,7 +4,7 @@
 .plg-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; }
 .plg-cuerpo[data-abierto="true"] { grid-template-rows: 1fr; visibility: visible; }
 /* el relleno y el margen opuesto dejan ver el anillo de foco de lo que hay dentro sin cambiar el alto */
-.plg-inner { min-height: 0; overflow: hidden; padding: 4px; margin: -4px; }
+.plg-inner { min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
 
 /* Insignia chica de nivel (indicador + palabra) */
 .lv-sm { min-height: 28px; gap: 4px; padding: 2px 6px; }

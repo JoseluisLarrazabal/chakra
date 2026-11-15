@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filaDeMes, rangosDeMeses, segmentosAnio } from './calendario'
+import { filaDeMes, rangosDeMeses, segmentosAnio, tramosSembrados } from './calendario'
 
 const resumen = (s: ReturnType<typeof segmentosAnio>) => s.map((x) => `${x.cultivo}:${x.fila}+${x.largo}`)
 
@@ -52,5 +52,15 @@ describe('casos límite', () => {
   it('si dos tramos se solapan, gana el último', () => {
     const s = segmentosAnio([{ cultivo: 'papa', mesDesde: 7, mesHasta: 10 }, { cultivo: 'haba', mesDesde: 9, mesHasta: 11 }])
     expect(resumen(s)).toEqual(['papa:0+2', 'haba:2+3', 'sin_cultivo:5+7'])
+  })
+})
+
+describe('tramosSembrados (lista para lector de pantalla)', () => {
+  it('con los datos reales de la rotación B el haba sale una sola vez, de junio a agosto', async () => {
+    const { default: data } = await import('@/data/estrategias_distrito_9.json')
+    const lista = (l: string) => tramosSembrados(data.estrategias.find((e) => e.letra === l)!.cultivos as never).map((t) => `${t.cultivo}:${t.mesDesde}-${t.mesHasta}`)
+    expect(lista('B')).toEqual(['maiz:11-4', 'haba:6-8'])
+    expect(lista('A')).toEqual(['maiz:11-4'])
+    expect(lista('C')).toEqual(['papa:11-3', 'arveja:7-9'])
   })
 })

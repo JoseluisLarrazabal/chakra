@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarEstrategias } from '@/data'
-import { MESES_ANIO, rangosDeMeses, segmentosAnio } from '@/lib/calendario'
+import { MESES_ANIO, rangosDeMeses, segmentosAnio, tramosSembrados } from '@/lib/calendario'
 import type { Estrategia } from '@/types'
 import { DataStamp } from '@/components/DataStamp'
 import { Icon, type IconName } from '@/components/Icon'
@@ -62,8 +62,8 @@ function Rotacion({ e }: { e: Estrategia }) {
       </div>
 
       <ul className="sr-only">
-        {segs.filter((s) => s.cultivo !== 'sin_cultivo').map((s) => (
-          <li key={s.fila}><Tr k="cal.lista.cultivo" p={{ cultivo: t(`cultivo.${s.cultivo}`), desde: t(`mes.${s.mesDesde}`), hasta: t(`mes.${s.mesHasta}`) }} /></li>
+        {tramosSembrados(e.cultivos).map((c) => (
+          <li key={`${c.cultivo}${c.mesDesde}`}><Tr k="cal.lista.cultivo" p={{ cultivo: t(`cultivo.${c.cultivo}`), desde: t(`mes.${c.mesDesde}`), hasta: t(`mes.${c.mesHasta}`) }} /></li>
         ))}
         <li>{helada.length ? <Tr k="cal.lista.helada" p={{ meses: meses(helada) }} /> : <Tr k="cal.lista.nohelada" />}</li>
         <li>{faltaAguaSeco.length ? <Tr k="cal.lista.agua" p={{ meses: meses(faltaAguaSeco) }} /> : <Tr k="cal.lista.noagua" />}</li>
@@ -98,7 +98,7 @@ export function Calendario() {
             return (
               <li key={e.id}>
                 <button type="button" aria-pressed={on} onClick={() => setElegida(e.id)}
-                  className={`press flex min-h-tap w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-r-3 border bg-surface px-3 py-2 text-left font-bold text-ink ${on ? 'border-brand bg-brand-tint' : 'border-hair'}`}>
+                  className={`press flex min-h-tap w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-r-3 border px-3 py-2 text-left font-bold text-ink ${on ? 'border-brand bg-brand-tint' : 'border-hair bg-surface'}`}>
                   <span className="sr-only"><Tr k="cal.rot.sr" p={{ letra: e.letra }} /></span>
                   <span aria-hidden="true" className={`inline-grid h-8 w-8 flex-none place-items-center rounded-r-1 text-white ${on ? 'bg-brand' : 'bg-ink'}`}>{e.letra}</span>
                   <RiskBadge nivel={e.suelo.nivel} />
