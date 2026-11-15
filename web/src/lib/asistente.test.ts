@@ -109,4 +109,10 @@ describe('quechua', () => {
     expect(SISTEMA('qu', 'x')).toContain('Answer in Spanish.')
     expect(SISTEMA('en', 'x')).toContain('Answer in English.')
   })
+  it('SISTEMA trae el bloque de la app y las reglas de saludo, ayuda y sugerencias', () => {
+    const p = SISTEMA('es', 'x')
+    for (const f of ['About the app', 'Water shortfall (falta de agua)', 'NASA POWER', 'only a greeting (hello','You\'re welcome.','do not suggest a local technician', 'where the data comes from', 'Never give general agronomic advice', 'how many liters to irrigate']) expect(p).toContain(f)
+    expect(p.indexOf('About the app (what')).toBeLessThan(p.indexOf('<datos>'))
+    expect(p).not.toContain('Quechua')
+  })
 })
