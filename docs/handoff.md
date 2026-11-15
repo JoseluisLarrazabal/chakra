@@ -1,11 +1,47 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 04:50 (NAS-63 en el código, sin APK nuevo; `gh` sin sesión; PR 36 y 37 con cambios pedidos).
+Documento vivo. Última actualización: 2026-11-15, 05:35 (NAS-63 mergeado sin APK; Vercel no despliega desde GitHub; PR de Pedro ocultos; cuentas de GitHub ocultas al público).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 05:35: BLOQUEOS de GitHub y Vercel (leer antes que nada; manda sobre todo lo de abajo)
+
+Hechos comprobados a las 09:30 UTC del 15-nov. Causa desconocida en todos.
+
+- **`gh` volvió** tras un `gh auth login` del CTO. PR 46 (NAS-63) mergeado: `main` en `bf78f1f`.
+- **Vercel no reacciona a los commits.** El commit `25b6d69` de `main` lleva «Vercel is deploying
+  your app» en `pending` desde las 04:18 UTC; el PR 46 y el commit `bf78f1f` no recibieron ningún
+  check. **Un merge a `main` ya no llega a producción.** Producción sigue sirviendo el último
+  despliegue bueno (bundle `index-B_09QR2O.js`, con la frase de NAS-62), que coincide con el
+  código web de `main`: los merges posteriores solo tocaron `docs/` y `app/`.
+  - Salida posible, **sin usar, la decide el CTO:** la CLI de Vercel está instalada y con sesión
+    del CTO (`cd web && npx --no-install vercel whoami`); `web/` no está enlazado (`web/.vercel`
+    no existe). Permitiría desplegar a producción sin pasar por GitHub.
+  - NAS-61 (refrescar datos) depende de esto para que el dato nuevo se vea.
+- **Las dos cuentas de GitHub están ocultas al público.** Los perfiles del CTO y de Pedro dan 404
+  sin sesión; la API no encuentra al usuario de Pedro ni con sesión. El CTO puede entrar y operar.
+- **Los PR de Pedro ya no se pueden abrir:** 29, 36, 37 y 39 dan 404 por API, y no se pueden
+  recrear («A pull request already exists» para sus ramas). Sus commits ya mergeados siguen en
+  `main` y sus ramas siguen en el remoto:
+  - `nas-29-readme-ingles` (`e3c7d90`): README con los cuatro cambios pedidos hechos. Revisado;
+    con la rama sobre `main` pasan `tsc`, 69 pruebas y build. **Listo para mergear.**
+  - `nas-53-formulario-envio` (`8e6a386`): formulario con altitud y fuentes. Revisado. **Listo**,
+    salvo el enlace de la demo (TODO).
+  - `nas-26-slides-es-y-guion` (`8882585`): slides en español e inglés y `pitch/guion.md`, ya
+    sobre `main`. Cifras y maquetación revisadas (14 páginas). Dos frases por ajustar: slide 7
+    «can forecast» / «puede anticipar» en presente; slide 4 «Whether our model can be trusted».
+  - Salida posible, **sin usar, la decide el CTO:** subir esos mismos commits a ramas con otro
+    nombre y abrir los PR con la cuenta del CTO. Es rodear el ocultamiento que GitHub aplicó a la
+    cuenta de Pedro; no se sabe si eso empeora el estado de la cuenta del CTO.
+- **El repo figura como público** en la API (`visibility: public`), aunque sin sesión da 404.
+  A las 03:30 UTC era privado. No se sabe quién lo cambió ni cuándo. Revisado: no hay archivos
+  de claves rastreados ni en la historia (solo `app/.env.example`); una búsqueda de patrones de
+  contraseñas y tokens en los últimos 400 commits no encontró nada.
+- **Qué hacer primero (CTO y Pedro):** leer el correo de GitHub de las dos cuentas y escribir a
+  https://support.github.com.
 
 ### Estado al 15-nov, 04:50: NAS-63 arreglado en el código, APK sin compilar; GitHub a medias (manda sobre lo de abajo)
 
