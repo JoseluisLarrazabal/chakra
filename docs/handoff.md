@@ -35,43 +35,50 @@ Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
   corrió sobre este PR**.
 - Pruebas en `main`: 74 del motor, 68 de la web.
 
-**En curso al escribir esto (dos agentes; si la sesión se cortó, el trabajo está donde se dice)**
+**Cerrado después de escribir el bloque (23:10): no queda nada a medias en ramas**
 
-1. **NAS-58, aplicar el anillo.** Rama `nas-58-marca-anillo` (worktree de agente bajo
-   `.claude/worktrees/`). Cambia `Logo` en `web/src/components/Icon.tsx`,
-   `web/public/favicon.svg`, `app/assets/chakra.svg`, `app/assets/generar.sh` y los PNG.
-   Si la rama no está en GitHub, no se llegó a subir: rehacer con la geometría de `BRAND.md`.
-2. **NAS-41, Comparar, Calendario y Confianza.** Rama `nas-41-pantallas-detalle`, worktree
-   `.claude/worktrees/nas-37`. A las 22:56 tenía 9 archivos modificados y 2 nuevos
-   (`web/src/components/Plegable.tsx`, `web/src/styles/pantallas.css`) **sin commit**, y
-   compilaba (`tsc -b` limpio). El agente se cortó una vez por límite de uso y se reanudó.
-   Diseño pedido: Comparar con el selector de tipo de año arriba, una tarjeta protagonista y
-   las otras dos rotaciones en filas plegadas; Calendario con una rotación a la vez; Confianza
-   con titular, gráfico, aviso visible y números y límites plegados.
-   Para rescatarlo a mano: `cd .claude/worktrees/nas-37 && git add -A && git commit -m "wip"`,
-   `git pull origin main` (conflictos esperables en `es.json` y `en.json`: conservar ambas
-   partes), `cd web && npx tsc -b && npm test && npm run build`, push y PR.
+- PR 31 (NAS-58): el anillo en `Logo` (`web/src/components/Icon.tsx`), `web/public/favicon.svg`,
+  `app/assets/chakra.svg`, `app/assets/generar.sh` y los PNG del cascarón.
+- PR 32 (cierra NAS-41): Comparar con el tipo de año arriba, una tarjeta protagonista y las
+  otras rotaciones en filas que se despliegan; Calendario con una rotación a la vez y la
+  leyenda plegada; Confianza con titular, gráfico y aviso a la vista, y números y límites
+  plegados. Componente nuevo `web/src/components/Plegable.tsx` (botón con `aria-expanded` y alto
+  animado; no usa `<details>`, a diferencia de «Cómo leerlo» de la portada) y
+  `web/src/styles/pantallas.css`.
+- Pruebas en `main` tras los dos merges: `tsc -b` limpio, 68 de 68 de la web, build correcto.
+- **Producción comprobada** (https://chakra-wheat.vercel.app, 412 px, Chrome sin cabeza): las
+  cuatro pantallas cargan con el anillo en la cabecera, sin desborde horizontal y sin errores
+  de consola; `favicon.svg` es el anillo.
+- Ninguno de los PR 28, 31 y 32 pasó por `/code-review`: se revisaron leyendo el diff y con
+  capturas.
 
 **Siguiente paso concreto, en orden**
 
-1. Revisar el diff de cada rama, correr las comprobaciones de `web/`, abrir PR y mergear:
-   primero NAS-58, después las pantallas de detalle.
-2. Mirar las cuatro pantallas en el emulador y en https://chakra-wheat.vercel.app a 320 y
-   412 px. `docs/verificacion/shot.cjs` espera 350 ms; con las animaciones conviene más.
-3. APK v4 con el anillo: `cd app && npx eas-cli build --platform android --profile preview`
-   (unos 15 minutos), bajar, `adb -s emulator-5554 install -r`, mirar el icono en el cajón de
-   apps, y dejar el enlace en NAS-40 y NAS-58.
-4. SMAP (abajo).
-5. Actualizar `docs/design/DESIGN.md`: sección de movimiento y la nueva jerarquía de pantallas.
+1. **APK v4 (icono del anillo):** build lanzado a las 23:05, id
+   `ca8ea04d-5c92-4ed5-80d0-c183326e8661`. Estado y enlace:
+   `cd app && npx eas-cli build:view ca8ea04d-5c92-4ed5-80d0-c183326e8661 --json` (campo
+   `artifacts.buildUrl`). Luego bajar, `adb -s emulator-5554 install -r`, mirar el icono en el
+   cajón de apps y dejar el enlace en NAS-40 y NAS-58. Si este bloque no trae el enlace más
+   abajo, ese paso no se hizo.
+2. SMAP (abajo).
+3. PR 29 de Pedro (`nas-57-fecha-arveja`: siembra de la arveja en julio) está abierto. Toca
+   `engine/`: al mergearlo hay que regenerar `web/src/data/estrategias_*.json`
+   (`cd engine && .venv/bin/python comparador.py`), correr pytest y revisar que Comparar y
+   Calendario sigan bien. No se revisó en esta sesión.
+4. Actualizar `docs/design/DESIGN.md`: sección de movimiento (tokens y clases), la nueva
+   jerarquía de pantallas y el símbolo nuevo.
+5. Mirar las cuatro pantallas en un teléfono real. `docs/verificacion/shot.cjs` espera 350 ms;
+   con las animaciones conviene 1200 ms.
 6. Domingo: refrescar datos (`cd engine && .venv/bin/python chakras.py --descargar`, pytest,
    commit), congelar a las 12:00, ensayo con el APK en un teléfono real con datos móviles,
    entrega antes de las 23:59.
 
 **APK**
 
-- v3, sin login: https://expo.dev/artifacts/eas/yLr0GmPNjgnThMlaY3aBP3f99Kjhac-8JSFLZyw0cLw.apk
-  (68 MB). Instalado en el emulador: el icono (símbolo anterior) se ve entero en el recorte
-  circular. Enlace dejado en NAS-40.
+- v3 (símbolo anterior), sin login:
+  https://expo.dev/artifacts/eas/yLr0GmPNjgnThMlaY3aBP3f99Kjhac-8JSFLZyw0cLw.apk (68 MB).
+  Instalado en el emulador; el icono se ve entero en el recorte circular. Enlace en NAS-40.
+- v4 (anillo): en construcción, ver el paso 1.
 - Sigue sin abrir sin red y sin pantalla de arranque propia.
 
 **SMAP (NAS-38):** la tarea pasó de `pending` a `processing` (visto a las 22:56, tras 4 h 40 min
@@ -81,7 +88,7 @@ en cola). Pasos para retomar: los del bloque de las 18:30. No hay ningún vigila
 con `-no-snapshot-save`, visible como `emulator-5554`; tiene instalada `com.chakra.app` (v3).
 Al cerrar la sesión no se apagó ni se desinstaló la app: queda a decisión del CTO.
 
-**Linear:** creado NAS-58 (marca, In Progress, CTO). NAS-41 y NAS-40 siguen In Progress. Sin
+**Linear:** creado NAS-58 (marca, In Progress hasta el APK v4). NAS-41 cerrado. NAS-40 sigue In Progress. Sin
 tocar, de Pedro: NAS-57, NAS-29, NAS-26, NAS-53, NAS-51, NAS-28.
 
 **No verificado**
