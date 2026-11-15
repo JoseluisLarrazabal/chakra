@@ -1,42 +1,17 @@
-// Chakarero: agricultor en pixel art. Una letra por color en CUADRO; '.' es transparente.
-const CUADRO = [
-  '................',
-  '.....KKKKK......',
-  '....KHHHHHK.....',
-  '....KHHHHHK.....',
-  '....KBBBBBK.....',
-  '..KKKHHHHHKKK...',
-  '.KHHHHHHHHHHHK..',
-  '..KKKKKKKKKKK...',
-  '....KSSSSSK.....',
-  '....KSESESK.....',
-  '....KSSSSSK.....',
-  '.....KSSSK......',
-  '...KKPPPPPKK....',
-  '..KTTTTTTTTTK...',
-  '..KPPPPPPPPPK...',
-  '...KKKKKKKKK....',
-]
+import chakarero from '../assets/chakarero.png'
 
-const PALETA: Record<string, string> = {
-  K: 'var(--ink)',
-  E: 'var(--ink)',
-  H: 'var(--medio-solid)',
-  B: 'var(--medio-edge)',
-  P: 'var(--brand)',
-  T: 'var(--brand-tint)',
-  S: '#e0ac82', // piel: no hay token de piel
-}
-
-// Une píxeles contiguos de la misma fila en un solo rect.
-const RECTS = CUADRO.flatMap((fila, y) =>
-  [...fila.matchAll(/([^.])\1*/g)].map((m) => ({ x: m.index, y, w: m[0].length, c: PALETA[m[1]] })),
-)
+// Chakarero: gato granjero en pixel art (PNG 53×63). `size` es el alto; el ancho sigue la proporción.. Sin image-rendering: se muestra reducida (~0,5x) y pixelated se comería filas.
+const ASPECTO = 53 / 63
 
 export function Mascota({ size = 32, pensando = false }: { size?: number; pensando?: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true" className={pensando ? 'mascota-salta' : undefined}>
-      {RECTS.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.c} />)}
-    </svg>
+    <img
+      src={chakarero}
+      alt=""
+      aria-hidden="true"
+      width={Math.round(size * ASPECTO)}
+      height={size}
+      className={pensando ? 'mascota-salta' : undefined}
+    />
   )
 }
