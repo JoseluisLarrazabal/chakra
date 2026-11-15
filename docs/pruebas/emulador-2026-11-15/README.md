@@ -47,6 +47,38 @@ con el emulador en modo avión. El engranaje de la esquina es de Expo Go, no de 
 v4 sigue con la pantalla vieja** hasta que se compile uno nuevo. No se probó con TalkBack si lee
 cada bloque en su idioma.
 
+## Deslizar el campo para cambiar de zona (NAS-66), en el APK v4
+
+Mismo día, 06:45, tras desplegar `main` en `dbfaabc`. El APK no se recompiló: carga la web
+pública. Gestos con `adb shell input swipe` (250 ms) y toques con `adb shell input tap`. Captura:
+`11-deslizar-zonas.jpg` (portada; tres gestos a la izquierda: Distrito 9, Distrito 13 y vuelta a
+La Maica; toque en la chakra 9 justo después de un gesto).
+
+| Qué se probó | Resultado |
+|---|---|
+| Deslizar a la izquierda sobre el campo, tres veces | Bien. La Maica, Distrito 9, Distrito 13 y vuelve a La Maica. |
+| Deslizar a la derecha | Bien. De La Maica pasa a Distrito 13, la última. |
+| Recorrido corto (100 px de pantalla, 38 px de página) | Bien. No cambia de zona. |
+| Deslizar en vertical con el dedo sobre el campo | Bien. La página se desplaza y la zona no cambia. |
+| Gesto que empieza sobre una chakra (la 8) | Bien. Cambia de zona y no elige esa chakra. |
+| Toque en una chakra justo después de un gesto | Bien. La elige a la primera. |
+| Flechas «zona anterior» y «zona siguiente» | Bien. |
+| Gesto que empieza pegado al borde de la pantalla | **Cierra la app.** Ver abajo. |
+
+**El borde de la pantalla es de Android.** Con navegación por gestos (la de este emulador), un
+deslizamiento que empieza a menos de unos 75 px de pantalla del borde (unos 28 px de página) lo
+toma el sistema como «atrás», y en la portada «atrás» cierra la app. Medido: desde 70 px cierra,
+desde 80 px cambia de zona; por la derecha, desde 1010 cierra y desde 1000 cambia. El campo
+empieza a 12 px de página del borde, así que hay una franja de unos 16 px por lado donde el gesto
+no sirve. Desde la web no se puede evitar. Se puede suavizar en el cascarón (que el primer
+«atrás» en la portada no cierre), y eso pide APK nuevo. Con navegación de tres botones no pasa.
+
+Un toque en (475, 1125) no eligió la chakra 3: esa coordenada cae sobre el bloque elevado de la
+6. No es un fallo de la app.
+
+No se probó: dedo real, otro tamaño de pantalla, Distrito 9 y 13 más allá de verlos cargar,
+TalkBack.
+
 ## Observaciones que no son fallos
 
 - **El APK no abre sin red.** Ya se sabía: es un `WebView` de la web pública, sin copia dentro.

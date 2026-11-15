@@ -1,15 +1,43 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 06:40 (plan del APK v5 propuesto; producción = `main` `333236f`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
+Documento vivo. Última actualización: 2026-11-15, 06:50 (fase 1 del plan del APK v5 en producción; producción = `main` `dbfaabc`, desplegado con la CLI de Vercel; dato del 11-nov; asistente de IA experimental en producción, NAS-65).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-**Plan propuesto, sin aprobar (15-nov, 06:35):** [plan-apk-v5.md](plan-apk-v5.md) — deslizar el
-campo entre zonas, selector de zona discreto, «atrás» que cierra el asistente, pantalla de
-entrada y APK v5. Lo pidió el CTO; falta su visto bueno. No se ha tocado código.
+**Plan activo (aprobado por el CTO el 15-nov):** [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes
+de la entrega y APK v5. **Fase 1 hecha y en producción. Siguiente: fase 2** («atrás» cierra el
+asistente). El APK v5 no se compila hasta que el CTO lo pida.
+
+### Estado al 15-nov, 06:50: deslizar el campo para cambiar de zona (NAS-66; manda sobre el commit de producción de los bloques de abajo)
+
+- **Qué es.** En la portada, deslizar el dedo en horizontal sobre el campo 3D cambia de zona.
+  Bajo el campo hay flechas, puntos de posición y el nombre de la zona. El selector de zona de
+  las cuatro pantallas perdió la caja. Lo pidió el CTO el 15-nov.
+- **Desplegado:** `main` en `dbfaabc` (PR 61), con la CLI de Vercel. Despliegue
+  `chakra-9u53ddbyz-jencarlosmoral2-1127s-projects.vercel.app`, alias
+  https://chakra-wheat.vercel.app. Para volver atrás: «Promote» de `chakra-a4hn5zzt4-…`
+  (`333236f`).
+- **Comprobado:** `tsc`, 92 pruebas, build. Navegador a 390 y 320 px con toques emulados. APK v4
+  en el emulador con gestos de `adb`: tabla en `docs/pruebas/emulador-2026-11-15/README.md`.
+- **Fallos que aparecieron al probar y se corrigieron antes del merge:** el gesto no llegaba
+  (el contenedor del campo tiene desplazamiento propio); el foco del teclado se perdía al
+  cambiar de zona; la chakra elegida no salía marcada al cargar; al volver a una zona
+  reaparecía su filtro; tras un gesto, la siguiente activación con teclado se perdía.
+- **Fallo abierto, no es de la web:** un gesto que empieza a menos de unos 28 px de página del
+  borde es el «atrás» de Android y cierra la app. Arreglo propuesto en el plan (punto 8), pide
+  APK nuevo y falta que el CTO lo acepte.
+- **Orden de zonas nuevo:** La Maica, Distrito 9, Distrito 13.
+- **No verificado:** dedo real; lector de pantalla; quechua (las claves nuevas caen al español);
+  `/ponytail-review` como skill (hubo revisión manual y `/code-review`); Codex, sin cuota.
+- **Láminas y video:** sus capturas muestran el selector con caja y sin la fila de flechas.
+- **El repo no tiene CI propio.** El único control automático era el de Vercel, que sigue
+  desconectado: los PR salen con «no checks reported» y la puerta son las comprobaciones
+  locales.
+- **Pedido nuevo del CTO (15-nov), para el final:** nombre propio para el asistente y una
+  mascota en pixel art. Es la fase 5 del plan.
 
 ### Estado al 15-nov, 06:25: asistente de IA experimental en producción (NAS-65; manda sobre el commit de producción del bloque de las 06:10)
 
@@ -979,7 +1007,7 @@ Fechas = objetivo sugerido, no plazo oficial (salvo 13-nov y 14-nov).
 ## Plan en curso
 
 - 2026-11-15: [plan-apk-v5.md](plan-apk-v5.md) — mejoras antes de la entrega y APK v5.
-  **Propuesto, sin aprobar.**
+  **Activo** (estado en «Reanudación», arriba).
 - 2026-11-14: [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. **Activo**
   (estado en «Reanudación», arriba).
 - 2026-11-03: [plan-pendientes.md](plan-pendientes.md) — resolver pendientes uno a uno.
