@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useZona } from '@/data/zona'
 import { cargarChakras } from '@/data'
 import type { NivelRiesgo } from '@/types'
-import { ACCION_NIVEL, ICONO_NIVEL, contarPorNivel, masUrgente, resumen } from '@/lib/chakras'
+import { ACCION_NIVEL, ICONO_NIVEL, claveAccion, contarPorNivel, masUrgente, resumen } from '@/lib/chakras'
 import { ChakraField } from '@/components/ChakraField'
 import { DataStamp } from '@/components/DataStamp'
 import { EmptyState } from '@/components/states'
@@ -72,7 +72,7 @@ export function MisChakras() {
             <p className={`m-0 flex items-center gap-2 rounded-r-2 border px-3 py-2 text-fs-2 font-extrabold ${FRANJA[c.nivel]}`}>
               <Icon name={ICONO_NIVEL[c.nivel]} size="lg" /><Tr k={ACCION_NIVEL[c.nivel]} />
             </p>
-            <p className="m-0 text-fs-1"><Tr k={c.motivo === 'agua' && c.valor === undefined && c.nivel !== 'bajo' && c.nivel !== 'sin_dato' ? `${c.accionClave}.sin` : c.accionClave} p={{ valor: c.valor ?? 0, cultivo: t(`cultivo.${c.cultivo}`).toLowerCase() }} /></p>
+            <p className="m-0 text-fs-1"><Tr k={claveAccion(c)} p={{ valor: c.valor ?? 0, cultivo: t(`cultivo.${c.cultivo}`).toLowerCase() }} /></p>
             <a href={href('/comparar')} className="press inline-flex min-h-tap items-center justify-center self-start rounded-r-2 bg-brand px-4 font-bold text-white no-underline"><Tr k="chk.comparar" /></a>
             <p className="m-0 text-ink-2"><b className="text-ink"><Tr k="chk.porque" />.</b> <Tr k={c.porQueClave} /></p>
             {c.fuentes.length > 0 && <div className="flex flex-wrap gap-2">{c.fuentes.map((f) => <SourceChip key={f} fuente={f} />)}</div>}

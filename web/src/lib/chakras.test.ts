@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import data from '@/fixtures/chakras.json'
 import es from '@/i18n/es.json'
 import en from '@/i18n/en.json'
-import { contarPorNivel, masUrgente, porFilas, resumen } from './chakras'
+import laMaica from '@/data/chakras_la_maica.json'
+import distrito9 from '@/data/chakras_distrito_9.json'
+import distrito13 from '@/data/chakras_distrito_13.json'
+import { claveAccion, contarPorNivel, masUrgente, porFilas, resumen } from './chakras'
 import type { RespuestaChakras } from '@/types'
 
 const resp = data as RespuestaChakras
@@ -53,5 +56,12 @@ describe('chakras', () => {
   it('es y en tienen las mismas claves chk.*', () => {
     const pick = (d: Record<string, string>) => Object.keys(d).filter((k) => k.startsWith('chk.')).sort()
     expect(pick(en)).toEqual(pick(es))
+  })
+  it('la clave de acción de cada chakra existe en es y en', () => {
+    const todas = [data, laMaica, distrito9, distrito13].flatMap((d) => (d as RespuestaChakras).chakras)
+    for (const c of todas) {
+      expect(es, claveAccion(c)).toHaveProperty([claveAccion(c)])
+      expect(en, claveAccion(c)).toHaveProperty([claveAccion(c)])
+    }
   })
 })

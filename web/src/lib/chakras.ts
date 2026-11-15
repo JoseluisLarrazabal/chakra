@@ -24,6 +24,10 @@ export const porFilas = (chakras: readonly Chakra[]): Chakra[] =>
 export const ICONO_NIVEL: Record<NivelRiesgo, IconName> = { bajo: 'check', medio: 'warn', alto: 'stop', sin_dato: 'help' }
 export const ACCION_NIVEL: Record<NivelRiesgo, string> = { bajo: 'chk.accion.bajo', medio: 'chk.accion.medio', alto: 'chk.accion.alto', sin_dato: 'chk.accion.sin' }
 
+/** Contrato: el motor manda la clave base y aquí se elige la variante `.sin` (sin cifra). */
+export const claveAccion = (c: Chakra): string =>
+  c.motivo === 'agua' && c.valor === undefined && c.nivel !== 'bajo' && c.nivel !== 'sin_dato' ? `${c.accionClave}.sin` : c.accionClave
+
 /** Frase-resumen de la portada: clave i18n + parámetros. Sin chakras: null (la portada muestra el estado vacío). */
 export function resumen(conteo: Record<NivelRiesgo, number>): { k: string; p?: { n: number } } | null {
   if (conteo.alto + conteo.medio + conteo.bajo + conteo.sin_dato === 0) return null
