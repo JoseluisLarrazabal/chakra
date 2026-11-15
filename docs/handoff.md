@@ -1,13 +1,47 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-14, 23:00 (marca elegida, portada nueva en producción).
+Documento vivo. Última actualización: 2026-11-14, 23:40 (SMAP real en Confianza; marca elegida, portada nueva en producción).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
-### Estado al 14-nov, 23:00 (manda sobre todo lo que sigue)
+### Estado al 14-nov, 23:40: SMAP real en Confianza (manda sobre lo que el bloque de las 23:00 dice de SMAP)
+
+- **NAS-38 y NAS-39 cerrados con el PR de la rama `nas-38-smap-serie`.** La tarea de AppEEARS
+  terminó; `descargar_smap.py bajar` funcionó a la primera con el CSV real (sin tocar el
+  parser). Entran `engine/data/smap_<zona>.csv` (unas 392 filas cada uno, 28-jun-2022 a
+  4-jul-2025, 8,6 KB) y los tres `confianza_<zona>.json` con `fuenteValidacion: "SMAP"`.
+- **Resultado, tal cual:** el modelo coincide con el satélite en 7 de cada 10 semanas en La
+  Maica, 7 en Distrito 9 y 6 en Distrito 13 (con GWETROOT eran 8). Correlación 0,68, 0,69 y
+  0,68 (antes 0,94); error típico entre 2,1 y 2,4 puntos (antes 0,9); correlación de anomalías
+  0,63 a 0,65. 150 semanas, del 4-jul-2022 al 23-jun-2025. Es la primera comparación
+  independiente: el 0,94 anterior salía de dos cuentas hechas con el mismo clima de POWER.
+- **Límite nuevo en pantalla** (`conf.no.6`, solo con fuente SMAP): el satélite mide la capa de
+  arriba del suelo, unos 5 cm, y el modelo calcula el agua hasta las raíces. Fuente: guía de
+  usuario de SPL3SMP_E v6 de NSIDC, sección 1.1, «approximately the top 5 cm of the soil
+  column» (https://nsidc.org/sites/default/files/documents/user-guide/spl3smp_e-v006-userguide.pdf).
+- **Verificado en la rama:** 74 pruebas del motor, 68 de la web, `tsc -b` limpio, build
+  correcto; `/confianza` a 412 px en las tres zonas sin desborde ni errores de consola;
+  `/code-review low` y revisión ponytail sin hallazgos que bloqueen.
+- **No verificado / límites abiertos:**
+  - La descarga no filtra por calidad (`retrieval_qual_flag`); la zona es periurbana y con
+    montaña, así que puede haber lecturas que la NASA no recomienda dentro de la serie.
+  - SMAP pasa 2 o 3 veces por semana (una semana tiene una sola lectura); el modelo promedia
+    7 días.
+  - Hueco de 51 días en SMAP desde el 5-ago-2022: faltan 6 semanas. El gráfico de Confianza
+    coloca los puntos por orden y no por fecha (`web/src/pages/Confianza.tsx`, función `x`),
+    así que el hueco no se ve y la línea une los extremos. Los números no cambian.
+  - No se comprobó si las tres zonas caen en el mismo píxel de 9 km o en vecinos (las series
+    son casi iguales, no idénticas).
+  - La validación llega al 23-jun-2025; «Último dato» dice 31-dic-2025 (es la fecha de POWER).
+  - Inglés y quechua de `/confianza` con SMAP: solo se comprobó por DOM que la línea nueva
+    aparece en inglés. Codex: no corrido.
+- **Sigue pendiente de la cuenta de Earthdata:** cambiar la clave tras la entrega (quedó escrita
+  en un chat anterior).
+
+### Estado al 14-nov, 23:00 (manda sobre todo lo que sigue, salvo SMAP: ver arriba)
 
 Escrito para que una sesión nueva arranque desde aquí, sin el chat anterior.
 

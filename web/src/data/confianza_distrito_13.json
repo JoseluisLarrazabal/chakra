@@ -2,7 +2,7 @@
   "zona": "Distrito 13",
   "ultimoDato": "2025-12-31",
   "esDatoDeEjemplo": false,
-  "fuenteValidacion": "GWETROOT",
+  "fuenteValidacion": "SMAP",
   "periodo": {
     "desde": "2022-07-04",
     "hasta": "2025-06-23"
@@ -11,472 +11,442 @@
     {
       "fecha": "2022-07-04",
       "modelo": 10.3,
-      "satelite": 10.8
+      "satelite": 9.2
     },
     {
       "fecha": "2022-07-11",
       "modelo": 10.2,
-      "satelite": 10.8
+      "satelite": 9.6
     },
     {
       "fecha": "2022-07-18",
       "modelo": 10.2,
-      "satelite": 10.8
+      "satelite": 9.4
     },
     {
       "fecha": "2022-07-25",
       "modelo": 10.2,
-      "satelite": 10.8
+      "satelite": 9.1
     },
     {
       "fecha": "2022-08-01",
       "modelo": 10.3,
-      "satelite": 10.8
-    },
-    {
-      "fecha": "2022-08-08",
-      "modelo": 10.2,
-      "satelite": 10.7
-    },
-    {
-      "fecha": "2022-08-15",
-      "modelo": 10.2,
-      "satelite": 10.2
-    },
-    {
-      "fecha": "2022-08-22",
-      "modelo": 10.1,
-      "satelite": 10.2
-    },
-    {
-      "fecha": "2022-08-29",
-      "modelo": 10.1,
-      "satelite": 10.2
-    },
-    {
-      "fecha": "2022-09-05",
-      "modelo": 10.0,
-      "satelite": 10.2
-    },
-    {
-      "fecha": "2022-09-12",
-      "modelo": 10.0,
-      "satelite": 10.2
+      "satelite": 9.0
     },
     {
       "fecha": "2022-09-19",
       "modelo": 10.0,
-      "satelite": 10.2
+      "satelite": 10.0
     },
     {
       "fecha": "2022-09-26",
       "modelo": 10.0,
-      "satelite": 10.2
+      "satelite": 9.2
     },
     {
       "fecha": "2022-10-03",
       "modelo": 10.0,
-      "satelite": 10.2
+      "satelite": 8.7
     },
     {
       "fecha": "2022-10-10",
       "modelo": 9.9,
-      "satelite": 10.2
+      "satelite": 8.6
     },
     {
       "fecha": "2022-10-17",
       "modelo": 9.9,
-      "satelite": 10.2
+      "satelite": 9.1
     },
     {
       "fecha": "2022-10-24",
       "modelo": 9.9,
-      "satelite": 10.2
+      "satelite": 9.5
     },
     {
       "fecha": "2022-10-31",
       "modelo": 9.9,
-      "satelite": 10.1
+      "satelite": 8.7
     },
     {
       "fecha": "2022-11-07",
       "modelo": 9.8,
-      "satelite": 9.7
+      "satelite": 8.2
     },
     {
       "fecha": "2022-11-14",
       "modelo": 9.8,
-      "satelite": 9.7
+      "satelite": 8.4
     },
     {
       "fecha": "2022-11-21",
       "modelo": 10.2,
-      "satelite": 10.3
+      "satelite": 9.9
     },
     {
       "fecha": "2022-11-28",
       "modelo": 10.3,
-      "satelite": 10.3
+      "satelite": 11.0
     },
     {
       "fecha": "2022-12-05",
       "modelo": 11.3,
-      "satelite": 11.2
+      "satelite": 16.0
     },
     {
       "fecha": "2022-12-12",
       "modelo": 12.3,
-      "satelite": 11.9
+      "satelite": 14.6
     },
     {
       "fecha": "2022-12-19",
       "modelo": 12.2,
-      "satelite": 11.2
+      "satelite": 14.8
     },
     {
       "fecha": "2022-12-26",
       "modelo": 11.9,
-      "satelite": 10.8
+      "satelite": 13.7
     },
     {
       "fecha": "2023-01-02",
       "modelo": 12.3,
-      "satelite": 11.3
+      "satelite": 14.0
     },
     {
       "fecha": "2023-01-09",
       "modelo": 11.9,
-      "satelite": 11.1
+      "satelite": 16.9
     },
     {
       "fecha": "2023-01-16",
       "modelo": 11.6,
-      "satelite": 11.1
+      "satelite": 15.0
     },
     {
       "fecha": "2023-01-23",
       "modelo": 11.5,
-      "satelite": 11.3
+      "satelite": 13.7
     },
     {
       "fecha": "2023-01-30",
       "modelo": 12.0,
-      "satelite": 12.0
+      "satelite": 17.2
     },
     {
       "fecha": "2023-02-06",
       "modelo": 13.9,
-      "satelite": 14.4
+      "satelite": 20.0
     },
     {
       "fecha": "2023-02-13",
       "modelo": 13.7,
-      "satelite": 15.0
+      "satelite": 19.8
     },
     {
       "fecha": "2023-02-20",
       "modelo": 12.8,
-      "satelite": 14.3
+      "satelite": 15.8
     },
     {
       "fecha": "2023-02-27",
       "modelo": 11.8,
-      "satelite": 13.2
+      "satelite": 15.6
     },
     {
       "fecha": "2023-03-06",
       "modelo": 11.5,
-      "satelite": 12.7
+      "satelite": 15.2
     },
     {
       "fecha": "2023-03-13",
       "modelo": 11.4,
-      "satelite": 12.4
+      "satelite": 16.7
     },
     {
       "fecha": "2023-03-20",
       "modelo": 11.6,
-      "satelite": 12.4
+      "satelite": 16.6
     },
     {
       "fecha": "2023-03-27",
       "modelo": 11.5,
-      "satelite": 12.3
+      "satelite": 17.9
     },
     {
       "fecha": "2023-04-03",
       "modelo": 11.2,
-      "satelite": 11.9
+      "satelite": 15.9
     },
     {
       "fecha": "2023-04-10",
       "modelo": 11.2,
-      "satelite": 12.0
+      "satelite": 14.5
     },
     {
       "fecha": "2023-04-17",
       "modelo": 10.8,
-      "satelite": 11.3
+      "satelite": 12.7
     },
     {
       "fecha": "2023-04-24",
       "modelo": 10.5,
-      "satelite": 11.2
+      "satelite": 11.5
     },
     {
       "fecha": "2023-05-01",
       "modelo": 10.7,
-      "satelite": 11.2
+      "satelite": 13.3
     },
     {
       "fecha": "2023-05-08",
       "modelo": 11.3,
-      "satelite": 11.9
+      "satelite": 15.7
     },
     {
       "fecha": "2023-05-15",
       "modelo": 11.2,
-      "satelite": 11.3
+      "satelite": 13.0
     },
     {
       "fecha": "2023-05-22",
       "modelo": 11.1,
-      "satelite": 11.2
+      "satelite": 11.8
     },
     {
       "fecha": "2023-05-29",
       "modelo": 11.0,
-      "satelite": 10.8
+      "satelite": 10.9
     },
     {
       "fecha": "2023-06-05",
       "modelo": 10.9,
-      "satelite": 10.8
+      "satelite": 10.1
     },
     {
       "fecha": "2023-06-12",
       "modelo": 10.8,
-      "satelite": 10.8
+      "satelite": 10.1
     },
     {
       "fecha": "2023-06-19",
       "modelo": 10.7,
-      "satelite": 10.6
+      "satelite": 9.2
     },
     {
       "fecha": "2023-06-26",
       "modelo": 10.6,
-      "satelite": 10.2
+      "satelite": 9.2
     },
     {
       "fecha": "2023-07-03",
       "modelo": 10.5,
-      "satelite": 10.2
+      "satelite": 9.1
     },
     {
       "fecha": "2023-07-10",
       "modelo": 10.4,
-      "satelite": 10.2
+      "satelite": 9.3
     },
     {
       "fecha": "2023-07-17",
       "modelo": 10.4,
-      "satelite": 10.2
+      "satelite": 9.2
     },
     {
       "fecha": "2023-07-24",
       "modelo": 10.3,
-      "satelite": 10.2
+      "satelite": 9.0
     },
     {
       "fecha": "2023-07-31",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 8.9
     },
     {
       "fecha": "2023-08-07",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 9.2
     },
     {
       "fecha": "2023-08-14",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 9.9
     },
     {
       "fecha": "2023-08-21",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 8.8
     },
     {
       "fecha": "2023-08-28",
       "modelo": 10.1,
-      "satelite": 9.8
+      "satelite": 8.8
     },
     {
       "fecha": "2023-09-04",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 9.0
     },
     {
       "fecha": "2023-09-11",
       "modelo": 10.1,
-      "satelite": 10.2
+      "satelite": 8.9
     },
     {
       "fecha": "2023-09-18",
       "modelo": 10.1,
-      "satelite": 10.2
+      "satelite": 8.3
     },
     {
       "fecha": "2023-09-25",
       "modelo": 10.1,
-      "satelite": 10.2
+      "satelite": 9.1
     },
     {
       "fecha": "2023-10-02",
       "modelo": 10.0,
-      "satelite": 10.2
+      "satelite": 9.1
     },
     {
       "fecha": "2023-10-09",
       "modelo": 10.0,
-      "satelite": 10.1
+      "satelite": 8.8
     },
     {
       "fecha": "2023-10-16",
       "modelo": 10.1,
-      "satelite": 10.1
+      "satelite": 9.6
     },
     {
       "fecha": "2023-10-23",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 11.1
     },
     {
       "fecha": "2023-10-30",
       "modelo": 10.1,
-      "satelite": 10.2
+      "satelite": 10.0
     },
     {
       "fecha": "2023-11-06",
       "modelo": 10.2,
-      "satelite": 10.2
+      "satelite": 9.9
     },
     {
       "fecha": "2023-11-13",
       "modelo": 10.7,
-      "satelite": 10.5
+      "satelite": 10.2
     },
     {
       "fecha": "2023-11-20",
       "modelo": 11.1,
-      "satelite": 10.8
+      "satelite": 13.0
     },
     {
       "fecha": "2023-11-27",
       "modelo": 12.2,
-      "satelite": 11.6
+      "satelite": 15.6
     },
     {
       "fecha": "2023-12-04",
       "modelo": 12.8,
-      "satelite": 11.5
+      "satelite": 15.8
     },
     {
       "fecha": "2023-12-11",
       "modelo": 14.0,
-      "satelite": 12.5
+      "satelite": 16.8
     },
     {
       "fecha": "2023-12-18",
       "modelo": 14.2,
-      "satelite": 12.5
+      "satelite": 13.5
     },
     {
       "fecha": "2023-12-25",
       "modelo": 14.4,
-      "satelite": 12.4
+      "satelite": 17.7
     },
     {
       "fecha": "2024-01-01",
       "modelo": 14.8,
-      "satelite": 13.2
+      "satelite": 16.6
     },
     {
       "fecha": "2024-01-08",
       "modelo": 13.6,
-      "satelite": 12.1
+      "satelite": 12.3
     },
     {
       "fecha": "2024-01-15",
       "modelo": 13.0,
-      "satelite": 11.9
+      "satelite": 13.8
     },
     {
       "fecha": "2024-01-22",
       "modelo": 13.1,
-      "satelite": 12.3
+      "satelite": 17.4
     },
     {
       "fecha": "2024-01-29",
       "modelo": 13.5,
-      "satelite": 13.6
+      "satelite": 17.8
     },
     {
       "fecha": "2024-02-05",
       "modelo": 13.2,
-      "satelite": 13.8
+      "satelite": 16.5
     },
     {
       "fecha": "2024-02-12",
       "modelo": 14.7,
-      "satelite": 15.7
+      "satelite": 21.1
     },
     {
       "fecha": "2024-02-19",
       "modelo": 16.1,
-      "satelite": 18.2
+      "satelite": 20.3
     },
     {
       "fecha": "2024-02-26",
       "modelo": 15.2,
-      "satelite": 17.8
+      "satelite": 19.4
     },
     {
       "fecha": "2024-03-04",
       "modelo": 15.9,
-      "satelite": 18.8
+      "satelite": 21.3
     },
     {
       "fecha": "2024-03-11",
       "modelo": 15.8,
-      "satelite": 19.6
+      "satelite": 20.2
     },
     {
       "fecha": "2024-03-18",
       "modelo": 14.4,
-      "satelite": 18.4
+      "satelite": 17.0
     },
     {
       "fecha": "2024-03-25",
       "modelo": 12.9,
-      "satelite": 16.8
+      "satelite": 14.4
     },
     {
       "fecha": "2024-04-01",
       "modelo": 12.2,
-      "satelite": 15.5
+      "satelite": 17.4
     },
     {
       "fecha": "2024-04-08",
       "modelo": 11.9,
-      "satelite": 15.0
+      "satelite": 18.8
     },
     {
       "fecha": "2024-04-15",
       "modelo": 11.5,
-      "satelite": 14.2
+      "satelite": 15.3
     },
     {
       "fecha": "2024-04-22",
@@ -486,307 +456,307 @@
     {
       "fecha": "2024-04-29",
       "modelo": 11.0,
-      "satelite": 12.4
+      "satelite": 12.5
     },
     {
       "fecha": "2024-05-06",
       "modelo": 10.9,
-      "satelite": 12.1
+      "satelite": 11.5
     },
     {
       "fecha": "2024-05-13",
       "modelo": 10.9,
-      "satelite": 11.9
+      "satelite": 10.9
     },
     {
       "fecha": "2024-05-20",
       "modelo": 10.8,
-      "satelite": 11.7
+      "satelite": 10.5
     },
     {
       "fecha": "2024-05-27",
       "modelo": 10.7,
-      "satelite": 11.3
+      "satelite": 10.0
     },
     {
       "fecha": "2024-06-03",
       "modelo": 10.6,
-      "satelite": 11.3
+      "satelite": 9.8
     },
     {
       "fecha": "2024-06-10",
       "modelo": 10.5,
-      "satelite": 10.8
+      "satelite": 9.2
     },
     {
       "fecha": "2024-06-17",
       "modelo": 10.5,
-      "satelite": 10.8
+      "satelite": 10.3
     },
     {
       "fecha": "2024-06-24",
       "modelo": 10.9,
-      "satelite": 11.2
+      "satelite": 9.4
     },
     {
       "fecha": "2024-07-01",
       "modelo": 11.8,
-      "satelite": 12.1
+      "satelite": 9.2
     },
     {
       "fecha": "2024-07-08",
       "modelo": 11.6,
-      "satelite": 11.6
+      "satelite": 10.1
     },
     {
       "fecha": "2024-07-15",
       "modelo": 11.4,
-      "satelite": 11.3
+      "satelite": 9.8
     },
     {
       "fecha": "2024-07-22",
       "modelo": 11.3,
-      "satelite": 11.2
+      "satelite": 9.3
     },
     {
       "fecha": "2024-07-29",
       "modelo": 11.2,
-      "satelite": 10.8
+      "satelite": 9.5
     },
     {
       "fecha": "2024-08-05",
       "modelo": 11.0,
-      "satelite": 10.8
+      "satelite": 9.5
     },
     {
       "fecha": "2024-08-12",
       "modelo": 10.9,
-      "satelite": 10.8
+      "satelite": 9.0
     },
     {
       "fecha": "2024-08-19",
       "modelo": 10.8,
-      "satelite": 10.6
+      "satelite": 8.6
     },
     {
       "fecha": "2024-08-26",
       "modelo": 10.6,
-      "satelite": 10.2
+      "satelite": 8.5
     },
     {
       "fecha": "2024-09-02",
       "modelo": 10.6,
-      "satelite": 10.2
+      "satelite": 8.7
     },
     {
       "fecha": "2024-09-09",
       "modelo": 10.5,
-      "satelite": 10.2
+      "satelite": 8.4
     },
     {
       "fecha": "2024-09-16",
       "modelo": 10.5,
-      "satelite": 10.2
+      "satelite": 9.9
     },
     {
       "fecha": "2024-09-23",
       "modelo": 10.5,
-      "satelite": 10.2
+      "satelite": 8.7
     },
     {
       "fecha": "2024-09-30",
       "modelo": 10.4,
-      "satelite": 10.2
+      "satelite": 8.5
     },
     {
       "fecha": "2024-10-07",
       "modelo": 10.6,
-      "satelite": 10.4
+      "satelite": 8.5
     },
     {
       "fecha": "2024-10-14",
       "modelo": 11.7,
-      "satelite": 11.6
+      "satelite": 13.5
     },
     {
       "fecha": "2024-10-21",
       "modelo": 11.8,
-      "satelite": 11.0
+      "satelite": 13.7
     },
     {
       "fecha": "2024-10-28",
       "modelo": 12.6,
-      "satelite": 11.6
+      "satelite": 13.1
     },
     {
       "fecha": "2024-11-04",
       "modelo": 12.6,
-      "satelite": 11.1
+      "satelite": 14.1
     },
     {
       "fecha": "2024-11-11",
       "modelo": 12.5,
-      "satelite": 10.8
+      "satelite": 10.7
     },
     {
       "fecha": "2024-11-18",
       "modelo": 13.6,
-      "satelite": 12.0
+      "satelite": 15.2
     },
     {
       "fecha": "2024-11-25",
       "modelo": 14.4,
-      "satelite": 12.5
+      "satelite": 15.0
     },
     {
       "fecha": "2024-12-02",
       "modelo": 15.7,
-      "satelite": 13.7
+      "satelite": 15.4
     },
     {
       "fecha": "2024-12-09",
       "modelo": 15.9,
-      "satelite": 13.5
+      "satelite": 14.5
     },
     {
       "fecha": "2024-12-16",
       "modelo": 15.8,
-      "satelite": 13.2
+      "satelite": 13.7
     },
     {
       "fecha": "2024-12-23",
       "modelo": 15.4,
-      "satelite": 12.6
+      "satelite": 14.7
     },
     {
       "fecha": "2024-12-30",
       "modelo": 14.8,
-      "satelite": 12.2
+      "satelite": 14.9
     },
     {
       "fecha": "2025-01-06",
       "modelo": 19.2,
-      "satelite": 17.5
+      "satelite": 19.7
     },
     {
       "fecha": "2025-01-13",
       "modelo": 21.4,
-      "satelite": 20.3
+      "satelite": 20.1
     },
     {
       "fecha": "2025-01-20",
       "modelo": 22.8,
-      "satelite": 21.4
+      "satelite": 19.8
     },
     {
       "fecha": "2025-01-27",
       "modelo": 22.9,
-      "satelite": 21.5
+      "satelite": 20.7
     },
     {
       "fecha": "2025-02-03",
       "modelo": 20.8,
-      "satelite": 19.4
+      "satelite": 17.4
     },
     {
       "fecha": "2025-02-10",
       "modelo": 19.5,
-      "satelite": 18.5
+      "satelite": 18.4
     },
     {
       "fecha": "2025-02-17",
       "modelo": 20.7,
-      "satelite": 20.7
+      "satelite": 20.0
     },
     {
       "fecha": "2025-02-24",
       "modelo": 19.1,
-      "satelite": 19.3
+      "satelite": 18.8
     },
     {
       "fecha": "2025-03-03",
       "modelo": 20.1,
-      "satelite": 21.0
+      "satelite": 21.4
     },
     {
       "fecha": "2025-03-10",
       "modelo": 23.1,
-      "satelite": 24.0
+      "satelite": 20.9
     },
     {
       "fecha": "2025-03-17",
       "modelo": 24.5,
-      "satelite": 27.1
+      "satelite": 20.0
     },
     {
       "fecha": "2025-03-24",
       "modelo": 23.7,
-      "satelite": 25.9
+      "satelite": 19.1
     },
     {
       "fecha": "2025-03-31",
       "modelo": 23.6,
-      "satelite": 25.9
+      "satelite": 22.4
     },
     {
       "fecha": "2025-04-07",
       "modelo": 22.8,
-      "satelite": 24.6
+      "satelite": 18.7
     },
     {
       "fecha": "2025-04-14",
       "modelo": 21.2,
-      "satelite": 22.5
+      "satelite": 17.5
     },
     {
       "fecha": "2025-04-21",
       "modelo": 21.1,
-      "satelite": 21.7
+      "satelite": 19.7
     },
     {
       "fecha": "2025-04-28",
       "modelo": 20.3,
-      "satelite": 20.6
+      "satelite": 18.0
     },
     {
       "fecha": "2025-05-05",
       "modelo": 20.1,
-      "satelite": 19.6
+      "satelite": 16.1
     },
     {
       "fecha": "2025-05-12",
       "modelo": 19.5,
-      "satelite": 18.3
+      "satelite": 15.6
     },
     {
       "fecha": "2025-05-19",
       "modelo": 19.0,
-      "satelite": 17.2
+      "satelite": 14.1
     },
     {
       "fecha": "2025-05-26",
       "modelo": 18.6,
-      "satelite": 16.1
+      "satelite": 12.6
     },
     {
       "fecha": "2025-06-02",
       "modelo": 21.0,
-      "satelite": 18.3
+      "satelite": 11.8
     },
     {
       "fecha": "2025-06-09",
       "modelo": 20.9,
-      "satelite": 17.7
+      "satelite": 11.2
     },
     {
       "fecha": "2025-06-16",
       "modelo": 23.7,
-      "satelite": 20.4
+      "satelite": 11.2
     },
     {
       "fecha": "2025-06-23",
       "modelo": 24.6,
-      "satelite": 20.9
+      "satelite": 11.1
     }
   ]
 }

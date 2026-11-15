@@ -54,7 +54,7 @@ def test_humedad_modelo():
 def test_forma_y_archivos_al_dia(zona_id):
     d = v.generar(zona_id)
     assert set(d) == {"zona", "ultimoDato", "esDatoDeEjemplo", "fuenteValidacion", "periodo", "serie"}
-    assert d["fuenteValidacion"] == "GWETROOT" and set(d["periodo"]) == {"desde", "hasta"}
+    assert d["fuenteValidacion"] in {"GWETROOT", "SMAP"} and set(d["periodo"]) == {"desde", "hasta"}
     assert d["periodo"]["desde"] == d["serie"][0]["fecha"] and d["periodo"]["hasta"] == d["serie"][-1]["fecha"]
     assert all(set(x) == {"fecha", "modelo", "satelite"} for x in d["serie"])
     ruta = v.SALIDA / f"confianza_{zona_id}.json"

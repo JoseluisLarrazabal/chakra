@@ -261,5 +261,6 @@
   "chk.etapa.madura": "madurando",
   "chk.demo": "Las chakras de esta pantalla son de demostración. El clima es el real de su zona.",
   "conf.escala": "La segunda línea está ajustada a la escala del modelo. Se compara cuándo sube y baja el agua, no cuánta hay.",
-  "conf.no.5": "Buena parte de la coincidencia viene de la estación: los dos saben que en invierno el suelo está seco."
+  "conf.no.5": "Buena parte de la coincidencia viene de la estación: los dos saben que en invierno el suelo está seco.",
+  "conf.no.6": "El satélite mide solo la capa de arriba del suelo, unos 5 cm; el modelo calcula el agua hasta donde llegan las raíces. Por eso no coinciden siempre."
 }

@@ -261,5 +261,6 @@
   "chk.etapa.madura": "ripening",
   "chk.demo": "The plots on this screen are for demonstration. The weather is the real weather in your zone.",
   "conf.escala": "The second line is adjusted to the model's scale. We compare when the water rises and falls, not how much there is.",
-  "conf.no.5": "Much of the agreement comes from the season: both know the soil is dry in winter."
+  "conf.no.5": "Much of the agreement comes from the season: both know the soil is dry in winter.",
+  "conf.no.6": "The satellite measures only the top layer of soil, about 5 cm; the model calculates the water down to where the roots reach. That is why they do not always match."
 }
