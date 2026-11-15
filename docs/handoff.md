@@ -13,6 +13,18 @@ de la entrega y APK v5. **Fases 1 y 2 hechas y en producción. Siguiente: fase 3
 entra el punto 8 (el primer «atrás» en la portada no cierra) y cuándo se compila el v5. Después,
 fase 5 (nombre y mascota del asistente): el CTO elige el nombre.
 
+### Estado al 15-nov, 08:45: pitch nuevo de venta en la rama `nas-26-pitch-venta`, sin PR (NAS-26)
+
+- **Qué es.** `pitch/slides.html`, `pitch/slides-es.html`, `pitch/guion.md` y los dos PDF
+  reescritos con el pitch aprobado por el usuario: 7 slides (portada, qué es, comparar, confianza,
+  Chakarero, siguiente paso, Imagine), 185 s en total. Las slides 5 (WhatsApp), 6 y 7 son plan y
+  así deben decirse; Chakarero sí está en la app. Cifras: 320/620/580 mm, 300 mm = 3 millones de
+  litros por hectárea, 7 de 10, 108 de 150, 0,68.
+- **PDF.** Edge headless: `msedge.exe --headless --disable-gpu --no-pdf-header-footer
+  --virtual-time-budget=10000 --print-to-pdf=<pdf> file:///<html>`. Verificado: 7 páginas de
+  1280x720 por idioma, renderizadas a imagen, sin texto cortado.
+- **Siguiente:** el CTO revisa la rama y abre o mergea el PR. No se tocó `main`.
+
 ### Estado al 15-nov, 07:05: nombre y mascota del asistente en `main`, SIN desplegar (NAS-68). Sesión cerrada por límite de uso
 
 - **Qué es.** El asistente se llama «Chakarero», con «Asistente de IA» debajo y la etiqueta

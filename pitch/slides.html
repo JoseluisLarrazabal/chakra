@@ -45,6 +45,26 @@
   .big { font-size: 120px; font-weight: 800; line-height: 1; color: var(--plum); }
   .note { font-size: 20px; margin-top: 16px; opacity: .85; }
   .link { font-size: 30px; font-weight: 700; margin-top: 28px; word-break: break-all; }
+  /* NAS-26: slides 5-7 (callout, steps, chat). Sizes = 1920 canvas x 0.667. */
+  .body { font-size: 24px; line-height: 1.4; margin-top: 8px; }
+  .callout { font-size: 24px; line-height: 1.35; font-weight: 700; color: var(--plum); margin-top: 19px; }
+  .steps { display: flex; gap: 16px; margin-top: 24px; }
+  .step { flex: 1; background: var(--plum-soft); border-radius: 11px; padding: 19px 21px; display: flex; flex-direction: column; gap: 5px; color: var(--ink); }
+  .step .stepnum { font-size: 40px; line-height: 1; font-weight: 800; color: var(--plum); }
+  .step h3 { font-size: 24px; line-height: 1.15; font-weight: 800; color: var(--plum); }
+  .step .steptext { font-size: 19px; line-height: 1.4; }
+  .example { font-size: 21px; line-height: 1.4; margin-top: 19px; padding: 19px 24px; border-radius: 11px; background: var(--plum); color: var(--cream); }
+  .points { padding-left: 1.1em; margin-top: 19px; }
+  .points li { font-size: 23px; margin-bottom: 11px; }
+  .chat { flex: none; width: 440px; display: flex; flex-direction: column; gap: 13px; margin-top: 19px; }
+  .bubble { font-size: 20px; line-height: 1.4; padding: 16px 19px; border-radius: 11px; }
+  .ask { background: var(--plum-soft); color: var(--ink); }
+  .answer { background: var(--plum); color: var(--cream); }
+  .chatlabel { font-size: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); }
+  th, td { padding: 8px 14px; }
+  table { margin-top: 16px; }
+  .steps + .lead { max-width: none; }
+  .dark .note { color: var(--plum-soft); opacity: 1; }
 </style>
 </head>
 <body>
@@ -56,108 +76,114 @@
   </symbol>
 </svg>
 
+
 <!-- 1 -->
 <section class="slide dark">
-  <div class="kicker">NASA Space Apps Challenge 2026 · Cochabamba, Bolivia</div>
-  <h1>Every planting season is a bet on the rain.</h1>
-  <p class="lead">In the valleys of Cochabamba, a farmer chooses the next crop months before the first rain. If the year comes dry, the decision is already in the ground.</p>
-  <div class="foot">
-    <span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
-    <span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal · Challenge: Field Shift: Adapting Farms with NASA Data</span>
-  </div>
+<p class="kicker">NASA Space Apps Challenge 2026 · Cochabamba, Bolivia</p>
+<h1>Every planting season is a bet on the rain.</h1>
+<p class="lead">In the valleys of Cochabamba, a farmer chooses the next crop months before the first rain. If the year comes dry, the decision is already in the ground.</p>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+<span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal · Challenge: Field Shift</span></div>
 </section>
 
 <!-- 2 -->
 <section class="slide">
-  <div class="cols">
-    <div class="text">
-      <div class="kicker">What it is</div>
-      <h2>CHAKRA shows the bet before you make it.</h2>
-      <p class="lead">"Chakra" is Quechua for a farm plot. Compare your crop rotation with two others, with NASA data. Each plot tells you: act now, keep watch, or stay on plan.</p>
-      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span><span>Web and Android · Spanish and English</span></div>
-    </div>
-    <div class="phone"><img src="img/home.png" alt="CHAKRA home screen: plots in a 3D field with their status"></div>
-  </div>
+<div class="cols">
+<div class="text">
+<p class="kicker">What it is</p>
+<h2>CHAKRA shows the bet before you make it.</h2>
+<p class="lead">“Chakra” is Quechua for a farm plot. Compare your crop rotation with two others, with NASA data. Each plot tells you: act now, keep watch, or stay on plan.</p>
+</div>
+<div class="phone"><img src="img/home.png" alt="CHAKRA home screen: plots in a 3D field with their status"></div>
+</div>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+<span>Web and Android · Spanish and English</span></div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <div class="cols">
-    <div class="text">
-      <div class="kicker">Compare</div>
-      <h2>Three paths for the same land. Yours is one of them.</h2>
-      <table>
-        <tr><th>Rotation</th><th>Water shortfall, dry year</th><th>Frost</th><th>Bare soil</th></tr>
-        <tr><td><b>A</b> Maize, then bare soil</td><td>320 mm</td><td><span class="tag low">Low</span></td><td>6 months</td></tr>
-        <tr><td><b>B</b> Maize, then broad bean</td><td>620 mm</td><td><span class="tag high">High</span></td><td>3 months</td></tr>
-        <tr><td><b>C</b> Potato, then pea</td><td>580 mm</td><td><span class="tag high">High</span></td><td>4 months</td></tr>
-      </table>
-      <p class="note">La Maica zone, dry year. Rain only: irrigation is not modeled. Each card also shows a normal and a wet year, the reason, the source, and what a technician should review.</p>
-      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
-    </div>
-    <div class="phone"><img src="img/compare.png" alt="CHAKRA compare screen: rotation A with water, frost and bare soil"></div>
-  </div>
+<div class="cols">
+<div class="text">
+<p class="kicker">Compare</p>
+<h2>Three paths for the same land. Yours is one of them.</h2>
+<table>
+<tr><th style="width:40%">Rotation</th><th style="width:26%">Water shortfall, dry year</th><th style="width:14%">Frost</th><th style="width:20%">Bare soil</th></tr>
+<tr><td>A · Maize, then bare soil</td><td>320 mm</td><td><span class="tag low">Low</span></td><td>6 months</td></tr>
+<tr><td>B · Maize, then broad bean</td><td>620 mm</td><td><span class="tag high">High</span></td><td>3 months</td></tr>
+<tr><td>C · Potato, then pea</td><td>580 mm</td><td><span class="tag high">High</span></td><td>4 months</td></tr>
+</table>
+<p class="callout">From A to B the shortfall grows by 300 mm. On one hectare, that is 3 million litres of water.</p>
+<p class="note">La Maica zone, dry year. Rain only: irrigation is not modeled.</p>
+</div>
+<div class="phone"><img src="img/compare.png" alt="CHAKRA compare screen: rotation A with water, frost and bare soil"></div>
+</div>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
 <!-- 4 -->
 <section class="slide">
-  <div class="kicker">NASA data</div>
-  <h2>25 years of sky, read for one valley.</h2>
-  <table>
-    <tr><th>Data</th><th>What it tells the farmer</th></tr>
-    <tr><td>POWER: temperature, humidity, wind, sun</td><td>How much water the crop needs each day</td></tr>
-    <tr><td>POWER: rain</td><td>How much water the soil holds; which years were dry, normal or wet</td></tr>
-    <tr><td>POWER: minimum temperature</td><td>Which months can bring frost</td></tr>
-    <tr><td>SMAP: soil moisture from a satellite</td><td>Whether our model can be trusted</td></tr>
-  </table>
-  <p class="note">Zones: La Maica, Distrito 9 and Distrito 13. POWER: daily, 2001 to 2026. SMAP (SPL3SMP_E, 9 km): July 2022 to June 2025. Method: FAO-56 daily water balance.</p>
-  <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+<div class="cols">
+<div class="text">
+<p class="kicker">NASA data · Trust</p>
+<h2>25 years of NASA data. Then we asked a satellite.</h2>
+<p class="big">7 of 10</p>
+<p class="body">weeks, our model and the NASA satellite say the same thing: drier than usual, normal, or wetter than usual.</p>
+<p class="note">NASA POWER: daily weather, 2001 to 2026, with the FAO-56 water balance. SMAP satellite, La Maica: 108 of 150 weeks agree, July 2022 to June 2025, correlation 0.68. This shows the model rises and falls at the right times, not that the level is right.</p>
+</div>
+<div class="phone"><img src="img/trust.png" alt="CHAKRA trust screen: in 7 out of every 10 weeks the model and the satellite agreed"></div>
+</div>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <div class="cols">
-    <div class="text">
-      <div class="kicker">Trust</div>
-      <h2>We did not just trust the math. We asked a satellite.</h2>
-      <div class="big" style="margin-top:28px">7 of 10</div>
-      <p style="margin-top:8px">weeks, the model and the satellite say the same thing: drier than usual, normal, or wetter than usual.</p>
-      <p class="note">La Maica: 108 of 150 weeks, July 2022 to June 2025. Correlation 0.68. The satellite senses the top 5 cm of soil; the model computes water in the root zone. This shows that the model rises and falls at the right times. It does not show that the absolute level is right.</p>
-      <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
-    </div>
-    <div class="phone"><img src="img/trust.png" alt="CHAKRA trust screen: in 7 out of every 10 weeks the model and the satellite agreed"></div>
-  </div>
+<p class="kicker">Chakarero · AI assistant</p>
+<h2>Meet Chakarero. Ask, and CHAKRA answers.</h2>
+<div class="cols">
+<div class="text">
+<ul class="points">
+<li><b>Live in the app today.</b> The farmer asks in plain words, in Spanish or English. No tables to read.</li>
+<li><b>It answers from the data.</b> Only what CHAKRA computed from NASA data. If it does not know, it says so. Answers are AI-generated and labeled.</li>
+<li><b>Next: WhatsApp.</b> Farmers will ask Chakarero from the chat they already use every day.</li>
+</ul>
+</div>
+<div class="chat">
+<p class="chatlabel">Example</p>
+<p class="bubble ask">Should I plant broad bean after my maize this year?</p>
+<p class="bubble answer">In a dry year in La Maica, maize then broad bean falls about 620 mm short of water, and frost risk is high. This is zone data and counts rain only. Check it with a local technician.</p>
+</div>
+</div>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+<span>WhatsApp is planned, not built yet</span></div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
-  <div class="kicker">Limits</div>
-  <h2>Honest about what we do not know.</h2>
-  <ul>
-    <li><b>Zone data, not your plot.</b> The three zones fall in one NASA POWER cell, about 50 km wide.</li>
-    <li><b>No agronomist has reviewed the numbers.</b> Crop values come from general FAO tables, not local trials.</li>
-    <li><b>Rain only.</b> The model does not know if the farmer irrigated. Soil is assumed, not measured.</li>
-    <li><b>No income or market data.</b> Rotations are ranked on water, soil cover and frost.</li>
-  </ul>
-  <p class="lead" style="max-width:none">CHAKRA supports the decision. The farmer decides.</p>
-  <div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
+<p class="kicker">Next step</p>
+<h2>Next: CHAKRA learns to predict.</h2>
+<div class="steps">
+<div class="step"><p class="stepnum">1</p><h3>Records from the field</h3><p class="steptext">Farmers log what they plant, water and harvest, with their consent.</p></div>
+<div class="step"><p class="stepnum">2</p><h3>A data mart</h3><p class="steptext">Those records, ordered by zone, crop and season. Local data that does not exist today.</p></div>
+<div class="step"><p class="stepnum">3</p><h3>A trained model</h3><p class="steptext">It learns from each season and forecasts the coming one, plot by plot.</p></div>
+</div>
+<p class="example"><b>The goal, in one example:</b> before planting, a farmer in La Maica reads “A dry year is likely. Maize then broad bean will fall about 620 mm short of water.”</p>
+<p class="note">This is the plan, not the product: today the app stores no user data and trains no model.</p>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span></div>
 </section>
 
 <!-- 7 -->
 <section class="slide dark">
-  <div class="kicker">What is next</div>
-  <h2>Today CHAKRA reads the past. Tomorrow it learns from every plot.</h2>
-  <ul>
-    <li><b>Data born from use.</b> Farmers record what they plant, water and harvest. With their consent, that becomes local data that does not exist today.</li>
-    <li><b>From comparing to predicting.</b> With several seasons of records, CHAKRA can forecast the coming year, not only compare past ones.</li>
-    <li><b>Data marts for the municipality.</b> By zone, crop and season, to plan water and support where it is needed.</li>
-  </ul>
-  <p class="note">This is the plan, not the product: today the app stores no user data.</p>
-  <p class="link">chakra-wheat.vercel.app/?lang=en#/comparar</p>
-  <div class="foot">
-    <span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
-    <span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal</span>
-  </div>
+<p class="kicker">Imagine</p>
+<h2>Imagine what CHAKRA becomes with local data.</h2>
+<div class="steps">
+<div class="step"><p class="steptext">Today: one value for the whole zone.</p><h3>Imagine advice for each plot.</h3></div>
+<div class="step"><p class="steptext">Today: we count rain only.</p><h3>Imagine knowing the water each zone truly needs.</h3></div>
+<div class="step"><p class="steptext">Today: general FAO crop tables.</p><h3>Imagine values tuned by local agronomists.</h3></div>
+</div>
+<p class="lead">CHAKRA: so the next planting is not a blind bet.</p>
+<p class="link">chakra-wheat.vercel.app/?lang=en#/comparar</p>
+<div class="foot"><span class="brand"><svg><use href="#ring"/></svg>CHAKRA</span>
+<span>Team Jaguar Code · Pedro Rolon Fenalti, Jose Luis Larrazabal</span></div>
 </section>
 
 </body>
