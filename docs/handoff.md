@@ -1,11 +1,28 @@
 # Handoff — NASA Space Apps Cochabamba 2026
 
-Documento vivo. Última actualización: 2026-11-15, 00:15 (NAS-62: frase de Confianza corregida; PR 39 mergeado; PR 36 y 37 con cambios pedidos).
+Documento vivo. Última actualización: 2026-11-15, 00:20 (NAS-28, 30, 40 y 51 cerrados por indicación del CTO; NAS-62 cerrado; PR 36 y 37 con cambios pedidos).
 
 ## Reanudación (leer primero)
 
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
+
+### Estado al 15-nov, 00:20: teléfono real probado según el CTO; quedan abiertos 7 issues (manda sobre los puntos 3 y 4 de «Siguiente paso» del bloque de las 23:48)
+
+- **Cerrados en Linear el 15-nov por indicación del CTO**, con un comentario en cada uno que dice
+  qué se comprobó y qué no:
+  - **NAS-28** (URL pública): https://chakra-wheat.vercel.app/ responde 200 sin sesión; la apertura
+    en teléfono la confirmó el CTO.
+  - **NAS-40** (APK) y **NAS-30** (cascarón Expo): el CTO instaló y probó el APK v4 en un teléfono.
+    **Criterio no cumplido:** el APK no abre sin red (es un `WebView` de la web pública, sin copia
+    dentro). Declarado como límite en el README del PR 36. La prueba fue con el APK, no con Expo Go.
+  - **NAS-51** (teléfono al sol): el CTO dice que se probó. No hay lista de fallos ni capturas; si
+    hubo fallos, falta crearlos como issues.
+- **De nada de esto hay evidencia en el repo:** es lo que dijo el CTO el 15-nov. Claude no vio el
+  teléfono.
+- **Siguen abiertos:** NAS-61 (refrescar datos, antes de las 12:00), NAS-29 (PR 36), NAS-53
+  (PR 37), NAS-26 (video de 30 s, enlace público del PDF, ensayo con reloj), NAS-55 (ensayo del
+  pitch), NAS-56 (envío, antes de las 23:59) y NAS-24 (quechua, prioridad baja).
 
 ### Estado al 15-nov, 00:15: NAS-62 cerrado (resuelve el «Hallazgo sin issue» del bloque de las 00:10)
 
