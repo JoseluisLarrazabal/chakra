@@ -29,12 +29,14 @@ The app covers three zones named by the municipality of Cochabamba for this chal
 
 If the SMAP files are missing, `engine/validacion.py` falls back to NASA POWER `GWETROOT` (root zone soil wetness, a model estimate) and the app labels the comparison as weaker.
 
-Other sources, not from NASA: FAO Irrigation and Drainage Paper 56 (equations, crop coefficients, rooting depths), the FAO Crop Calendar for Bolivia (planting windows), and FAO guides for the rotation rules. Each value in `engine/cultivos.json` and each rule in `docs/reglas-rotacion.md` carries its source.
+The altitude of each zone comes from NASA SRTM 30 m, read through the Open Topo Data API.
+
+Other sources, not from NASA: OpenStreetMap (coordinates of the three zones, listed in `engine/zonas.json`), FAO Irrigation and Drainage Paper 56 (equations, crop coefficients, rooting depths), the FAO Crop Calendar for Bolivia (planting windows), and FAO guides for the rotation rules. Each value in `engine/cultivos.json` and each rule in `docs/reglas-rotacion.md` carries its source.
 
 ## How it works
 
 1. `engine/descargar_power.py` downloads daily NASA POWER data for the three zones.
-2. `engine/datos.py` cleans it: it corrects temperature for altitude (the POWER cell sits at 3,126 m, the valley near 2,550 m) and discards two rainfall values that are not credible.
+2. `engine/datos.py` cleans it: it corrects temperature for altitude (the POWER cell sits at 3,126 m, the zones between 2,554 and 2,884 m) and discards two rainfall values that are not credible.
 3. `engine/et0.py` computes reference evapotranspiration with the FAO-56 Penman-Monteith equation. `engine/balance.py` runs the FAO-56 daily root zone water balance for each crop. The tests reproduce the worked examples of FAO-56.
 4. `engine/anios.py` labels each farming year as dry, normal or wet by rainfall terciles.
 5. `engine/comparador.py` simulates the three rotations over 2001 to 2025 and scores them.
@@ -44,7 +46,7 @@ Other sources, not from NASA: FAO Irrigation and Drainage Paper 56 (equations, c
 
 ## Run it
 
-Web app (Node 20 or newer):
+Web app (Node 20.19 or newer, or 22.12 or newer):
 
 ```bash
 cd web
@@ -73,11 +75,11 @@ Android shell (Expo, shows the web app in a WebView): see `app/README.md`.
 - **Zone data, not plot data.** The three zones fall in the same NASA POWER cell, about 50 km wide. The app says "zone data, not your plot" on every screen.
 - **No agronomist has reviewed the numbers.** Crop parameters come from FAO-56 general tables, not from local trials.
 - **The validation is partial, and the app says so.** The model is compared with SMAP over 150 weeks (July 2022 to June 2025; SMAP has a 51-day gap from August 2022). By tercile (drier than usual, normal, wetter than usual) the two agree in about 7 of every 10 weeks: 108 of 150 in La Maica and Distrito 9, 104 of 150 in Distrito 13. Correlation is 0.68 to 0.69 and the typical error is about 3 percentage points. This shows that the model rises and falls at the right times. It does not show that the absolute level is right: the satellite line is adjusted to the model's scale.
-- **SMAP and the model do not measure the same thing.** SMAP senses the top layer of soil, about 5 cm; the model computes water in the root zone. The SMAP value is for a pixel about 9 km wide, not for a plot, and the three zones give almost the same series. The download does not filter by the SMAP quality flag. Much of the agreement comes from the season.
+- **SMAP and the model do not measure the same thing.** SMAP senses the top layer of soil, about 5 cm; the model computes water in the root zone. The SMAP value is for a pixel about 9 km wide, not for a plot, and the three zones give almost the same series. The download does not filter by the SMAP quality flag. Part of the agreement comes from the season.
 - **Rain only.** The model does not know whether the farmer irrigated. Runoff is not modeled.
 - **Soil is assumed, not measured:** loam, from FAO-56 table 19.
 - **Frost is a cautious estimate.** It uses the uncorrected temperature of the cell and does not tell the three zones apart.
-- **Planting dates.** Maize, potato and pea planting months come from FAO crop calendars for Bolivia. The pea source describes valleys up to 2,000 m; our zones are near 2,550 m. The broad bean date (20 May) is an assumption of the team, with no source. The day of the month is the team's choice in every case.
+- **Planting dates.** Maize, potato and pea planting months come from FAO crop calendars for Bolivia. The pea source describes valleys up to 2,000 m; our zones are between 2,554 and 2,884 m. The broad bean date (20 May) is an assumption of the team, with no source. The day of the month is the team's choice in every case.
 - **The plots on the home screen are demonstration plots.** The weather behind them is real.
 - **The Android app needs a connection.** It loads the public web app.
 - No income or market data: rotations are ranked on water, soil cover and frost only.
