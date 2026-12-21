@@ -1,7 +1,7 @@
 # Reglas para agentes de IA en este repo
 
 CHAKRA: comparador de rotaciones de cultivo con datos de la NASA, para el NASA Space Apps
-Challenge 2026. Entrega: domingo 15-nov. Detalle completo: `docs/flujo-de-trabajo.md`.
+Challenge 2026. La fecha de entrega (15-nov-2026) ya pasó; el estado está en `docs/handoff.md`. Detalle completo: `docs/flujo-de-trabajo.md`.
 
 ## Antes de escribir
 

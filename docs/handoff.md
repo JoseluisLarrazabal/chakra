@@ -4,6 +4,9 @@ Documento vivo. Última actualización: 2026-11-15, 12:35 (Chakarero ya no nombr
 
 ## Reanudación (leer primero)
 
+- **20-dic-2026:** `AGENTS.md` ya no anuncia la entrega del 15-nov como futura. Solo texto; el
+  resto del estado es el del 15-nov y no se volvió a verificar.
+
 **Plan activo:** [plan-ui-ux-chakra.md](plan-ui-ux-chakra.md) — diseño UI/UX de CHAKRA. Aprobado
 por el CTO el 2026-11-14. Backlog: [backlog-ui.md](backlog-ui.md).
 
